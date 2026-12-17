@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/genome-evolution/schemas/variant_observation.schema.json",
+  "title": "Variant observation with molecule counts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_id",
+    "locus_id",
+    "taxon_id",
+    "sample_id",
+    "assay_id",
+    "variant_type",
+    "call_status",
+    "source_uri"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "locus_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxon_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assay_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variant_type": {
+      "enum": [
+        "SBS",
+        "DBS",
+        "MNV",
+        "INDEL",
+        "SV",
+        "CNV",
+        "other"
+      ]
+    },
+    "call_status": {
+      "enum": [
+        "detected",
+        "not_detected",
+        "below_lod",
+        "not_assayed",
+        "failed_qc",
+        "uncertain"
+      ]
+    },
+    "ref_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "alt_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "depth": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "umi_families": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "vaf_derived": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "lod_vaf": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1
+    },
+    "library_chemistry": {
+      "type": "string",
+      "minLength": 1
+    },
+    "read_orientation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batch_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_record_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

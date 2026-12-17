@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ancestral gene repertoire state assertion",
+  "type": "object",
+  "required": [
+    "assertion_id",
+    "phylogeny_id",
+    "ancestral_node_id",
+    "gene_family_id",
+    "state",
+    "method",
+    "method_version",
+    "source_uri"
+  ],
+  "properties": {
+    "assertion_id": {
+      "type": "string"
+    },
+    "phylogeny_id": {
+      "type": "string"
+    },
+    "ancestral_node_id": {
+      "type": "string"
+    },
+    "gene_family_id": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "present",
+        "absent",
+        "uncertain"
+      ]
+    },
+    "copy_number_estimate": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "method": {
+      "type": "string"
+    },
+    "method_version": {
+      "type": "string"
+    },
+    "source_uri": {
+      "type": "string"
+    },
+    "alternative_explanations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,18 @@
+{
+  "db_path": "data/registry_seed/live_harvest.sqlite",
+  "inserted_this_run": {
+    "taxa": 0,
+    "assemblies": 0,
+    "protein_metadata": 0,
+    "gene_metadata": 0
+  },
+  "collection_records": {
+    "taxa": 24,
+    "assemblies": 10,
+    "protein_metadata": 20,
+    "gene_metadata": 5
+  },
+  "total_records": 59,
+  "retrieved_at": "2026-12-17",
+  "note": "Selected-field public metadata only; no sequence data or clinical data. Import is idempotent; inserted_this_run may be zero on a repeat run."
+}

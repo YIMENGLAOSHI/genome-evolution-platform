@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Organism or biological sample",
+  "type": "object",
+  "required": [
+    "record_id",
+    "taxon_id",
+    "sample_type",
+    "source_uri",
+    "collection_context"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "taxon_id": {
+      "type": "string"
+    },
+    "strain_or_population_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "individual_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sample_type": {
+      "enum": [
+        "organism",
+        "isolate",
+        "strain",
+        "population_sample",
+        "tissue",
+        "cell_line",
+        "single_cell",
+        "organelle",
+        "viral_isolate",
+        "construct_host",
+        "environmental_sample"
+      ]
+    },
+    "host_taxon_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "collection_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "geographic_context": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_uri": {
+      "type": "string"
+    },
+    "collection_context": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,29 @@
+﻿source_id,domain,access,integration_notes,url,priority
+NCBI_DATASETS,Genome assemblies / annotation metadata,public metadata and public files,Assembly metadata first; sequence files selective,https://www.ncbi.nlm.nih.gov/datasets/,P0
+NCBI_TAXONOMY,Taxonomic identities,public API,Keep source namespace and taxonomy release,https://www.ncbi.nlm.nih.gov/taxonomy,P0
+GTDB,Bacteria and Archaea phylogenomic taxonomy,public release; terms apply,Do not silently equate GTDB IDs with NCBI TaxIDs,https://gtdb.ecogenomic.org/,P0
+OMA,"Orthology, HOGs and ancestral gene repertoires",public downloads; terms apply,Save OMA release and provider IDs,https://omabrowser.org/oma/current/,P0
+eggNOG,Orthology and functional annotation,public downloads; cite release,Family assignment is a provider assertion,https://eggnog.embl.de/,P0
+Ensembl Compara,"Gene trees, orthology, synteny",public,Store Compara release and assembly version,https://www.ensembl.org/info/genome/compara/,P0
+UniProt,Protein sequence and function,public API/download; license terms,Separate protein record from gene record,https://www.uniprot.org/help/api,P0
+Gene Ontology,"Molecular function, biological process, cellular component",public API/download,Annotation evidence code and taxon constraints required,https://www.geneontology.org/docs/tools-guide/,P0
+Bgee,Cross-species expression and anatomy,CC0 for listed processed data; verify each release,Tissue/stage/cell type and ontology versions mandatory,https://www.bgee.org/download/processed-expression-values,P1
+Monarch,Gene-disease-phenotype knowledge graph,"public data, source-specific licensing",Evidence provenance and source independence,https://monarchinitiative.org/,P1
+BioGRID,Physical/genetic interaction records,registration/terms may apply,Interaction type and experimental method required,https://thebiogrid.org/,P1
+GWAS Catalog,Human and model-organism genotype-trait associations,Public REST API v2,v1 retired August 2026; use v2,https://www.ebi.ac.uk/gwas/docs/programmatic-access/rest-api/,P1
+Open Targets,Target-disease and variant evidence,Public API and bulk datasets,26.12 GraphQL breaking changes; pin release,https://platform-docs.opentargets.org/data-access/graphql-api,P1
+ICTV,Virus taxonomy,Public taxonomy releases,Virus taxonomy distinct from cellular taxonomy,https://ictv.global/,P1
+ENA/SRA,Raw sequence archives,Mixed public and controlled access,Do not package controlled human data,https://www.ebi.ac.uk/ena/browser/home,P1
+SynBioHub/SBOL,Synthetic construct provenance,Instance and record specific,Sequence similarity alone is not evidence of artificial origin,https://synbiohub.org/,P1
+COSMIC Signatures,Cancer mutation signatures SBS96,Licensing/registration dependent,"SBS96 is mutation context, not technical error rate",https://cancer.sanger.ac.uk/signatures/sbs/sbs96/,P2
+NIST Cancer GIAB,Tumour-normal benchmark materials,Public release files,Reference material is not a natural longitudinal plasma cohort,https://www.nist.gov/programs-projects/cancer-genome-bottle,P2
+GBIF,Global biodiversity taxon names and occurrence context,Public API/data; terms apply,Taxonomy crosswalk only; not genome identity evidence,https://www.gbif.org/developer/summary,P2
+Catalogue of Life,Cross-kingdom taxonomic checklist,Release and license specific,Taxonomy concept mappings must be versioned,https://www.catalogueoflife.org/,P2
+OrthoDB,Hierarchical orthologous groups,Public database; verify terms,Retain release and HOG level,https://www.orthodb.org/,P1
+InterPro,"Protein families, domains and functional sites",Public resources; source terms apply,Domain annotations are not direct phenotype causality,https://www.ebi.ac.uk/interpro/,P1
+Rfam,Non-coding RNA families and covariance models,Public release; terms apply,RNA family classification distinct from protein orthology,https://rfam.org/,P2
+WormBase,"Nematode gene, expression and phenotype annotations",Public and release-specific,Species and strain contexts must be retained,https://wormbase.org/,P2
+FlyBase,Drosophila gene and phenotype annotations,Public and release-specific,Model-organism evidence not automatically human evidence,https://flybase.org/,P2
+TAIR,Arabidopsis gene and functional annotations,Public and terms apply,Plant-specific annotation and cultivar context,https://www.arabidopsis.org/,P2
+Gramene,Plant comparative genomics and variation,Public and release-specific,Polyploid and subgenome labels required,https://www.gramene.org/,P2
+Ensembl Metazoa/Plants/Fungi,Non-vertebrate genomes and Compara annotation,Public release data,Release pinning and gene stable-ID version required,https://www.ensembl.org/info/data/ftp/index.html,P1

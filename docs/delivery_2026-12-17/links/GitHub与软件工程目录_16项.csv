@@ -1,0 +1,17 @@
+﻿software_id,role,url,priority,license_review
+OrthoFinder,"Orthogroups, gene trees, species tree, duplication",https://github.com/OrthoFinder/OrthoFinder,P0,required_before_install_or_redistribution
+FastOMA,Large-scale orthology inference,https://github.com/DessimozLab/FastOMA,P0,required_before_install_or_redistribution
+IQ-TREE 3,Maximum-likelihood phylogeny,https://github.com/iqtree/iqtree3,P0,required_before_install_or_redistribution
+eggNOG-mapper,Orthology-based function transfer,https://github.com/eggnogdb/eggnog-mapper,P0,required_before_install_or_redistribution
+HGTector2,HGT candidate screening,https://github.com/qiyunlab/HGTector,P1,required_before_install_or_redistribution
+SNaQ.jl,Phylogenetic networks under level-1 assumptions,https://github.com/juliaphylo/SNaQ.jl,P1,required_before_install_or_redistribution
+HyDe,Phylogenetic hybridization tests,https://github.com/FePhyFoFum/HyDe,P1,required_before_install_or_redistribution
+PGGB,Pangenome graph construction,https://github.com/pangenome/pggb,P1,required_before_install_or_redistribution
+vg,Variation graph toolkit,https://github.com/vgteam/vg,P1,required_before_install_or_redistribution
+minigraph,Sequence graph construction,https://github.com/lh3/minigraph,P1,required_before_install_or_redistribution
+Panaroo,Microbial pangenome analysis,https://github.com/gtonkinhill/panaroo,P1,required_before_install_or_redistribution
+PPanGGOLiN,Microbial pangenome partitioning,https://github.com/labgem/PPanGGOLiN,P1,required_before_install_or_redistribution
+SyRI,Structural rearrangement and synteny analysis,https://github.com/schneebergerlab/syri,P1,required_before_install_or_redistribution
+BgeeDB,Expression data access,https://github.com/BgeeDB,P2,required_before_install_or_redistribution
+SynBioHub,Synthetic biology design/provenance,https://github.com/SynBioHub/synbiohub,P1,required_before_install_or_redistribution
+ctdna-modeling,Cancer liquid biopsy subproject,https://github.com/yimeng2026/ctdna-modeling,P0,required_before_install_or_redistribution

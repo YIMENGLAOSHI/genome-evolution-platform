@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Taxonomy mapping assertion",
+  "type": "object",
+  "required": [
+    "assertion_id",
+    "subject_namespace",
+    "subject_taxon_id",
+    "object_namespace",
+    "object_taxon_id",
+    "relation",
+    "provider",
+    "provider_release",
+    "method",
+    "source_uri"
+  ],
+  "properties": {
+    "assertion_id": {
+      "type": "string"
+    },
+    "subject_namespace": {
+      "type": "string"
+    },
+    "subject_taxon_id": {
+      "type": "string"
+    },
+    "object_namespace": {
+      "type": "string"
+    },
+    "object_taxon_id": {
+      "type": "string"
+    },
+    "relation": {
+      "enum": [
+        "equivalent_concept",
+        "broader_than",
+        "narrower_than",
+        "overlaps",
+        "uncertain_mapping"
+      ]
+    },
+    "provider": {
+      "type": "string"
+    },
+    "provider_release": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source_uri": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

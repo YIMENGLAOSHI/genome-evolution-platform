@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence item",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "evidence_type",
+    "source_uri",
+    "method",
+    "date_accessed",
+    "claim_scope",
+    "independence_group"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "type": "string"
+    },
+    "source_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "method": {
+      "type": "string"
+    },
+    "date_accessed": {
+      "type": "string"
+    },
+    "claim_scope": {
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "source_reported",
+        "computed",
+        "independently_reproduced",
+        "experimentally_validated",
+        "externally_validated"
+      ]
+    },
+    "independence_group": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

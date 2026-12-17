@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/genome-evolution/schemas/pangenome_membership.schema.json",
+  "title": "Pangenome graph path or gene-cluster membership",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "membership_id",
+    "pangenome_id",
+    "taxon_id",
+    "sample_or_strain_id",
+    "path_or_cluster_id",
+    "method",
+    "source_uri"
+  ],
+  "properties": {
+    "membership_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pangenome_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxon_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_or_strain_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assembly_accession": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "path_or_cluster_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gene_instance_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "presence_state": {
+      "enum": [
+        "present",
+        "absent",
+        "partial",
+        "ambiguous"
+      ]
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_uri": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

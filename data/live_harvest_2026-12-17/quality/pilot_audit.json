@@ -1,0 +1,11 @@
+{
+  "assembly_records": 10,
+  "uniprot_reviewed_metadata_records": 20,
+  "taxon_records": 24,
+  "assembly_records_with_gene_counts": 7,
+  "assembly_records_with_checkm": 3,
+  "assembly_records_with_biosample": 4,
+  "sequence_payloads_downloaded": 0,
+  "raw_reads_downloaded": 0,
+  "controlled_data_downloaded": 0
+}

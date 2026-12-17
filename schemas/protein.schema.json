@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Protein instance",
+  "type": "object",
+  "required": [
+    "record_id",
+    "gene_instance_id",
+    "protein_namespace",
+    "protein_id",
+    "source_uri"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "gene_instance_id": {
+      "type": "string"
+    },
+    "protein_namespace": {
+      "type": "string"
+    },
+    "protein_id": {
+      "type": "string"
+    },
+    "sequence_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uniprot_accession": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_uri": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

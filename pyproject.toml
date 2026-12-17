@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genome-evolution-platform"
+version = "0.2.1"
+description = "Evidence-aware cross-species gene identity, evolution-event and phenotype research toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Research workspace"}]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+validation = ["jsonschema>=4.21"]
+
+[project.scripts]
+gep = "genome_evolution.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

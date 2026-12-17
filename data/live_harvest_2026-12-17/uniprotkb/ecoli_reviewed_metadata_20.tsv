@@ -1,0 +1,21 @@
+accession	entry_name	protein_name	organism_name	organism_id	gene_primary	length	reviewed
+A0A1C3NEV1	MCR2_ECOLX	Phosphatidylethanolamine transferase Mcr-2 (Polymyxin resistance protein MCR-2)	Escherichia coli	562	mcr2	538	reviewed
+P06736	HLYC_ECOLX	Protein-lysine myristoyltransferase HlyC (Hemolysin C)	Escherichia coli	562	hlyC	170	reviewed
+P09983	HLYAC_ECOLX	Hemolysin, chromosomal	Escherichia coli	562	hlyA	1023	reviewed
+P13988	TNSA_ECOLX	Transposon Tn7 transposition protein TnsA	Escherichia coli	562	tnsA	273	reviewed
+P16114	RNS_ECOLX	DNA-binding dual transcriptional regulator Rns	Escherichia coli	562	rns	265	reviewed
+P22997	PARB4_ECOLX	Protein ParB	Escherichia coli	562	parB	177	reviewed
+P62593	BLAT_ECOLX	Beta-lactamase TEM	Escherichia coli	562	bla	286	reviewed
+Q03155	AIDA_ECOLX	Autotransporter adhesin AIDA-I	Escherichia coli	562	aidA	1286	reviewed
+Q46731	TN5P_ECOLX	Transposase for transposon Tn5	Escherichia coli	562	tnpA	476	reviewed
+Q46944	T2E29_ECOLX	Type II restriction enzyme Eco29kI	Escherichia coli	562	eco29kIR	214	reviewed
+Q47098	HPCH_ECOLX	4-hydroxy-2-oxo-heptane-1,7-dioate aldolase	Escherichia coli	562	hpcH	262	reviewed
+Q6E7F1	FCF2_ECOLX	dTDP-fucopyranose mutase	Escherichia coli	562	fcf2	377	reviewed
+Q6TDU5	TRAI3_ECOLX	Multifunctional conjugation protein TraI	Escherichia coli	562	traI	1756	reviewed
+Q9X2V7	MCJA_ECOLX	Microcin J25	Escherichia coli	562	mcjA	58	reviewed
+A6M9B7	GLCT_ECOLX	O-antigen biosynthesis glycosyltransferase WclY	Escherichia coli	562	wclY	353	reviewed
+J7I4B7	WBDD_ECOLX	O-antigen chain terminator bifunctional methyltransferase/kinase WbdD	Escherichia coli	562	wbdD	708	reviewed
+M4QN28	WBDA_ECOLX	Serotype-specific mannosyltransferase WbdA	Escherichia coli	562	wbdA	840	reviewed
+P13658	MBEA_ECOLX	DNA relaxase MbeA	Escherichia coli	562	mbeA	517	reviewed
+P13989	TNSB_ECOLX	Transposon Tn7 transposition protein TnsB	Escherichia coli	562	tnsB	702	reviewed
+P28585	BLC1_ECOLX	Beta-lactamase CTX-M-1	Escherichia coli	562	bla	291	reviewed

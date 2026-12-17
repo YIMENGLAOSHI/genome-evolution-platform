@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Genome sequence record",
+  "type": "object",
+  "required": [
+    "record_id",
+    "taxon_id",
+    "assembly_accession",
+    "sequence_id",
+    "sequence_role",
+    "length_bp",
+    "molecule_type",
+    "source_uri",
+    "source_version"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "taxon_id": {
+      "type": "string"
+    },
+    "assembly_accession": {
+      "type": "string"
+    },
+    "sequence_id": {
+      "type": "string"
+    },
+    "sequence_role": {
+      "enum": [
+        "chromosome",
+        "plasmid",
+        "mitochondrion",
+        "chloroplast",
+        "viral_segment",
+        "scaffold",
+        "contig",
+        "unplaced",
+        "other"
+      ]
+    },
+    "length_bp": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "molecule_type": {
+      "enum": [
+        "DNA",
+        "RNA",
+        "unknown"
+      ]
+    },
+    "topology": {
+      "enum": [
+        "linear",
+        "circular",
+        "unknown"
+      ]
+    },
+    "accession_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sequence_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_uri": {
+      "type": "string"
+    },
+    "source_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

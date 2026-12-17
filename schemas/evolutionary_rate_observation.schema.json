@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/genome-evolution/schemas/evolutionary_rate_observation.schema.json",
+  "title": "Gene family evolutionary rate observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_id",
+    "gene_family_id",
+    "branch_id",
+    "metric",
+    "value",
+    "method",
+    "method_version",
+    "source_uri"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gene_family_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "branch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric": {
+      "enum": [
+        "dN",
+        "dS",
+        "dN_dS",
+        "substitution_rate",
+        "indel_rate",
+        "turnover_rate",
+        "other"
+      ]
+    },
+    "value": {
+      "type": "number"
+    },
+    "standard_error": {
+      "type": "number",
+      "minimum": 0
+    },
+    "confidence_interval": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_uri": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

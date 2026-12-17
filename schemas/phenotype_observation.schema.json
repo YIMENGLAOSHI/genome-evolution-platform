@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/genome-evolution/schemas/phenotype_observation.schema.json",
+  "title": "Observed phenotype value in biological context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_id",
+    "taxon_id",
+    "sample_id",
+    "phenotype_id",
+    "value",
+    "unit",
+    "environment",
+    "tissue",
+    "developmental_stage",
+    "source_uri"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxon_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phenotype_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ontology_namespace": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "value": {},
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tissue": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "developmental_stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sex_or_mating_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "condition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "measurement_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "replicate_group": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_uri": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

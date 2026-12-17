@@ -1,0 +1,165 @@
+# Metadata-only catalog. Check source terms, versions and access conditions before redistribution.
+sources:
+  - id: NCBI_DATASETS
+    domain: genome_assembly
+    url: https://www.ncbi.nlm.nih.gov/datasets/
+    access: public_metadata_and_public_files
+    adapter: NCBI Datasets CLI/API
+    priority: P0
+  - id: NCBI_TAXONOMY
+    domain: taxonomy
+    url: https://www.ncbi.nlm.nih.gov/taxonomy
+    access: public
+    adapter: NCBI E-utilities
+    priority: P0
+  - id: GTDB
+    domain: bacterial_archaeal_taxonomy
+    url: https://gtdb.ecogenomic.org/
+    access: public_release_download
+    adapter: release bundle + metadata parser
+    priority: P0
+  - id: OMA
+    domain: orthology_gene_families
+    url: https://omabrowser.org/oma/current/
+    access: public_download_subject_to_terms
+    adapter: OMA TSV/OrthoXML/HOG
+    priority: P0
+  - id: eggNOG
+    domain: orthology_function
+    url: https://eggnog.embl.de/
+    access: public_release_subject_to_terms
+    adapter: eggNOG mapper / downloadable annotation
+    priority: P0
+  - id: ENSEMBL_COMPARA
+    domain: gene_trees_synteny
+    url: https://www.ensembl.org/info/genome/compara/
+    access: public
+    adapter: REST/Compara dumps
+    priority: P1
+  - id: UNIPROT
+    domain: protein_sequence_function
+    url: https://www.uniprot.org/help/api
+    access: public_api_subject_to_terms
+    adapter: UniProt REST
+    priority: P0
+  - id: GENE_ONTOLOGY
+    domain: function_ontology
+    url: https://www.geneontology.org/docs/tools-guide/
+    access: public
+    adapter: GO API / GAF
+    priority: P0
+  - id: BGEE
+    domain: cross_species_expression
+    url: https://www.bgee.org/download/processed-expression-values
+    access: CC0 stated for listed processed data; verify release
+    adapter: FTP / BgeeDB / H5AD
+    priority: P1
+  - id: MONARCH
+    domain: gene_disease_phenotype_graph
+    url: https://monarchinitiative.org/
+    access: public_data_with_source_licenses
+    adapter: Biolink / KG exports
+    priority: P1
+  - id: BIOGRID
+    domain: molecular_interactions
+    url: https://thebiogrid.org/
+    access: registration_or_terms_may_apply
+    adapter: BioGRID downloads
+    priority: P1
+  - id: GWAS_CATALOG
+    domain: genotype_phenotype_associations
+    url: https://www.ebi.ac.uk/gwas/docs/programmatic-access/rest-api/
+    access: public_api
+    adapter: REST API v2 only
+    priority: P1
+  - id: OPEN_TARGETS
+    domain: target_disease_phenotype
+    url: https://platform-docs.opentargets.org/data-access/graphql-api
+    access: public_api_and_data_download
+    adapter: current-release GraphQL / bulk download
+    priority: P1
+  - id: ICTV
+    domain: virus_taxonomy
+    url: https://ictv.global/
+    access: public_release
+    adapter: taxonomy release
+    priority: P1
+  - id: ENA_SRA
+    domain: raw_sequence_archives
+    url: https://www.ebi.ac.uk/ena/browser/home
+    access: public_and_controlled_mixed
+    adapter: ENA portal API / SRA toolkit
+    priority: P1
+  - id: SYNBIOHUB
+    domain: synthetic_construct_provenance
+    url: https://synbiohub.org/
+    access: instance_and_record_specific
+    adapter: SBOL / SynBioHub API
+    priority: P1
+  - id: COSMIC
+    domain: cancer_mutational_signatures
+    url: https://cancer.sanger.ac.uk/signatures/sbs/sbs96/
+    access: licensing/registration dependent
+    adapter: signature downloads
+    priority: P2
+
+  - id: GBIF
+    domain: biodiversity_taxonomy_crosswalk
+    url: https://www.gbif.org/developer/summary
+    access: public_api_with_terms
+    adapter: GBIF species API; never substitutes for genome assembly ID
+    priority: P2
+  - id: Catalogue_of_Life
+    domain: taxonomy_crosswalk
+    url: https://www.catalogueoflife.org/
+    access: release_and_license_specific
+    adapter: checklist version import
+    priority: P2
+  - id: OrthoDB
+    domain: hierarchical_orthology
+    url: https://www.orthodb.org/
+    access: public_release_subject_to_terms
+    adapter: HOG import
+    priority: P1
+  - id: InterPro
+    domain: protein_families_domains
+    url: https://www.ebi.ac.uk/interpro/
+    access: public_with_source_terms
+    adapter: InterProScan or API
+    priority: P1
+  - id: Rfam
+    domain: noncoding_RNA_families
+    url: https://rfam.org/
+    access: public_release
+    adapter: family and covariance model downloads
+    priority: P2
+  - id: WormBase
+    domain: nematode_genetics_phenotype
+    url: https://wormbase.org/
+    access: public_release
+    adapter: release data files
+    priority: P2
+  - id: FlyBase
+    domain: drosophila_genetics_phenotype
+    url: https://flybase.org/
+    access: public_release
+    adapter: release data files
+    priority: P2
+  - id: TAIR
+    domain: arabidopsis_genetics
+    url: https://www.arabidopsis.org/
+    access: public_with_terms
+    adapter: bulk downloads
+    priority: P2
+  - id: Gramene
+    domain: plant_comparative_genomics
+    url: https://www.gramene.org/
+    access: public_release
+    adapter: comparative genomics downloads
+    priority: P2
+  - id: Ensembl_nonvertebrates
+    domain: nonvertebrate_gene_compara
+    url: https://www.ensembl.org/info/data/ftp/index.html
+    access: public_release
+    adapter: Plants/Metazoa/Fungi/Protists release data
+    priority: P1

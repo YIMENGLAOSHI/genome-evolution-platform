@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Transcript instance",
+  "type": "object",
+  "required": [
+    "record_id",
+    "gene_instance_id",
+    "assembly_accession",
+    "transcript_namespace",
+    "transcript_id",
+    "source_uri"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "gene_instance_id": {
+      "type": "string"
+    },
+    "assembly_accession": {
+      "type": "string"
+    },
+    "transcript_namespace": {
+      "type": "string"
+    },
+    "transcript_id": {
+      "type": "string"
+    },
+    "biotype": {
+      "type": "string"
+    },
+    "sequence_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_uri": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/genome-evolution-platform/schemas/protein_metadata_observation.schema.json",
+  "title": "Unlinked protein metadata observation",
+  "type": "object",
+  "required": ["record_id", "record_type", "protein_namespace", "protein_id", "organism_taxon_id", "protein_name", "length", "reviewed", "source_uri", "source_version"],
+  "properties": {
+    "record_id": {"type": "string"},
+    "record_type": {"const": "protein_metadata_observation"},
+    "protein_namespace": {"type": "string"},
+    "protein_id": {"type": "string"},
+    "uniprot_accession": {"type": "string"},
+    "entry_name": {"type": ["string", "null"]},
+    "protein_name": {"type": "string"},
+    "organism_taxon_id": {"type": "string"},
+    "gene_primary": {"type": ["string", "null"]},
+    "length": {"type": "integer", "minimum": 1},
+    "reviewed": {"type": "boolean"},
+    "source_uri": {"type": "string", "format": "uri"},
+    "source_version": {"type": "string"}
+  },
+  "additionalProperties": true
+}

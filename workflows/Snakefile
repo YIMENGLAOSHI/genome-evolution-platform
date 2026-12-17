@@ -1,0 +1,14 @@
+# Optional workflow scaffold. Install Snakemake separately; no data are fetched implicitly.
+configfile: "../config/workflow.yaml"
+
+rule all:
+    input:
+        config["normalized_gene_jsonl"]
+
+rule validate_gene_jsonl:
+    input:
+        config["raw_gene_jsonl"]
+    output:
+        config["normalized_gene_jsonl"]
+    shell:
+        "mkdir -p $(dirname {output}) && PYTHONPATH=../src python -m genome_evolution.cli validate-gene-jsonl {input} > {output}.validation.json && cp {input} {output}"

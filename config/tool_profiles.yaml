@@ -1,0 +1,35 @@
+# Templates only. Install each tool, confirm its version/help/license, then adapt argv to the pinned release.
+# No upstream tool is executed implicitly by this repository.
+profiles:
+  orthofinder:
+    software_id: OrthoFinder
+    purpose: orthogroup_and_gene_tree_inference
+    example_argv: [orthofinder, -f, INPUT_PROTEOME_DIR, -S, diamond]
+    inputs: [protein_fasta_by_species]
+    expected_outputs: [Orthogroups.tsv, Species_Tree/SpeciesTree_rooted.txt, Gene_Trees]
+  iqtree3:
+    software_id: IQ-TREE-3
+    purpose: maximum_likelihood_gene_or_species_tree
+    example_argv: [iqtree3, -s, ALIGNMENT.fasta, -m, MFP, -B, "1000"]
+    inputs: [aligned_fasta]
+    expected_outputs: [treefile, log, iqtree]
+  hgt_candidate_screen:
+    software_id: HGTector2
+    purpose: horizontal_gene_transfer_candidate_screening
+    inputs: [protein_sequences, taxonomy_mapping, taxon_sampling_manifest]
+    expected_outputs: [candidate_transfer_table, method_log]
+  pggb:
+    software_id: PGGB
+    purpose: pangenome_graph_construction
+    inputs: [multi_genome_fasta, sequence_names]
+    expected_outputs: [graph_gfa, path_manifest]
+  phylogenetic_network:
+    software_id: SNaQ.jl
+    purpose: level1_phylogenetic_network_inference
+    inputs: [gene_trees, species_sampling_definition]
+    expected_outputs: [network_topology, fit_summary]
+  hybridization_test:
+    software_id: HyDe
+    purpose: phylogenetic_hybridization_test
+    inputs: [genotype_or_site_pattern_matrix, taxon_tree]
+    expected_outputs: [hybridization_test_results]

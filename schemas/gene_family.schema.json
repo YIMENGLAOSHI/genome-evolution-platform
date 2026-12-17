@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provider-scoped Gene Family",
+  "type": "object",
+  "required": [
+    "record_id",
+    "provider",
+    "provider_release",
+    "provider_family_id",
+    "members",
+    "method",
+    "source_uri"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "provider_release": {
+      "type": "string"
+    },
+    "provider_family_id": {
+      "type": "string"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "method": {
+      "type": "string"
+    },
+    "taxonomic_scope": {
+      "type": "string"
+    },
+    "source_uri": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

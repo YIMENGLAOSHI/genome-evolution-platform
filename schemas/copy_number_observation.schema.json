@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sample-time-specific copy number observation",
+  "type": "object",
+  "required": [
+    "observation_id",
+    "gene_instance_id",
+    "taxon_id",
+    "sample_id",
+    "timepoint",
+    "copy_number",
+    "method",
+    "source_uri"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string"
+    },
+    "gene_instance_id": {
+      "type": "string"
+    },
+    "taxon_id": {
+      "type": "string"
+    },
+    "sample_id": {
+      "type": "string"
+    },
+    "timepoint": {
+      "type": "string"
+    },
+    "copy_number": {
+      "type": "number",
+      "minimum": 0
+    },
+    "ploidy_context": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "uncertainty": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "method": {
+      "type": "string"
+    },
+    "source_uri": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

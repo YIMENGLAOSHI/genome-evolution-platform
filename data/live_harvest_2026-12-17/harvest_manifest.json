@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-12-17",
+  "records": {
+    "taxonomy": 24,
+    "assembly_metadata": 10,
+    "gene_metadata_observations": 5
+  },
+  "sources": [
+    "NCBI Taxonomy ESummary",
+    "NCBI Datasets v2 genome dataset_report",
+    "NCBI Gene ESummary"
+  ],
+  "queries": [
+    {
+      "source": "NCBI Taxonomy ESummary",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=taxonomy&id=9606,10090,7227,7955,3702,4565,4932,27292,562,1423,11320,2697049,10665,5741,5833,2246,2190,243232,36329,511145,559292&retmode=json",
+      "returned_records": 21
+    },
+    {
+      "source": "NCBI Datasets v2",
+      "page_size": 1,
+      "taxon_queries": [
+        "9606",
+        "10090",
+        "562",
+        "4932",
+        "3702",
+        "2190",
+        "5833",
+        "2697049",
+        "2246",
+        "11320"
+      ],
+      "returned_assembly_seed_records": 10
+    },
+    {
+      "source": "NCBI Taxonomy ESummary",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=taxonomy&id=2246,243232,36329,511145,559292,571644,309800,211044&retmode=json",
+      "returned_records": 8,
+      "note": "includes merged taxon 571644 and assembly strain/isolate taxids"
+    },
+    {
+      "source": "NCBI Gene ESummary",
+      "ids": [
+        945006,
+        7157,
+        22059,
+        852457,
+        830878
+      ],
+      "returned_records": 5,
+      "note": "Representative bacterial, human, mouse, yeast and plant gene metadata; raw chrstart/chrstop retained without coordinate normalization."
+    }
+  ],
+  "notes": [
+    "The assembly sample is one API page record per selected taxon query, not an exhaustive harvest.",
+    "API total_count values are recorded exactly as returned and must not be interpreted as unique assemblies without provider-specific deduplication.",
+    "The E. coli species query returns strain-level assembly TaxIDs; each assembly record preserves organism_taxon_id from the response.",
+    "TaxID 407022 in the earlier draft panel was wrong for Haloferax volcanii and was replaced with NCBI TaxID 2246.",
+    "Gene records are source metadata observations, not canonical Gene Instances. Raw NCBI ESummary chrstart/chrstop values are preserved with an explicit unnormalized coordinate label; do not use as BED/GFF coordinates without a separately verified conversion."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "genome_evolution_schema": "1.0.1",
+  "locus_symbol_schema": "2.0.0",
+  "json_schema_draft": "2020-12",
+  "identity_rules": {
+    "gene_instance": "taxon + assembly accession + source namespace + source gene ID",
+    "gene_family": "provider + release + provider family ID"
+  },
+  "records": [
+    "ancestral_gene_state.schema.json",
+    "assembly.schema.json",
+    "construct_provenance.schema.json",
+    "copy_number_observation.schema.json",
+    "evidence_item.schema.json",
+    "evolutionary_event.schema.json",
+    "evolutionary_rate_observation.schema.json",
+    "gene_expression_observation.schema.json",
+    "gene_family.schema.json",
+    "gene_instance.schema.json",
+    "gene_regulatory_assertion.schema.json",
+    "interaction_assertion.schema.json",
+    "locus_symbol.schema.json",
+    "organism_sample.schema.json",
+    "orthology_assertion.schema.json",
+    "pangenome_membership.schema.json",
+    "phenotype_association.schema.json",
+    "phenotype_observation.schema.json",
+    "phylogeny.schema.json",
+    "protein.schema.json",
+    "protein_domain_observation.schema.json",
+    "provenance.schema.json",
+    "reticulation_edge.schema.json",
+    "sequence_record.schema.json",
+    "taxon.schema.json",
+    "taxon_mapping_assertion.schema.json",
+    "transcript.schema.json",
+    "variant_observation.schema.json",
+    "gene_metadata_observation.schema.json"
+  ],
+  "versioning_policy": "breaking semantic changes require a major schema version; additive optional fields require a minor version; bug fixes or descriptions require a patch version"
+}

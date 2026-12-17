@@ -1,0 +1,50 @@
+{
+  "retrieved_at": "2026-12-17",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 3433,
+      "sha256": "0b3827941fce3043068634ff7f2c6c25545afaaca5828675dca2440ed1d46892"
+    },
+    {
+      "path": "harvest_manifest.json",
+      "size_bytes": 2344,
+      "sha256": "53e48dfb73a660046aa284918a896635dede76fde79c3108a2cdd655dd92acb7"
+    },
+    {
+      "path": "ncbi_datasets/assembly_seed.jsonl",
+      "size_bytes": 10094,
+      "sha256": "e0765ff4a4973bc1c07ec491d08c701b0b04f6c8cff5704377bb5747a5cb50c2"
+    },
+    {
+      "path": "ncbi_gene/gene_metadata_seed.jsonl",
+      "size_bytes": 5006,
+      "sha256": "9439364001a863e5a712e5729ef7483d463c66304bd7b3307a179d03f0d50df3"
+    },
+    {
+      "path": "ncbi_taxonomy/taxa_seed.jsonl",
+      "size_bytes": 12609,
+      "sha256": "c109c212fdaba031fecf9b1f56c493feb62c3894ed0e76aa69cf660735c78ba3"
+    },
+    {
+      "path": "quality/assembly_seed_summary.csv",
+      "size_bytes": 2514,
+      "sha256": "fa1b521d257d1c86baa6d108e2c03ac8a65c60253f197447c84614f39b4dea6c"
+    },
+    {
+      "path": "quality/pilot_audit.json",
+      "size_bytes": 315,
+      "sha256": "ae2eae2cf0b27cf8b93858911684758183ae148faa220d40c0f57141bb32d88b"
+    },
+    {
+      "path": "quality/taxon_panel_corrections.csv",
+      "size_bytes": 628,
+      "sha256": "66191d3b83d82c3111bcc766171d9471b440fff811d558aea3fb82e0ba89aaac"
+    },
+    {
+      "path": "uniprotkb/ecoli_reviewed_metadata_20.tsv",
+      "size_bytes": 2003,
+      "sha256": "dae104a0c6fdc435e08ac190471ba4afc079c6e6cf51873ba7b8e4aee0f8ce63"
+    }
+  ]
+}

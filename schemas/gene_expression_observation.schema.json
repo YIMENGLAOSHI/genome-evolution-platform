@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gene expression observation",
+  "type": "object",
+  "required": [
+    "observation_id",
+    "gene_instance_id",
+    "taxon_id",
+    "sample_id",
+    "assay_id",
+    "measurement",
+    "unit",
+    "tissue",
+    "cell_type",
+    "developmental_stage",
+    "condition",
+    "source_uri"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string"
+    },
+    "gene_instance_id": {
+      "type": "string"
+    },
+    "taxon_id": {
+      "type": "string"
+    },
+    "sample_id": {
+      "type": "string"
+    },
+    "assay_id": {
+      "type": "string"
+    },
+    "measurement": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string"
+    },
+    "normalization": {
+      "type": "string"
+    },
+    "tissue": {
+      "type": "string"
+    },
+    "cell_type": {
+      "type": "string"
+    },
+    "developmental_stage": {
+      "type": "string"
+    },
+    "condition": {
+      "type": "string"
+    },
+    "replicate_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_uri": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

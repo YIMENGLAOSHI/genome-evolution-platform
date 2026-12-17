@@ -1,0 +1,2 @@
+raw_gene_jsonl: ../examples/genes.synthetic.jsonl
+normalized_gene_jsonl: ../data/normalized/genes.synthetic.jsonl

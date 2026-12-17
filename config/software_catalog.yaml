@@ -1,0 +1,81 @@
+repositories:
+  - id: 'OrthoFinder'
+    url: 'https://github.com/OrthoFinder/OrthoFinder'
+    purpose: 'Orthogroups, gene trees, species tree, duplication'
+    priority: P0
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'FastOMA'
+    url: 'https://github.com/DessimozLab/FastOMA'
+    purpose: 'Large-scale orthology inference'
+    priority: P0
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'IQ-TREE 3'
+    url: 'https://github.com/iqtree/iqtree3'
+    purpose: 'Maximum-likelihood phylogeny'
+    priority: P0
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'eggNOG-mapper'
+    url: 'https://github.com/eggnogdb/eggnog-mapper'
+    purpose: 'Orthology-based function transfer'
+    priority: P0
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'HGTector2'
+    url: 'https://github.com/qiyunlab/HGTector'
+    purpose: 'HGT candidate screening'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'SNaQ.jl'
+    url: 'https://github.com/juliaphylo/SNaQ.jl'
+    purpose: 'Phylogenetic networks under level-1 assumptions'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'HyDe'
+    url: 'https://github.com/FePhyFoFum/HyDe'
+    purpose: 'Phylogenetic hybridization tests'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'PGGB'
+    url: 'https://github.com/pangenome/pggb'
+    purpose: 'Pangenome graph construction'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'vg'
+    url: 'https://github.com/vgteam/vg'
+    purpose: 'Variation graph toolkit'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'minigraph'
+    url: 'https://github.com/lh3/minigraph'
+    purpose: 'Sequence graph construction'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'Panaroo'
+    url: 'https://github.com/gtonkinhill/panaroo'
+    purpose: 'Microbial pangenome analysis'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'PPanGGOLiN'
+    url: 'https://github.com/labgem/PPanGGOLiN'
+    purpose: 'Microbial pangenome partitioning'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'SyRI'
+    url: 'https://github.com/schneebergerlab/syri'
+    purpose: 'Structural rearrangement and synteny analysis'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'BgeeDB'
+    url: 'https://github.com/BgeeDB'
+    purpose: 'Expression data access'
+    priority: P2
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'SynBioHub'
+    url: 'https://github.com/SynBioHub/synbiohub'
+    purpose: 'Synthetic biology design/provenance'
+    priority: P1
+    license_review: 'required_before_install_or_redistribution'
+  - id: 'ctdna-modeling'
+    url: 'https://github.com/yimeng2026/ctdna-modeling'
+    purpose: 'Cancer liquid biopsy subproject'
+    priority: P0
+    license_review: 'required_before_install_or_redistribution'

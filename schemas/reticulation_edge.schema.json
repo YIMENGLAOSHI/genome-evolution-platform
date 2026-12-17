@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reticulation edge assertion",
+  "type": "object",
+  "required": [
+    "edge_id",
+    "network_id",
+    "source_lineage_id",
+    "target_lineage_id",
+    "process",
+    "method",
+    "evidence",
+    "source_uri"
+  ],
+  "properties": {
+    "edge_id": {
+      "type": "string"
+    },
+    "network_id": {
+      "type": "string"
+    },
+    "source_lineage_id": {
+      "type": "string"
+    },
+    "target_lineage_id": {
+      "type": "string"
+    },
+    "process": {
+      "enum": [
+        "hybridization",
+        "introgression",
+        "horizontal_gene_transfer",
+        "endosymbiosis",
+        "recombination",
+        "other"
+      ]
+    },
+    "time_interval": {
+      "type": "object"
+    },
+    "inheritance_weight": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "method": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_uri": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

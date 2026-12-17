@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/genome-evolution/schemas/gene_regulatory_assertion.schema.json",
+  "title": "Gene regulatory relationship assertion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assertion_id",
+    "regulator_gene_id",
+    "target_gene_id",
+    "taxon_id",
+    "predicate",
+    "effect_direction",
+    "context",
+    "method",
+    "evidence",
+    "source_uri"
+  ],
+  "properties": {
+    "assertion_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regulator_gene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_gene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxon_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "predicate": {
+      "enum": [
+        "regulates_transcription",
+        "regulates_translation",
+        "chromatin_association",
+        "enhances_expression",
+        "represses_expression",
+        "unknown_regulatory_relation"
+      ]
+    },
+    "effect_direction": {
+      "enum": [
+        "positive",
+        "negative",
+        "context_dependent",
+        "unknown"
+      ]
+    },
+    "context": {
+      "type": "object"
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_uri": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

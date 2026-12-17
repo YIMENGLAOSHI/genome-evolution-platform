@@ -1,0 +1,941 @@
+{
+  "project": "genome-evolution-platform",
+  "version": "0.2.1",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size_bytes": 351,
+      "sha256": "3818fb72e7fc8a764688b0268fa71d66836380312b9650da1f7e535325cc2d79"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1075,
+      "sha256": "4f26ef6ee8ed17a5bc1c5e1713d8ba2e7b7f9196c94eb9c386434ef6a30d9c4c"
+    },
+    {
+      "path": "Makefile",
+      "size_bytes": 510,
+      "sha256": "94442588f515aef64512aa2caba75b77b25ae8cd6075a6b39b4edeb8dee047bd"
+    },
+    {
+      "path": "NOTICE.md",
+      "size_bytes": 530,
+      "sha256": "e99edcb332faa40b539da7168b4bb94b7ce4087ab8ef4ac706e8cebcbb4d4a2e"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5948,
+      "sha256": "22bcf1e2d756a98772d88efbf7118d68a3c42dda533684a72927810adc810d47"
+    },
+    {
+      "path": "archives/2026-12-17_upload_full_delivery.zip",
+      "size_bytes": 8822220,
+      "sha256": "83ede1b3ecf98b35a8f3ab4fe1e4adb21e0febfb11fbb3b53e51bf7c3c673599"
+    },
+    {
+      "path": "archives/2026-12-17_upload_genome-evolution-platform_0.2.1.zip",
+      "size_bytes": 182677,
+      "sha256": "62cd25ce86cacb16b4bea38c72eca7b042f5d83ec28cd220a03ed67f53910565"
+    },
+    {
+      "path": "archives/ctDNA_全面推进_可复现研究全量交付包_2026-12-17.zip",
+      "size_bytes": 2910109,
+      "sha256": "fb050306dac59569bdf37498d9388de27a32964c3d69ba4a6b336da3dd625790"
+    },
+    {
+      "path": "archives/genome-evolution-platform_0.1.0_2026-12-17.zip",
+      "size_bytes": 140733,
+      "sha256": "e6c5f003def053968d7a8c20e6573b643adb2b45b8ff5142731b67bbfff58567"
+    },
+    {
+      "path": "archives/genome-evolution-platform_0.2.1_2026-12-17.zip",
+      "size_bytes": 182677,
+      "sha256": "62cd25ce86cacb16b4bea38c72eca7b042f5d83ec28cd220a03ed67f53910565"
+    },
+    {
+      "path": "archives/genome-evolution-platform_0.2.1_2026-12-17.zip.sha256",
+      "size_bytes": 113,
+      "sha256": "9503a29e119b1bee2f7ad7e2261f97f6f4c2fcd5683706ea0ceca2c69ba31cd5"
+    },
+    {
+      "path": "archives/legacy_exports_2026-12-17/README_历史交付版本说明.md",
+      "size_bytes": 980,
+      "sha256": "0131e1f04925e3d0b9a68ab83f11e6afe0d6f341295d42de7b882ff5f0e60237"
+    },
+    {
+      "path": "archives/legacy_exports_2026-12-17/ctDNA_GitHub工程目录_2026-12-17.csv",
+      "size_bytes": 7316,
+      "sha256": "449e360a7267e0e79d4fc5400aee68b7fb4d6a588504701c800a99da1a28c41f"
+    },
+    {
+      "path": "archives/legacy_exports_2026-12-17/ctDNA_研究扩展包_数据目录与GitHub工程_2026-12-17.zip",
+      "size_bytes": 745887,
+      "sha256": "7d283982db776cd7bcfe00c8c1af001c908b24d821c6db69ffdc2b03f8f2cb60"
+    },
+    {
+      "path": "archives/legacy_exports_2026-12-17/ctDNA数据资源目录_2026-12-17.csv",
+      "size_bytes": 15237,
+      "sha256": "c59d123423d7f0b5c5af1f222505dca3b5c13e8ffaab5948f62faeb4ec3643e8"
+    },
+    {
+      "path": "archives/legacy_exports_2026-12-17/ctDNA项目全面推进与可复现研究交付报告_2026-12-17.docx",
+      "size_bytes": 56512,
+      "sha256": "00433ac434c54c2f3955dd1884ec080e10b07771932b146e1604b63c2609910b"
+    },
+    {
+      "path": "archives/legacy_exports_2026-12-17/ctDNA项目全面推进与可复现研究交付报告_2026-12-17.pdf",
+      "size_bytes": 654629,
+      "sha256": "014f27fe68ee870f5d647997648cebe1a63e84def9b49b7abc3b1d918e3ad60a"
+    },
+    {
+      "path": "archives/legacy_exports_2026-12-17/ctDNA项目系统性评估与研究扩展路线图_2026-12-17.docx",
+      "size_bytes": 63162,
+      "sha256": "78cec4b17fb6903dc294e212ea1f2de8a92c5eb26e79b4326849f55e5c8e1050"
+    },
+    {
+      "path": "archives/legacy_exports_2026-12-17/跨物种基因演化_ctDNA综合科研平台_上一版整合快照_2026-12-17.zip",
+      "size_bytes": 3596788,
+      "sha256": "1001c42e74b553528e8783f44e287869778d5ab3daaaf4cb5eb1de3678196a05"
+    },
+    {
+      "path": "catalogs/README.md",
+      "size_bytes": 801,
+      "sha256": "449621d584b97ce8244a9237fff8ab6b8713a46f9dda4fcf802cd4e9aa76af45"
+    },
+    {
+      "path": "catalogs/data_sources.csv",
+      "size_bytes": 4687,
+      "sha256": "97adbfcfbf6597bb1f289c2437ee6e31d4ae583dc2df7f4d8d03ac3f5569f724"
+    },
+    {
+      "path": "catalogs/software.csv",
+      "size_bytes": 2049,
+      "sha256": "d66896a724fc7f951f6ce2e5779776a191ef928d18dc41b60f75a4445d9c2fab"
+    },
+    {
+      "path": "config/benchmark_panels.csv",
+      "size_bytes": 1699,
+      "sha256": "8d7a406ba4c742de92f2ab49e401f8321fb0099627a9394d0ea0e612aa69c41f"
+    },
+    {
+      "path": "config/representative_taxa.csv",
+      "size_bytes": 1816,
+      "sha256": "02af15befa7f4f9ac429bbe873757506f9a97698bfc0b34c08c141202914fc70"
+    },
+    {
+      "path": "config/software_catalog.yaml",
+      "size_bytes": 3148,
+      "sha256": "74ae7ee3f7c59290438d955032be29e5f90ee3a35100a46a0f907c078b4640cc"
+    },
+    {
+      "path": "config/source_catalog.yaml",
+      "size_bytes": 5178,
+      "sha256": "3c586ea487c950c9ef1e5f2a8aeb7d87f85b4e3e451ad1f41b724acc86f614d6"
+    },
+    {
+      "path": "config/tool_profiles.yaml",
+      "size_bytes": 1527,
+      "sha256": "8181a40896fbce2876aeefe8c022fa5c970daf4a14d6643c9752fa47fda8fcbe"
+    },
+    {
+      "path": "config/workflow.yaml",
+      "size_bytes": 114,
+      "sha256": "ff8849975e68ca53b22a8364bdc3fcdbb85dbd4df1d1cf689f28c6d87e69d927"
+    },
+    {
+      "path": "conversation_archive/2026-12-17_本对话逐轮归档_用户原文与助手工作记录.md",
+      "size_bytes": 8052,
+      "sha256": "95a2b1b60e36a6563f358b9a520b5aa0bdf515c8c2b4c8c9792a17cd547b4f2d"
+    },
+    {
+      "path": "conversation_archive/2026-12-17_用户提供的LocusSymbolizer_v1与跨物种目标_内容索引.md",
+      "size_bytes": 2419,
+      "sha256": "a7938415fd881666610ca0798bed6dea7be867b1fa5df9bfe52adacf27547a6a"
+    },
+    {
+      "path": "conversation_archive/2026-12-17_用户提供的LocusSymbolizer_v1完整文本_归档.md",
+      "size_bytes": 7213,
+      "sha256": "bdec2e0766718eb3b87103648183690b032837c280fc338490a499891fc212ba"
+    },
+    {
+      "path": "conversation_archive/2026-12-17_跨物种演化平台工作记录.md",
+      "size_bytes": 4678,
+      "sha256": "89bc071b8afd15f909f036a98c446a9071292d382c7c84edabfa250120c269bc"
+    },
+    {
+      "path": "data/README.md",
+      "size_bytes": 318,
+      "sha256": "a44d1159879f5e32ab9d19cb5515d8e3cbfba36b742b9211ac063937455a5356"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/README.md",
+      "size_bytes": 3433,
+      "sha256": "0b3827941fce3043068634ff7f2c6c25545afaaca5828675dca2440ed1d46892"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/file_manifest.json",
+      "size_bytes": 1570,
+      "sha256": "4c51032b601e103a3fda2974358a40b40492c56d81d270d5db8f6716ed201ebf"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/harvest_manifest.json",
+      "size_bytes": 2344,
+      "sha256": "53e48dfb73a660046aa284918a896635dede76fde79c3108a2cdd655dd92acb7"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/ncbi_datasets/assembly_seed.jsonl",
+      "size_bytes": 10094,
+      "sha256": "e0765ff4a4973bc1c07ec491d08c701b0b04f6c8cff5704377bb5747a5cb50c2"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/ncbi_gene/gene_metadata_seed.jsonl",
+      "size_bytes": 5006,
+      "sha256": "9439364001a863e5a712e5729ef7483d463c66304bd7b3307a179d03f0d50df3"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/ncbi_taxonomy/taxa_seed.jsonl",
+      "size_bytes": 12609,
+      "sha256": "c109c212fdaba031fecf9b1f56c493feb62c3894ed0e76aa69cf660735c78ba3"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/quality/assembly_seed_summary.csv",
+      "size_bytes": 2514,
+      "sha256": "fa1b521d257d1c86baa6d108e2c03ac8a65c60253f197447c84614f39b4dea6c"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/quality/pilot_audit.json",
+      "size_bytes": 315,
+      "sha256": "ae2eae2cf0b27cf8b93858911684758183ae148faa220d40c0f57141bb32d88b"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/quality/taxon_panel_corrections.csv",
+      "size_bytes": 628,
+      "sha256": "66191d3b83d82c3111bcc766171d9471b440fff811d558aea3fb82e0ba89aaac"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/uniprotkb/ecoli_reviewed_metadata_20.tsv",
+      "size_bytes": 2003,
+      "sha256": "dae104a0c6fdc435e08ac190471ba4afc079c6e6cf51873ba7b8e4aee0f8ce63"
+    },
+    {
+      "path": "data/normalized_live_harvest_2026-12-17/assemblies.jsonl",
+      "size_bytes": 9567,
+      "sha256": "e524ab44890e3b1ad14a615a51ff322e59299fffcd83b8ac9ab7bd67d6f6aa2f"
+    },
+    {
+      "path": "data/normalized_live_harvest_2026-12-17/gene_metadata.jsonl",
+      "size_bytes": 5006,
+      "sha256": "9439364001a863e5a712e5729ef7483d463c66304bd7b3307a179d03f0d50df3"
+    },
+    {
+      "path": "data/normalized_live_harvest_2026-12-17/import_summary.json",
+      "size_bytes": 503,
+      "sha256": "96bf5d9138a4b248b0aac2fe9022d261abd2c8c7fa8770e42cbc3307e32985be"
+    },
+    {
+      "path": "data/normalized_live_harvest_2026-12-17/protein_metadata.jsonl",
+      "size_bytes": 9365,
+      "sha256": "32d81446a1bdacfa4e78ca2f336bf1c1913dfc31cac5ee49f1222901a78dae96"
+    },
+    {
+      "path": "data/normalized_live_harvest_2026-12-17/taxa.jsonl",
+      "size_bytes": 12609,
+      "sha256": "c109c212fdaba031fecf9b1f56c493feb62c3894ed0e76aa69cf660735c78ba3"
+    },
+    {
+      "path": "data/registry_seed/live_harvest.sqlite",
+      "size_bytes": 57344,
+      "sha256": "497a71a3fec9872f13aa39d06f7f7f330911a8a26a5845ebffb3ca36813032b1"
+    },
+    {
+      "path": "docs/00_EXECUTIVE_DELIVERY.md",
+      "size_bytes": 3453,
+      "sha256": "0a4395ffa9f20ebf03358fef75c10ac8edadb3cf1eb868aff3ee95766b447753"
+    },
+    {
+      "path": "docs/00_SCHEMA_V1.md",
+      "size_bytes": 1196,
+      "sha256": "08a806218aacca30ebbd3079281eda96c7b56bb20766eb6f4b43fc0442b3f13e"
+    },
+    {
+      "path": "docs/01_DATA_MODEL.md",
+      "size_bytes": 1567,
+      "sha256": "aa65c53e44560d75acdcbfcc9acda4d792ab3d7865a4a99e960146e17019a89b"
+    },
+    {
+      "path": "docs/02_EVENT_ONTOLOGY.md",
+      "size_bytes": 2159,
+      "sha256": "d0b70ff37e526b23a6f9b8cc7216962c6562c3b5becf08cbfcaa9a433b138018"
+    },
+    {
+      "path": "docs/03_SYMBOLIZER_V2.md",
+      "size_bytes": 1363,
+      "sha256": "1437f86110ac88d3b5441cd2f4bc61d038dafb9dd73aa9c6c64fd778cb63c103"
+    },
+    {
+      "path": "docs/04_DATA_INGESTION.md",
+      "size_bytes": 1684,
+      "sha256": "08295990e06ea7a5ab5d7651545d5e5fd918456dd851e1a9faf96e059719ac9e"
+    },
+    {
+      "path": "docs/05_VALIDATION_AND_KILL_CRITERIA.md",
+      "size_bytes": 1660,
+      "sha256": "46d2b41c273cf78807943b6afbc4a27d11913117d0243831fb78a93cc32e7151"
+    },
+    {
+      "path": "docs/06_ROADMAP.md",
+      "size_bytes": 1568,
+      "sha256": "9a7c023a07d3f4b1ce5f382be6aa309a5399abb53b3f0d46b7a91ac1f7a69643"
+    },
+    {
+      "path": "docs/07_RESEARCH_FRONTIER.md",
+      "size_bytes": 1443,
+      "sha256": "975af9ee37601c9a62b333b775698266c3d124b44b6514b68fb82cac9b800c68"
+    },
+    {
+      "path": "docs/08_FRONTIER_2026.md",
+      "size_bytes": 1626,
+      "sha256": "9c4879763865cf94d638161bc7b9fa93fb6a823c2cba640010a93aade8c38eb8"
+    },
+    {
+      "path": "docs/09_ctdna_modeling_review.md",
+      "size_bytes": 1748,
+      "sha256": "06b2c3b95d29731695c4afb3161e94bf43674b745fb9b885a15d4211074bc3e7"
+    },
+    {
+      "path": "docs/10_SYMBOLIZER_V2_DECISIONS.md",
+      "size_bytes": 2398,
+      "sha256": "c88e3e797c81a2eb246876ead82beffaf49733a0f2c577f14c8b10054507644b"
+    },
+    {
+      "path": "docs/11_CROSS_SPECIES_MODELS.md",
+      "size_bytes": 3200,
+      "sha256": "72af789ebbc0d98735a4fe278edf55922504ce886fb6ce8ba5d600d7431b7813"
+    },
+    {
+      "path": "docs/12_DATA_ADAPTERS_AND_TOOL_PROVENANCE.md",
+      "size_bytes": 1479,
+      "sha256": "694d9b622a5427603160067e7f457f37cb9fe81bd3fa2abbec44ada00644eb7b"
+    },
+    {
+      "path": "docs/13_FINAL_REPORT_2026-12-17.md",
+      "size_bytes": 7218,
+      "sha256": "2e10ce5be4551dc32c0fd137c9266c113a7f06ac50ce91ed618f7c0dd2ba040d"
+    },
+    {
+      "path": "docs/19_LIVE_DATA_HARVEST_2026-12-17.md",
+      "size_bytes": 6342,
+      "sha256": "c86515ce75dfcb85b510e0b2f5ba5aa9211503d2962183b1bc8c52840a1519a0"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/FILE_INVENTORY_2026-12-17.md",
+      "size_bytes": 3356,
+      "sha256": "de3930529957d4009e4a72f9f21bec474a5255aaae661981a48d80eec41e2d0a"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/PACKAGE_FILE_MANIFEST.json",
+      "size_bytes": 37478,
+      "sha256": "f41049f9675a6d0865f60c5cdc5fa1f7ef8795cbcde11604edb6e84f206a65c3"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/PACKAGE_SHA256SUMS.txt",
+      "size_bytes": 23798,
+      "sha256": "660bd6bcf70fdae89450bbd0ea746389db6f840f7ecb9990d69e00982e3badee"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/README_中文总说明.md",
+      "size_bytes": 6385,
+      "sha256": "9eba34811e3985d51ffbf67cdf1b27279981732ffae2452c3612db2458b19bd8"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/conversation_archive/2026-12-17_本对话逐轮归档_用户原文与助手工作记录.md",
+      "size_bytes": 8052,
+      "sha256": "95a2b1b60e36a6563f358b9a520b5aa0bdf515c8c2b4c8c9792a17cd547b4f2d"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/conversation_archive/2026-12-17_本轮跨物种研究与GitHub审计对话摘要.md",
+      "size_bytes": 3787,
+      "sha256": "488bb50f2eb9287f0a561b4c065b289ff06914f1674f10498f33ed937a0de19f"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/conversation_archive/2026-12-17_用户提供的LocusSymbolizer_v1完整文本_归档.md",
+      "size_bytes": 7213,
+      "sha256": "bdec2e0766718eb3b87103648183690b032837c280fc338490a499891fc212ba"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/conversation_archive/2026-12-17_跨物种研究讨论记录.md",
+      "size_bytes": 4090,
+      "sha256": "653a04be6618b88732ad444fd58c524911707c1472c5e764b0d46602b5245756"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/conversation_archive/README_对话归档范围.md",
+      "size_bytes": 1361,
+      "sha256": "d7cea6e2b50580c582df2d02b21a2d52f29e3b4d1353e4fe8165a56221c32eae"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/create_full_research_report.py",
+      "size_bytes": 36679,
+      "sha256": "fb118d0b44bbb82e6d1532aeff0ba6865f306a35d3da0e08c05c1be43a08504a"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/links/GitHub与软件工程目录_16项.csv",
+      "size_bytes": 2049,
+      "sha256": "d66896a724fc7f951f6ce2e5779776a191ef928d18dc41b60f75a4445d9c2fab"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/links/代表性物种启动面板_17项.csv",
+      "size_bytes": 1836,
+      "sha256": "ebf685c9aa0b0fda0b31a4dfe78a1417c6aa86162bcef1db144dc3e669873a99"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/links/基准验证问题面板_8项.csv",
+      "size_bytes": 1699,
+      "sha256": "8d7a406ba4c742de92f2ab49e401f8321fb0099627a9394d0ea0e612aa69c41f"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/links/跨物种数据资源目录_28项.csv",
+      "size_bytes": 4687,
+      "sha256": "97adbfcfbf6597bb1f289c2437ee6e31d4ae583dc2df7f4d8d03ac3f5569f724"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/make_package_manifest.py",
+      "size_bytes": 1212,
+      "sha256": "c108cd87ee6c8ad084b5dd9516fab1442d1c435be2febe8659579540b3cb841c"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/跨物种基因演化与ctDNA综合科研平台_全量研究报告_2026-12-17.docx",
+      "size_bytes": 57478,
+      "sha256": "8ac27ed37ff1c8e638844876beb446ac879458e3bfad3f5e69f20f6f53eba4cf"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/跨物种基因演化与ctDNA综合科研平台_全量研究报告_2026-12-17.pdf",
+      "size_bytes": 723789,
+      "sha256": "5c501ae92892dfddbc8ec5ade6be95a439b42d324adcea3a640c9b07f824321c"
+    },
+    {
+      "path": "docs/references.md",
+      "size_bytes": 3833,
+      "sha256": "98bfcdbd54b236bc2770beb895dd1ea183312e11c7bf980a90dfab0d69629296"
+    },
+    {
+      "path": "examples/events.synthetic.jsonl",
+      "size_bytes": 384,
+      "sha256": "5c05a0d243e51f56d7e409726dc15d1c7decb926c703bba4ddea637093d12f76"
+    },
+    {
+      "path": "examples/genes.synthetic.jsonl",
+      "size_bytes": 633,
+      "sha256": "ddf831008a33059dd9cede3f9098337c6dfa96b7ae9e400d9144ada21f3a1fcb"
+    },
+    {
+      "path": "examples/phenotype.synthetic.jsonl",
+      "size_bytes": 392,
+      "sha256": "65fbc36fe51b7a17054274baadbef541761fd7774b7127eccfd96bba067c15a0"
+    },
+    {
+      "path": "external_tools/README.md",
+      "size_bytes": 644,
+      "sha256": "b0e3d20d9a016eaf0f97aa7754c77a7fb60bf14b08ea9d951cd6d50627b926ee"
+    },
+    {
+      "path": "external_tools/clone_selected_repositories.sh",
+      "size_bytes": 1190,
+      "sha256": "8dc644822d81d536516976ca8e67ec11f3093061a6ad70a9fa99efe96ab6dcba"
+    },
+    {
+      "path": "integration/ctdna_modeling/README.md",
+      "size_bytes": 787,
+      "sha256": "50bfdef52380c4e1a8a2b08a6a62ced8cf909fcd41d723891ba521a2acc9f56e"
+    },
+    {
+      "path": "integration/ctdna_modeling/ctdna_bridge.py",
+      "size_bytes": 1066,
+      "sha256": "e2e88cf1869ffd2d28dd6546f845ebbeca20c435ddd1784d702659044bdcda82"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 649,
+      "sha256": "3cef28d73cd7f908ae6af60702a67e1b8cc5593b6ecc9e75abba3fb1c1084327"
+    },
+    {
+      "path": "results/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "results/synthetic_demo/events.jsonl",
+      "size_bytes": 815,
+      "sha256": "5a77a7fd014f4847d61410c72dc5feca62190bae02057e72cad49ca4540b0862"
+    },
+    {
+      "path": "results/synthetic_demo/gene_instances.jsonl",
+      "size_bytes": 879,
+      "sha256": "ac9a2b8ed2229ca1ea234f2f4ac53cc41116c948db0b1f0ba2d873ebd3dd7a6e"
+    },
+    {
+      "path": "schemas/SCHEMA_VERSIONS.json",
+      "size_bytes": 1569,
+      "sha256": "68043b9424108fc326b6f7746de7337bed3ab74e61af69073ddecee50d6c731e"
+    },
+    {
+      "path": "schemas/ancestral_gene_state.schema.json",
+      "size_bytes": 1188,
+      "sha256": "cb2e84e8ef0e9808cc6d36e6b4dd43eecfbe809368d1fd6e9d98eac94e51f64a"
+    },
+    {
+      "path": "schemas/assembly.schema.json",
+      "size_bytes": 673,
+      "sha256": "a43b38960103998db5cab8f78c3c357cb1931a4cc4ca3a71d98afa56be9c2dd1"
+    },
+    {
+      "path": "schemas/construct_provenance.schema.json",
+      "size_bytes": 960,
+      "sha256": "11430bbddc130b1a19162068c7ff5780f6be63940a016abe577a1a15f7b59d7c"
+    },
+    {
+      "path": "schemas/copy_number_observation.schema.json",
+      "size_bytes": 980,
+      "sha256": "899090ab6f93705e09d501100fa20a06ab409a34c21481a257d08e192f58db86"
+    },
+    {
+      "path": "schemas/evidence_item.schema.json",
+      "size_bytes": 950,
+      "sha256": "7accab493797c9b5c58357eb98c2b1bb40ea181499f0cd2339793bbe8d1e3b76"
+    },
+    {
+      "path": "schemas/evolutionary_event.schema.json",
+      "size_bytes": 1105,
+      "sha256": "9c4f754920d9704b36087638f98ec96d99daa7226cb8c2b3466220c3aba3b13f"
+    },
+    {
+      "path": "schemas/evolutionary_rate_observation.schema.json",
+      "size_bytes": 1480,
+      "sha256": "32d898b93f61fda457765c399d589f6366cc797521c26221a0f1fff5c73d3f69"
+    },
+    {
+      "path": "schemas/gene_expression_observation.schema.json",
+      "size_bytes": 1161,
+      "sha256": "281ac9e7f2ee3d9eafcab1bd19a1c2d2ab944208e73772c37bd878306b234003"
+    },
+    {
+      "path": "schemas/gene_family.schema.json",
+      "size_bytes": 810,
+      "sha256": "5466084a9996bb929ac6fb9859b52de7626616eacc09b3e0fb6b677bac272c0f"
+    },
+    {
+      "path": "schemas/gene_instance.schema.json",
+      "size_bytes": 862,
+      "sha256": "8751f627a399470a8f72b2cf9a5ee410426cbd953d146454a2fd3633d437d07f"
+    },
+    {
+      "path": "schemas/gene_metadata_observation.schema.json",
+      "size_bytes": 2233,
+      "sha256": "fa043cf012b590073d094e5ca49f4aaffb9502d885c2ba49eac011c9ef6d83ba"
+    },
+    {
+      "path": "schemas/gene_regulatory_assertion.schema.json",
+      "size_bytes": 1474,
+      "sha256": "b22f88fbcf8606c2f6e550b1b5cd37e9e396b7097f5f55c98c2526be46e5b0db"
+    },
+    {
+      "path": "schemas/interaction_assertion.schema.json",
+      "size_bytes": 1070,
+      "sha256": "90fddfdf71feb6cb37816cc2233310c3fa71358158fb412e15d94696b3d2b62c"
+    },
+    {
+      "path": "schemas/locus_symbol.schema.json",
+      "size_bytes": 1655,
+      "sha256": "f3c8dfb141ab0d3569262be001e7ad7ade68c19f807af0f9c243f559c622d863"
+    },
+    {
+      "path": "schemas/organism_sample.schema.json",
+      "size_bytes": 1258,
+      "sha256": "2bf43e11686121ab7ca89570c5a68ece2c00bf86278745e8e0509f92ccb2c3bc"
+    },
+    {
+      "path": "schemas/orthology_assertion.schema.json",
+      "size_bytes": 697,
+      "sha256": "e6fcc302d92fbda76ecb4acf1584ae9d5d3ccf9fa3e42b02604a38aa2d6d1123"
+    },
+    {
+      "path": "schemas/pangenome_membership.schema.json",
+      "size_bytes": 1442,
+      "sha256": "f0b4327dbad2ea1815d05509a980ecf877fd12428cffa3f2f4867f311740f287"
+    },
+    {
+      "path": "schemas/phenotype_association.schema.json",
+      "size_bytes": 907,
+      "sha256": "c0e6d70af2e74c76cab63e6952717a69fe16850dd153843dc8e14c061e7acbeb"
+    },
+    {
+      "path": "schemas/phenotype_observation.schema.json",
+      "size_bytes": 1700,
+      "sha256": "4bbe92bee8e3db40092d5739aa6e98a6d0dc195c814ec2854a92ee80b0b0e8f3"
+    },
+    {
+      "path": "schemas/phylogeny.schema.json",
+      "size_bytes": 1247,
+      "sha256": "84ba748b999fab0f3c36d8c9d3a8b6971722a90d21c78222db4acfd35de75cc0"
+    },
+    {
+      "path": "schemas/protein.schema.json",
+      "size_bytes": 731,
+      "sha256": "336769a404b88d646b228a524c6f3d17550788c587832c2d865a7029f5189eb1"
+    },
+    {
+      "path": "schemas/protein_domain_observation.schema.json",
+      "size_bytes": 1325,
+      "sha256": "67acab315b914b19fe32b8bfdb9a63f6923add130f3d143da03f93e11cba6698"
+    },
+    {
+      "path": "schemas/protein_metadata_observation.schema.json",
+      "size_bytes": 1060,
+      "sha256": "3c2fd01d9d9ba4cc1c331a87ea0efec4ffd23102b6d6c19b23d981bb041d2d4a"
+    },
+    {
+      "path": "schemas/provenance.schema.json",
+      "size_bytes": 686,
+      "sha256": "26e8ec9d5e6950bb9339e870834014254bec978438e97a56a38e63de548c93a8"
+    },
+    {
+      "path": "schemas/reticulation_edge.schema.json",
+      "size_bytes": 1136,
+      "sha256": "7914dfd18c3486e1ce92bba4d0ef63cb2a94d6b8d7e8256d9398f0c69c20f5ba"
+    },
+    {
+      "path": "schemas/sequence_record.schema.json",
+      "size_bytes": 1381,
+      "sha256": "fa228aeb9d577aa1c36e86661caf122e73e3834faa8a7e7100b74a0d331e726a"
+    },
+    {
+      "path": "schemas/taxon.schema.json",
+      "size_bytes": 610,
+      "sha256": "69222e375237bdd357173f0dc2767d32164fb0313ad40c0bcbd9bc93cdc4a432"
+    },
+    {
+      "path": "schemas/taxon_mapping_assertion.schema.json",
+      "size_bytes": 1179,
+      "sha256": "0f5c9e2f91741a2611295b37cbc91dbf6ca88252e9861fb438a16c8550b9ca26"
+    },
+    {
+      "path": "schemas/transcript.schema.json",
+      "size_bytes": 786,
+      "sha256": "816ca32c3466d42b9ef4764fab7f705b4653ab6c6c48e2b6e28a3d8f00ff9056"
+    },
+    {
+      "path": "schemas/variant_observation.schema.json",
+      "size_bytes": 2107,
+      "sha256": "a03ea75d1103247b714186c8207d7fb2a35ef1dc7fd4a9cc3e2343c9d4e00b10"
+    },
+    {
+      "path": "scripts/audit_live_harvest.py",
+      "size_bytes": 1833,
+      "sha256": "4caa33e75705b59ce8f698012489bd360963f4174812be51b1967e34d02e4c8e"
+    },
+    {
+      "path": "scripts/build_synthetic_registry.py",
+      "size_bytes": 986,
+      "sha256": "4282c5a6b81cac292d47941aa9299f5f7834ef0ef961195b67620050d9d7c675"
+    },
+    {
+      "path": "scripts/fetch_ena_metadata.py",
+      "size_bytes": 1499,
+      "sha256": "a524e23e7ac6b4df393fc0745598693eb5b113e566d006477ac97b3de63c676c"
+    },
+    {
+      "path": "scripts/fetch_ncbi_assemblies.sh",
+      "size_bytes": 690,
+      "sha256": "1f3dac1484ff288ba36def65b8fecba140d882dc832f93a31ccafc63bb694eae"
+    },
+    {
+      "path": "scripts/fetch_ncbi_assemblies_batch.sh",
+      "size_bytes": 1169,
+      "sha256": "42ece876f2f85732fd128de2fcd83a10af6787657ad44a97dd564f0ff5a142e9"
+    },
+    {
+      "path": "scripts/fetch_ncbi_taxonomy.py",
+      "size_bytes": 778,
+      "sha256": "cee83d730bb5e0ca6d90baa8bfdf147d091383cea7eed66a39882c80f53e90aa"
+    },
+    {
+      "path": "scripts/fetch_taxonomy.py",
+      "size_bytes": 2151,
+      "sha256": "41aedfbf26bfc99143d9c999a3df01e465206e517489122ea8329faefd1b0bab"
+    },
+    {
+      "path": "scripts/fetch_uniprot_metadata.py",
+      "size_bytes": 1406,
+      "sha256": "d50bcc364aa4b3b34e4425b55096c67d989717b1647debeb571cf83ffc849a84"
+    },
+    {
+      "path": "scripts/harvest_representative_metadata.py",
+      "size_bytes": 3616,
+      "sha256": "e085f395235005e1fba9f95cbe847c9a40941b91eff932634882a7d58497859a"
+    },
+    {
+      "path": "scripts/import_live_harvest.py",
+      "size_bytes": 4813,
+      "sha256": "90ea37dea70672b336e4d36dd1a8b8e8f00b5de48b5a103d398948195917a977"
+    },
+    {
+      "path": "scripts/import_orthofinder.py",
+      "size_bytes": 1012,
+      "sha256": "7f82f7e9e2b0d863d524457e7c1ef43f24142dac106883688a46acc4d8920aab"
+    },
+    {
+      "path": "scripts/make_file_manifest.py",
+      "size_bytes": 755,
+      "sha256": "82a83f2d71f89503787b1c3eead67c2a8a4e36772efe14d1a2f72dd242817f33"
+    },
+    {
+      "path": "scripts/run_tool.py",
+      "size_bytes": 1208,
+      "sha256": "729978de995765048ea9ffd1c8cdd3ac487d123b9d9f314d4ae6b59a947c9c5a"
+    },
+    {
+      "path": "scripts/validate_catalogs.py",
+      "size_bytes": 1630,
+      "sha256": "2458bf6cb104e5f18eacda4e9982329cb8bcc51492a1e6c44b6f56b29f34a44e"
+    },
+    {
+      "path": "scripts/validate_live_harvest.py",
+      "size_bytes": 3853,
+      "sha256": "cbe0356da267657103896e68abc70a3f3eb6dffd76c84fece1cf2b10bd8f6774"
+    },
+    {
+      "path": "scripts/validate_release.py",
+      "size_bytes": 1821,
+      "sha256": "6f41fb055b694e180ebf3d9e214f3503afea86f195e80e9e1554e5e71f540c0a"
+    },
+    {
+      "path": "src/genome_evolution/__init__.py",
+      "size_bytes": 22,
+      "sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+    },
+    {
+      "path": "src/genome_evolution/cli.py",
+      "size_bytes": 2755,
+      "sha256": "102410bfe43000f178789e63cd5f6d5e49c25e0775b83005f9e909dac7730878"
+    },
+    {
+      "path": "src/genome_evolution/evidence.py",
+      "size_bytes": 1768,
+      "sha256": "25a85e2c29982f8a8a5fe12d23cd02022a2937f8a9a36ebed09d7a022fae5404"
+    },
+    {
+      "path": "src/genome_evolution/graph.py",
+      "size_bytes": 1483,
+      "sha256": "8450bcd936df18c5d65d4dea303630a8aaa7e1478c14369f48a45d5612815674"
+    },
+    {
+      "path": "src/genome_evolution/ids.py",
+      "size_bytes": 1393,
+      "sha256": "4b0dbec25d5aca765e15a62b851ab87e9d73bc005799aa26e0da2815a9d46a05"
+    },
+    {
+      "path": "src/genome_evolution/ingestion/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/genome_evolution/ingestion/ena.py",
+      "size_bytes": 2265,
+      "sha256": "b2d5d47b620cb468cb40e2934c687f5b2717556120d874a13513f0a52250f8c8"
+    },
+    {
+      "path": "src/genome_evolution/ingestion/ncbi_taxonomy.py",
+      "size_bytes": 4227,
+      "sha256": "968c85bcfaa5edf4fd5faf9d61bffdbe5ed4ea50ec071ee4da76a17e744b5f88"
+    },
+    {
+      "path": "src/genome_evolution/ingestion/normalize.py",
+      "size_bytes": 1365,
+      "sha256": "8d12866e91eb23b40e48c71d8a02bdc12b1f72f664d0a20acf7c2bf1a14bc4e2"
+    },
+    {
+      "path": "src/genome_evolution/ingestion/taxonomy_crosswalk.py",
+      "size_bytes": 1374,
+      "sha256": "dfbe8fe0d794505cc1bdcdb7818497a4f6213e90a085cc7dba7d758e0d1aadac"
+    },
+    {
+      "path": "src/genome_evolution/ingestion/uniprot.py",
+      "size_bytes": 2225,
+      "sha256": "315afbe6c0f391d0162af6d3e704131cc1622a4fdbfed41287271744bfda9dd4"
+    },
+    {
+      "path": "src/genome_evolution/models/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/genome_evolution/models/events.py",
+      "size_bytes": 4596,
+      "sha256": "e939f440c2fa25cef3f4c4d8e7ffbd40789a10213cf9a9941501d7a6b6039b96"
+    },
+    {
+      "path": "src/genome_evolution/models/orthology.py",
+      "size_bytes": 1516,
+      "sha256": "f0ee452954238f3d77e49693ce84869f5f54e3349a375a59b6317b0144e15b25"
+    },
+    {
+      "path": "src/genome_evolution/models/phenotype.py",
+      "size_bytes": 2501,
+      "sha256": "e0cff568d85cf3c680bfc784b25d6ba3977e5a52690379153fcd4c6508ae83d7"
+    },
+    {
+      "path": "src/genome_evolution/registry/__init__.py",
+      "size_bytes": 171,
+      "sha256": "f2435063cf91231abac054a63a5ec129b9323c98792fbc709de2ef5ed76c28ef"
+    },
+    {
+      "path": "src/genome_evolution/registry/identity.py",
+      "size_bytes": 1735,
+      "sha256": "77e45c5d1df85835a2259e8549e4b6d2f031a5ae890d874f5370d0e8e75ba384"
+    },
+    {
+      "path": "src/genome_evolution/registry/ledger.py",
+      "size_bytes": 1822,
+      "sha256": "573335e038753947f2d20d67ad51f899b8d3581f0b4fc4a7e164b494c1d17f27"
+    },
+    {
+      "path": "src/genome_evolution/registry/sqlite_store.py",
+      "size_bytes": 1978,
+      "sha256": "1124cdc7404e8aceed8bd010448a5c713dfbd533dbf864530028deae92640355"
+    },
+    {
+      "path": "src/genome_evolution/registry/store.py",
+      "size_bytes": 1566,
+      "sha256": "6fec0adb43a2098c9c539fd1401748b9fe35c60d317f0af74f6d1d35c6bf609e"
+    },
+    {
+      "path": "src/genome_evolution/symbolizer.py",
+      "size_bytes": 7275,
+      "sha256": "c25b59f9bfb34f122caa7ac23a455e84f0e9929642f6db1c0109e96903673bc3"
+    },
+    {
+      "path": "src/genome_evolution/workflows/__init__.py",
+      "size_bytes": 63,
+      "sha256": "e68e2d268867c172d44199898123e1abe77cd25c36d5b64192905a17fc1611c2"
+    },
+    {
+      "path": "src/genome_evolution/workflows/provenance_runner.py",
+      "size_bytes": 2863,
+      "sha256": "3d9aedc8b73da5804d9f7ef2ebad7c774014ca1156d392660edbc4d47ecc2753"
+    },
+    {
+      "path": "tests/test_catalogs.py",
+      "size_bytes": 394,
+      "sha256": "3a81a4a940f12c3bff483ced9efeb43ecc01f29db5c74c61053149792332cf3e"
+    },
+    {
+      "path": "tests/test_events.py",
+      "size_bytes": 2328,
+      "sha256": "31270726468bcaf8661a3693ead22b8e19ab5f5eb010d89cead7f284ba38b0b5"
+    },
+    {
+      "path": "tests/test_evidence.py",
+      "size_bytes": 710,
+      "sha256": "f62b0299f0a249fdc537dfee0f6411f11c035d46a19b761b72b364b8609a086e"
+    },
+    {
+      "path": "tests/test_graph.py",
+      "size_bytes": 900,
+      "sha256": "46cd611edc2365c03ade008b9753d7f06f00f8519c10c3bd6313824103cabe8c"
+    },
+    {
+      "path": "tests/test_identity_registry.py",
+      "size_bytes": 1996,
+      "sha256": "8c3c8d0d2a8070d7711781bed63610ce0fe4f1403b7b692bfbda337f09374969"
+    },
+    {
+      "path": "tests/test_ids.py",
+      "size_bytes": 382,
+      "sha256": "56ce71781947023719544bae3c6c7477f5c3ec442d2c8b51a97b44545aebde22"
+    },
+    {
+      "path": "tests/test_ingestion.py",
+      "size_bytes": 621,
+      "sha256": "924c288281a21df86f65777a40c5ec99a3fd1f5e6949e5e1c1921611baf33b52"
+    },
+    {
+      "path": "tests/test_ledgers.py",
+      "size_bytes": 3587,
+      "sha256": "8f0385c825ac8d874b4fad0ae956bc02a7311d772e05b4431583ebb8e2c10425"
+    },
+    {
+      "path": "tests/test_live_harvest.py",
+      "size_bytes": 2605,
+      "sha256": "db2727cd0413a6959ec8320dbbccb08b6ca4a79ee1dc31c5d6c1fc29551ff6b9"
+    },
+    {
+      "path": "tests/test_ncbi_taxonomy_client.py",
+      "size_bytes": 703,
+      "sha256": "3d8ee37a4354e2c90949692d959ffef69226e17bf27540a8003963367b9257c5"
+    },
+    {
+      "path": "tests/test_orthology.py",
+      "size_bytes": 284,
+      "sha256": "2999be0bca5fb3c0fd01522c17d72ba26a3bf15fa8652784d92edb523df574d3"
+    },
+    {
+      "path": "tests/test_orthology_import.py",
+      "size_bytes": 629,
+      "sha256": "7c0dbc06d16d4d7fd1dd1d11261b39caca8de93c94c08551053b5cd7e6157a1a"
+    },
+    {
+      "path": "tests/test_phenotype.py",
+      "size_bytes": 454,
+      "sha256": "3afdd96280dbe0f4c2ad27856e2c9788ead6fed369d65982ac5af3df49f4ea66"
+    },
+    {
+      "path": "tests/test_provenance_runner.py",
+      "size_bytes": 980,
+      "sha256": "ec8d7bc11a3fe75cc83463a752a864b1e42bd12cee30011047862229409ea54c"
+    },
+    {
+      "path": "tests/test_registry.py",
+      "size_bytes": 352,
+      "sha256": "fad9da9000331258de859419e218ed3a308b451235b0ca47e738db55630186c0"
+    },
+    {
+      "path": "tests/test_schema_validation.py",
+      "size_bytes": 1779,
+      "sha256": "636deb0913fba3ae99e47e5fe3c5f59e1227857e914e75471534d35b33d98eaa"
+    },
+    {
+      "path": "tests/test_sqlite_registry.py",
+      "size_bytes": 448,
+      "sha256": "bbb465861a3984ab1d5683965f69f975c71b4cfc050eb9c0662cc386c078a21b"
+    },
+    {
+      "path": "tests/test_symbolizer.py",
+      "size_bytes": 1685,
+      "sha256": "3f51860a7e96bcda5cd59a9706c6ef90aa228fc023b6d3e8580f0dfc5db0c8ea"
+    },
+    {
+      "path": "tests/test_taxonomy_crosswalk.py",
+      "size_bytes": 941,
+      "sha256": "f786a98f95b90c66d07a2785aaab2b103157c6e26776a27fb9683635630c2aea"
+    },
+    {
+      "path": "tests/test_uniprot_ena_parsers.py",
+      "size_bytes": 593,
+      "sha256": "a8fddafb198cbfbf39a0729f89250030dab9048a27b92fa0de04c74dc6e56c05"
+    },
+    {
+      "path": "validation/VALIDATION_REPORT.md",
+      "size_bytes": 2906,
+      "sha256": "69baea43ae36b218a33c16b1791db97aa899a09d02b5537ad092442ea4543ee4"
+    },
+    {
+      "path": "workflows/README.md",
+      "size_bytes": 772,
+      "sha256": "03396dc782cd5f232c952d1c2d4d8362d4d37efb3df5cb9ad00e1a6a967f09a1"
+    },
+    {
+      "path": "workflows/Snakefile",
+      "size_bytes": 495,
+      "sha256": "c2d854282540601f83d99f2a0bbddfe6942875e16a2abfa7e329fb8ed7c7460f"
+    }
+  ]
+}

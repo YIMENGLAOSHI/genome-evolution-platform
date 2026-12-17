@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Molecular interaction assertion",
+  "type": "object",
+  "required": [
+    "assertion_id",
+    "subject_id",
+    "object_id",
+    "interaction_type",
+    "taxon_id",
+    "method",
+    "evidence",
+    "source_uri"
+  ],
+  "properties": {
+    "assertion_id": {
+      "type": "string"
+    },
+    "subject_id": {
+      "type": "string"
+    },
+    "object_id": {
+      "type": "string"
+    },
+    "interaction_type": {
+      "enum": [
+        "physical",
+        "genetic",
+        "regulatory",
+        "coexpression",
+        "colocalization",
+        "unknown"
+      ]
+    },
+    "taxon_id": {
+      "type": "string"
+    },
+    "tissue": {
+      "type": "string"
+    },
+    "cell_type": {
+      "type": "string"
+    },
+    "condition": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_uri": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

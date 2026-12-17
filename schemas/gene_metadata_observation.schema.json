@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCBI Gene metadata observation (raw interval retained; not canonical gene instance)",
+  "type": "object",
+  "required": [
+    "record_id",
+    "record_type",
+    "source_namespace",
+    "source_gene_id",
+    "gene_symbol",
+    "taxon_id",
+    "organism_name",
+    "source_seqid_accession",
+    "raw_chrstart",
+    "raw_chrstop",
+    "raw_coordinate_system",
+    "source_uri",
+    "source_version"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^NCBI_GENE:[0-9]+$"
+    },
+    "record_type": {
+      "const": "gene_metadata_observation"
+    },
+    "source_namespace": {
+      "const": "NCBI Gene"
+    },
+    "source_gene_id": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "gene_symbol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "taxon_id": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "organism_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_seqid_accession": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assembly_accession": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "annotation_release": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "raw_chrstart": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "raw_chrstop": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "raw_coordinate_system": {
+      "const": "NCBI_EUTILS_GENE_ESUMMARY_RAW_chrstart_chrstop; coordinate convention not normalized in this record"
+    },
+    "strand_from_raw_order": {
+      "enum": [
+        "+",
+        "-",
+        "unknown"
+      ]
+    },
+    "exon_count_raw": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

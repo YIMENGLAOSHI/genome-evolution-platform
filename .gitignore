@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+*.sqlite
+*.sqlite3
+*.db
+# Raw sequence and controlled human data must not enter source control by default.
+data/raw/
+data/controlled/
+data/private/
+external_tools/*/
+!external_tools/README.md
+results/*
+!results/.gitkeep
+.DS_Store
+Thumbs.db
+external/

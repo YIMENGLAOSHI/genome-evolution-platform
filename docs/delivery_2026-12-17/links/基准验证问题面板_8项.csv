@@ -1,0 +1,9 @@
+﻿problem,candidate_panel,target_truth,evaluation,caveat
+orthology,OMA / curated orthologs,one-to-one and one-to-many orthology assertions,provider disagreement and gene-tree concordance,do not train/test split within same gene family only
+gene_duplication_loss,curated gene family case sets,duplication/loss history with synteny and tree evidence,event precision/recall and sensitivity to taxon sampling,gene tree/species tree reconciliation is model dependent
+HGT,curated microbial HGT case sets + simulated controls,transferred loci and plausible non-HGT negatives,"precision, contamination robustness, taxon sampling sensitivity",sequence identity alone is insufficient
+hybridization_introgression,known hybrid lineages / population genomic benchmark panels,parental contributions and introgressed tracts,network calibration and false positive rate,distinguish ILS and unsampled ghost lineages
+gene_fusion,curated fusion databases and orthogonal junction evidence,genomic breakpoint and transcript junction assertions,junction precision and orthogonal validation rate,cancer transcript fusion differs from evolutionary gene fusion
+genotype_phenotype,"GWAS Catalog, Monarch, controlled perturbation resources",association versus causality labels,held-out study/species/tissue evaluation,associations are not automatically causal
+synthetic_provenance,SBOL/SynBioHub and construct registries,documented constructs and provenance chains,precision of traceable origin classification,no source record means origin_unknown
+viral_reassortment,segmented virus reference datasets,segment parentage across isolates,segment-specific phylogeny concordance,sequence samples must be linked correctly
