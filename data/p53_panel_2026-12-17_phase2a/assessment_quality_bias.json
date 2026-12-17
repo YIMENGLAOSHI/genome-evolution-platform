@@ -1,0 +1,82 @@
+[
+  {
+    "aspect": "species_coverage_in_target_panel",
+    "claim": "6 个 Phase 1 目标物种中 4/6 能在 OMA orthologs 中找到至少一条条目；缺失 2 个：[7227, 9606]",
+    "evidence": {
+      "target_taxon_ids": [
+        7227,
+        7955,
+        9031,
+        9606,
+        10090,
+        10116
+      ],
+      "found_in_oma": [
+        7955,
+        9031,
+        10090,
+        10116
+      ],
+      "missing_from_oma": [
+        7227,
+        9606
+      ]
+    },
+    "verification": "quantitative",
+    "note": "果蝇 7227 (dmp53) 不在 OMA TP53 orthologs 里；不是 dmp53 本身不存在，是它与脊椎动物 TP53 不在同一个 OMA ortholog group（dmp53 属于 IPR003261 而非 IPR002117，结构域相似性低）。这是 ortholog group 划分策略差异，不是数据缺失。"
+  },
+  {
+    "aspect": "confidence_shift_by_distance",
+    "claim": "近缘物种 (distance<20) 1:1 占比高于远缘物种 (distance>=20)；远缘物种出现 1:n 多拷贝概率上升",
+    "evidence": {
+      "near_count": 51,
+      "near_confidence": {
+        "confident": 47,
+        "multiple_copies": 4
+      },
+      "far_count": 106,
+      "far_confidence": {
+        "confident": 83,
+        "multiple_copies": 23
+      }
+    },
+    "verification": "quantitative",
+    "note": "OMA pre-computed rel_type 分布已直接给出，不重算。但 distance=20 的阈值是人为选择（基于 Phase 1 面板内跨哺乳纲最大 distance ~25），不是 OMA 官方阈值。"
+  },
+  {
+    "aspect": "assembly_quality_and_contamination",
+    "claim": "未定量；当前 Phase 2a 未下载 assembly metadata（checkM completeness / contamination），无法定量评估",
+    "evidence": null,
+    "verification": "not_verified",
+    "note": "需要 NCBI Datasets CLI 或单独 API 抓取 assembly metadata（assembly_level、total_length、checkM_completeness、checkM_contamination 等字段）。当前沙箱无 datasets CLI；可在 Phase 2b 接入。"
+  },
+  {
+    "aspect": "taxonomic_bias_in_omabrowser_coverage",
+    "claim": "OMA orthologs 倾向覆盖近缘高质量组装物种（Primates 密集；Archaea / Bacteria / deep fungal clades 基本不在 TP53 ortholog group 里，这是 TP53 本身的真核特异性决定的，不是 OMA 抽样偏差）",
+    "evidence": {
+      "total_orthologs_returned": 157,
+      "unique_taxa": 143,
+      "note": "TP53 是真核动物特异家族；OMA orthologs 对 E. coli / yeast / Arabidopsis 没有 TP53 条目是合理的，不是物种选择偏差。真正的偏差在于：我们锚点是 HUMAN P04637，近缘 primate 覆盖特别密（Pan/Gorilla/Macaca 多物种），远缘物种覆盖稀疏——这反映的是 ortholog group size，不是抽样偏倚。"
+    },
+    "verification": "qualitative",
+    "note": "若后续要评估真正的抽样偏差，需要多锚点（例如酵母 / 植物 / 细菌各自选一个家）对照。"
+  },
+  {
+    "aspect": "overall_numeric_coverage",
+    "claim": "锚点 HUMAN TP53 (P04637)：OMA orthologs 返回 157 条条目，覆盖 143 唯一物种，rel_type 分布 1:1=130 / 1:n=27",
+    "evidence": {
+      "total_entries": 157,
+      "unique_taxa": 143,
+      "rel_type_distribution": {
+        "1:1": 130,
+        "1:n": 27
+      },
+      "confidence_distribution": {
+        "confident": 130,
+        "multiple_copies": 27
+      }
+    },
+    "verification": "quantitative",
+    "note": null
+  }
+]

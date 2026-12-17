@@ -1,0 +1,53 @@
+{
+  "run_id": "fetchrun:oma_phase2a_2026-12-17T01:07:02.143542+00:00",
+  "run_type": "public_precomputed_orthology_harvest",
+  "anchor_accession": "P04637",
+  "source_resource": "OMA browser API",
+  "source_endpoint": "https://omabrowser.org/api/protein/{anchor}/orthologs/",
+  "source_version": "OMA 2027 release (API unversioned; retrieved live)",
+  "license_note": "OMA is open source (Apache 2.0 for code; data redistribution policy per OMA group). See https://omabrowser.org/oma/about/.",
+  "access_class": "open",
+  "retrieved_at": "2026-12-17T01:07:02.143542+00:00",
+  "python_version": "3.13.5",
+  "http_status": 200,
+  "response_sha256": "065b134dfc99ffce405ea5a84ec0122572a95914ba658673157b397cf03a5363",
+  "records": {
+    "raw_orthologs": 157,
+    "normalized_records": 157,
+    "unique_taxa": 143,
+    "orthology_confidence_distribution": {
+      "confident": 130,
+      "multiple_copies": 27
+    },
+    "phase1_target_coverage": {
+      "target_taxa": [
+        7227,
+        7955,
+        9031,
+        9606,
+        10090,
+        10116
+      ],
+      "found_in_oma": [
+        7955,
+        9031,
+        10090,
+        10116
+      ],
+      "missing_from_oma": [
+        7227,
+        9606
+      ]
+    }
+  },
+  "files": {
+    "raw": {
+      "path": "oma_orthologs_raw.json",
+      "sha256": "065b134dfc99ffce405ea5a84ec0122572a95914ba658673157b397cf03a5363"
+    },
+    "normalized": {
+      "path": "orthologs_normalized.jsonl",
+      "sha256": "a8e4648c655af40d567ffb014253ae62cc801e344d4502cce2a263aa7c6c143f"
+    }
+  }
+}

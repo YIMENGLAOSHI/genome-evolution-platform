@@ -1,0 +1,2323 @@
+{
+  "6105": {
+    "taxon_id": 6105,
+    "scientific_name": "Actinia tenebrosa",
+    "oma_code": "ACTTE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 433.6400146484375,
+        "oma_distance": 150.0,
+        "canonical_accession": "A0A6P8IM60",
+        "oma_group_id": 356243
+      }
+    }
+  },
+  "2652724": {
+    "taxon_id": 2652724,
+    "scientific_name": "Exaiptasia diaphana",
+    "oma_code": "EXADI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 404.8500061035156,
+        "oma_distance": 142.0,
+        "canonical_accession": "A0A913YJX1",
+        "oma_group_id": 0
+      }
+    }
+  },
+  "45351": {
+    "taxon_id": 45351,
+    "scientific_name": "Nematostella vectensis",
+    "oma_code": "NEMVE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 523.5999755859375,
+        "oma_distance": 132.0,
+        "canonical_accession": "XP_032239870.1",
+        "oma_group_id": 1458668
+      }
+    }
+  },
+  "6130": {
+    "taxon_id": 6130,
+    "scientific_name": "Acropora cervicornis",
+    "oma_code": "ACRCE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 624.3300170898438,
+        "oma_distance": 112.0,
+        "canonical_accession": "A0AAD9V0L3",
+        "oma_group_id": 1458668
+      }
+    }
+  },
+  "42156": {
+    "taxon_id": 42156,
+    "scientific_name": "Litomosoides sigmodontis",
+    "oma_code": "LITSI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 267.3900146484375,
+        "oma_distance": 158.0,
+        "canonical_accession": "A0A3P7K7U3",
+        "oma_group_id": 1458677
+      }
+    }
+  },
+  "218467": {
+    "taxon_id": 218467,
+    "scientific_name": "Centruroides sculpturatus",
+    "oma_code": "CENSC",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 626.25,
+        "oma_distance": 128.0,
+        "canonical_accession": "XP_023241282.1",
+        "oma_group_id": 1458665
+      }
+    }
+  },
+  "94029": {
+    "taxon_id": 94029,
+    "scientific_name": "Argiope bruennichi",
+    "oma_code": "ARGBR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 557.489990234375,
+        "oma_distance": 111.0,
+        "canonical_accession": "XP_055938904.1",
+        "oma_group_id": 1458665
+      }
+    }
+  },
+  "172846": {
+    "taxon_id": 172846,
+    "scientific_name": "Caerostris extrusa",
+    "oma_code": "CAEEX",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 537.280029296875,
+        "oma_distance": 138.0,
+        "canonical_accession": "A0AAV4MRS6",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "114398": {
+    "taxon_id": 114398,
+    "scientific_name": "Parasteatoda tepidariorum",
+    "oma_code": "PARTP",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 497.25,
+        "oma_distance": 133.0,
+        "canonical_accession": "XP_042908430.1",
+        "oma_group_id": 1458665
+      }
+    }
+  },
+  "407821": {
+    "taxon_id": 407821,
+    "scientific_name": "Stegodyphus mimosarum",
+    "oma_code": "STEMI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 546.510009765625,
+        "oma_distance": 122.0,
+        "canonical_accession": "A0A087U4M0",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "34620": {
+    "taxon_id": 34620,
+    "scientific_name": "Dermacentor andersoni",
+    "oma_code": "DERAN",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 358.80999755859375,
+        "oma_distance": 157.0,
+        "canonical_accession": "XP_050052094.1",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "543639": {
+    "taxon_id": 543639,
+    "scientific_name": "Dermacentor silvarum",
+    "oma_code": "DERSI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 369.42999267578125,
+        "oma_distance": 152.0,
+        "canonical_accession": "XP_037558296.1",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "34632": {
+    "taxon_id": 34632,
+    "scientific_name": "Rhipicephalus sanguineus",
+    "oma_code": "RHISA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 353.6300048828125,
+        "oma_distance": 151.0,
+        "canonical_accession": "A0A9D4T9G9",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "44386": {
+    "taxon_id": 44386,
+    "scientific_name": "Haemaphysalis longicornis",
+    "oma_code": "HAELO",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 365.3900146484375,
+        "oma_distance": 145.0,
+        "canonical_accession": "A0A9J6FG74",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "6945": {
+    "taxon_id": 6945,
+    "scientific_name": "Ixodes scapularis",
+    "oma_code": "IXOSC",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 548.9299926757812,
+        "oma_distance": 103.0,
+        "canonical_accession": "XP_029830572.3",
+        "oma_group_id": 1458673
+      }
+    }
+  },
+  "34615": {
+    "taxon_id": 34615,
+    "scientific_name": "Ixodes persulcatus",
+    "oma_code": "IXOPE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 413.29998779296875,
+        "oma_distance": 132.0,
+        "canonical_accession": "KAG0414429.1",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "72036": {
+    "taxon_id": 72036,
+    "scientific_name": "Lepeophtheirus salmonis",
+    "oma_code": "LEPSM",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 406.1199951171875,
+        "oma_distance": 127.0,
+        "canonical_accession": "EMLSAP00000011527",
+        "oma_group_id": 401108
+      }
+    }
+  },
+  "7029": {
+    "taxon_id": 7029,
+    "scientific_name": "Acyrthosiphon pisum",
+    "oma_code": "ACYPI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 407.3599853515625,
+        "oma_distance": 145.0,
+        "canonical_accession": "C4WXY0",
+        "oma_group_id": 1458683
+      }
+    }
+  },
+  "133901": {
+    "taxon_id": 133901,
+    "scientific_name": "Frankliniella occidentalis",
+    "oma_code": "FRAOC",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 296.8900146484375,
+        "oma_distance": 158.0,
+        "canonical_accession": "A0A6J1SZF7",
+        "oma_group_id": 1458691
+      }
+    }
+  },
+  "7176": {
+    "taxon_id": 7176,
+    "scientific_name": "Culex quinquefasciatus",
+    "oma_code": "CULQU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 285.6400146484375,
+        "oma_distance": 163.0,
+        "canonical_accession": "B0W6L3",
+        "oma_group_id": 369310
+      }
+    }
+  },
+  "83485": {
+    "taxon_id": 83485,
+    "scientific_name": "Linepithema humile",
+    "oma_code": "LINHU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 307.4100036621094,
+        "oma_distance": 167.0,
+        "canonical_accession": "XP_067210856.1",
+        "oma_group_id": 1458666
+      }
+    }
+  },
+  "7425": {
+    "taxon_id": 7425,
+    "scientific_name": "Nasonia vitripennis",
+    "oma_code": "NASVI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 387.07000732421875,
+        "oma_distance": 137.0,
+        "canonical_accession": "A0A7M7GGS0",
+        "oma_group_id": 1458666
+      }
+    }
+  },
+  "441921": {
+    "taxon_id": 441921,
+    "scientific_name": "Neodiprion lecontei",
+    "oma_code": "NEOLC",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 390.3900146484375,
+        "oma_distance": 133.0,
+        "canonical_accession": "A0A6J0C1Q0",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "37344": {
+    "taxon_id": 37344,
+    "scientific_name": "Athalia rosae",
+    "oma_code": "ATHRO",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 388.3900146484375,
+        "oma_distance": 134.0,
+        "canonical_accession": "XP_012261277.2",
+        "oma_group_id": 1458666
+      }
+    }
+  },
+  "222816": {
+    "taxon_id": 222816,
+    "scientific_name": "Orussus abietinus",
+    "oma_code": "ORUAB",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 397.04998779296875,
+        "oma_distance": 147.0,
+        "canonical_accession": "XP_012278366.1",
+        "oma_group_id": 1458666
+      }
+    }
+  },
+  "29058": {
+    "taxon_id": 29058,
+    "scientific_name": "Helicoverpa armigera",
+    "oma_code": "HELAM",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 282.0400085449219,
+        "oma_distance": 168.0,
+        "canonical_accession": "XP_049698948.1",
+        "oma_group_id": 1458671
+      }
+    }
+  },
+  "37621": {
+    "taxon_id": 37621,
+    "scientific_name": "Priapulus caudatus",
+    "oma_code": "PRICU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 732.0,
+        "oma_distance": 110.0,
+        "canonical_accession": "A0ABM1E6P8",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "7719": {
+    "taxon_id": 7719,
+    "scientific_name": "Ciona intestinalis",
+    "oma_code": "CIOIN",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 598.0499877929688,
+        "oma_distance": 116.0,
+        "canonical_accession": "F6SSG7",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "51511": {
+    "taxon_id": 51511,
+    "scientific_name": "Ciona savignyi",
+    "oma_code": "CIOSA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 627.3900146484375,
+        "oma_distance": 103.0,
+        "canonical_accession": "H2ZGE3",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "7936": {
+    "taxon_id": 7936,
+    "scientific_name": "Anguilla anguilla",
+    "oma_code": "ANGAN",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 1485.530029296875,
+        "oma_distance": 54.0,
+        "canonical_accession": "XP_035289590.1",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "630221": {
+    "taxon_id": 630221,
+    "scientific_name": "Cyprinus carpio carpio",
+    "oma_code": "CYPCA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 1470.02001953125,
+        "oma_distance": 53.0,
+        "canonical_accession": "A0A8C0Y2D9",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "75366": {
+    "taxon_id": 75366,
+    "scientific_name": "Sinocyclocheilus grahami",
+    "oma_code": "SINGR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 1530.93994140625,
+        "oma_distance": 50.0,
+        "canonical_accession": "A0A672PEM5",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "7955": {
+    "taxon_id": 7955,
+    "scientific_name": "Danio rerio",
+    "oma_code": "DANRE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 1483.72998046875,
+        "oma_distance": 48.0,
+        "canonical_accession": "ENSDARP00000145150.1",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "7994": {
+    "taxon_id": 7994,
+    "scientific_name": "Astyanax mexicanus",
+    "oma_code": "ASTMX",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1152.010009765625,
+        "oma_distance": 62.0,
+        "canonical_accession": "ENSAMXP00000021366",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "7998": {
+    "taxon_id": 7998,
+    "scientific_name": "Ictalurus punctatus",
+    "oma_code": "ICTPU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1487.5999755859375,
+        "oma_distance": 47.0,
+        "canonical_accession": "ENSIPUP00000031919.1",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "219545": {
+    "taxon_id": 219545,
+    "scientific_name": "Ameiurus melas",
+    "oma_code": "AMEME",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1484.6300048828125,
+        "oma_distance": 48.0,
+        "canonical_accession": "A0A7J5ZQ41",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "1594786": {
+    "taxon_id": 1594786,
+    "scientific_name": "Clarias magur",
+    "oma_code": "CLAMG",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1489.1700439453125,
+        "oma_distance": 45.0,
+        "canonical_accession": "A0A8J4X285",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "1234273": {
+    "taxon_id": 1234273,
+    "scientific_name": "Tachysurus fulvidraco",
+    "oma_code": "TACFU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1409.7900390625,
+        "oma_distance": 49.0,
+        "canonical_accession": "XP_047664922.1",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "8005": {
+    "taxon_id": 8005,
+    "scientific_name": "Electrophorus electricus",
+    "oma_code": "ELEEL",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1465.1099853515625,
+        "oma_distance": 51.0,
+        "canonical_accession": "ENSEEEP00000033982.1",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "8030": {
+    "taxon_id": 8030,
+    "scientific_name": "Salmo salar",
+    "oma_code": "SALSA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 1467.5400390625,
+        "oma_distance": 50.0,
+        "canonical_accession": "A0A1S3RHN6",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "8032": {
+    "taxon_id": 8032,
+    "scientific_name": "Salmo trutta",
+    "oma_code": "SALTR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 1465.27001953125,
+        "oma_distance": 50.0,
+        "canonical_accession": "A0A674E0J8",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "173247": {
+    "taxon_id": 173247,
+    "scientific_name": "Echeneis naucrates",
+    "oma_code": "ECHNA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1124.949951171875,
+        "oma_distance": 63.0,
+        "canonical_accession": "A0A665W4M9",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "47969": {
+    "taxon_id": 47969,
+    "scientific_name": "Oreochromis aureus",
+    "oma_code": "OREAU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1222.5400390625,
+        "oma_distance": 60.0,
+        "canonical_accession": "ENSOABP00000003944.1",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "8090": {
+    "taxon_id": 8090,
+    "scientific_name": "Oryzias latipes",
+    "oma_code": "ORYLA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1076.56005859375,
+        "oma_distance": 63.0,
+        "canonical_accession": "ENSORLP00000008029",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "69293": {
+    "taxon_id": 69293,
+    "scientific_name": "Gasterosteus aculeatus",
+    "oma_code": "GASAC",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1099.780029296875,
+        "oma_distance": 68.0,
+        "canonical_accession": "ENSGACP00000018012",
+        "oma_group_id": 1458676
+      }
+    }
+  },
+  "8175": {
+    "taxon_id": 8175,
+    "scientific_name": "Sparus aurata",
+    "oma_code": "SPAAU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1159.280029296875,
+        "oma_distance": 60.0,
+        "canonical_accession": "A0A671VUB9",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "7918": {
+    "taxon_id": 7918,
+    "scientific_name": "Lepisosteus oculatus",
+    "oma_code": "LEPOC",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1500.260009765625,
+        "oma_distance": 49.0,
+        "canonical_accession": "W5N8V4",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "7897": {
+    "taxon_id": 7897,
+    "scientific_name": "Latimeria chalumnae",
+    "oma_code": "LATCH",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1625.43994140625,
+        "oma_distance": 61.0,
+        "canonical_accession": "H3B1Z4",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "8384": {
+    "taxon_id": 8384,
+    "scientific_name": "Bufo bufo",
+    "oma_code": "BUFBU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1336.4300537109375,
+        "oma_distance": 61.0,
+        "canonical_accession": "XP_040271379.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "57060": {
+    "taxon_id": 57060,
+    "scientific_name": "Eleutherodactylus coqui",
+    "oma_code": "ELECQ",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1384.93994140625,
+        "oma_distance": 57.0,
+        "canonical_accession": "A0A8J6EDV7",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "8364": {
+    "taxon_id": 8364,
+    "scientific_name": "Xenopus tropicalis",
+    "oma_code": "XENTR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1453.1500244140625,
+        "oma_distance": 57.0,
+        "canonical_accession": "Q6NTF1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "8508": {
+    "taxon_id": 8508,
+    "scientific_name": "Sphenodon punctatus",
+    "oma_code": "SPHPU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1334.31005859375,
+        "oma_distance": 56.0,
+        "canonical_accession": "A0A8D0L9L5",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "481883": {
+    "taxon_id": 481883,
+    "scientific_name": "Eublepharis macularius",
+    "oma_code": "EUBMA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1438.0899658203125,
+        "oma_distance": 64.0,
+        "canonical_accession": "A0AA97LCV3",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "8520": {
+    "taxon_id": 8520,
+    "scientific_name": "Sceloporus undulatus",
+    "oma_code": "SCEUN",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1344.030029296875,
+        "oma_distance": 55.0,
+        "canonical_accession": "XP_042327183.1",
+        "oma_group_id": 1458678
+      }
+    }
+  },
+  "176946": {
+    "taxon_id": 176946,
+    "scientific_name": "Python bivittatus",
+    "oma_code": "PYTBI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1276.989990234375,
+        "oma_distance": 77.0,
+        "canonical_accession": "A0A9F2R1Z3",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "35005": {
+    "taxon_id": 35005,
+    "scientific_name": "Thamnophis elegans",
+    "oma_code": "THAEL",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1110.72998046875,
+        "oma_distance": 73.0,
+        "canonical_accession": "XP_032094427.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "96440": {
+    "taxon_id": 96440,
+    "scientific_name": "Salvator merianae",
+    "oma_code": "SALMN",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1393.699951171875,
+        "oma_distance": 57.0,
+        "canonical_accession": "A0A8D0BDT2",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "59729": {
+    "taxon_id": 59729,
+    "scientific_name": "Taeniopygia guttata",
+    "oma_code": "TAEGU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1505.8900146484375,
+        "oma_distance": 52.0,
+        "canonical_accession": "A0A674GK28",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "2489341": {
+    "taxon_id": 2489341,
+    "scientific_name": "Strigops habroptila",
+    "oma_code": "STRHB",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1330.5999755859375,
+        "oma_distance": 55.0,
+        "canonical_accession": "A0A672TYH0",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "9031": {
+    "taxon_id": 9031,
+    "scientific_name": "Gallus gallus",
+    "oma_code": "CHICK",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1589.050048828125,
+        "oma_distance": 59.0,
+        "canonical_accession": "P53_CHICK",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "13735": {
+    "taxon_id": 13735,
+    "scientific_name": "Pelodiscus sinensis",
+    "oma_code": "PELSI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1491.3199462890625,
+        "oma_distance": 49.0,
+        "canonical_accession": "K7G3P4",
+        "oma_group_id": 1458664
+      }
+    }
+  },
+  "8478": {
+    "taxon_id": 8478,
+    "scientific_name": "Chrysemys picta bellii",
+    "oma_code": "CHRPI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1503.010009765625,
+        "oma_distance": 53.0,
+        "canonical_accession": "A0A8C3IBY1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "106734": {
+    "taxon_id": 106734,
+    "scientific_name": "Chelonoidis abingdonii",
+    "oma_code": "CHEAB",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1470.989990234375,
+        "oma_distance": 60.0,
+        "canonical_accession": "A0A8C0HFS5",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9258": {
+    "taxon_id": 9258,
+    "scientific_name": "Ornithorhynchus anatinus",
+    "oma_code": "ORNAN",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1992.9300537109375,
+        "oma_distance": 47.0,
+        "canonical_accession": "A0A6I8N9A8",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9261": {
+    "taxon_id": 9261,
+    "scientific_name": "Tachyglossus aculeatus",
+    "oma_code": "TACAU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1979.1300048828125,
+        "oma_distance": 42.12860107421875,
+        "canonical_accession": "XP_038624155.1",
+        "oma_group_id": 1458686
+      }
+    }
+  },
+  "191870": {
+    "taxon_id": 191870,
+    "scientific_name": "Gracilinanus agilis",
+    "oma_code": "GRAAG",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2164.889892578125,
+        "oma_distance": 33.08100128173828,
+        "canonical_accession": "XP_044528980.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9305": {
+    "taxon_id": 9305,
+    "scientific_name": "Sarcophilus harrisii",
+    "oma_code": "SARHA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2324.510009765625,
+        "oma_distance": 34.56760025024414,
+        "canonical_accession": "G3WS63",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "29139": {
+    "taxon_id": 29139,
+    "scientific_name": "Vombatus ursinus",
+    "oma_code": "VOMUR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2386.6201171875,
+        "oma_distance": 33.08100128173828,
+        "canonical_accession": "A0A4X2JX83",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "38626": {
+    "taxon_id": 38626,
+    "scientific_name": "Phascolarctos cinereus",
+    "oma_code": "PHACI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2432.0,
+        "oma_distance": 30.29680061340332,
+        "canonical_accession": "ENSPCIP00000039513.1",
+        "oma_group_id": 1458680
+      }
+    }
+  },
+  "9361": {
+    "taxon_id": 9361,
+    "scientific_name": "Dasypus novemcinctus",
+    "oma_code": "DASNO",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3288.199951171875,
+        "oma_distance": 20.3976993560791,
+        "canonical_accession": "ENSDNOP00000004075",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9371": {
+    "taxon_id": 9371,
+    "scientific_name": "Echinops telfairi",
+    "oma_code": "ECHTE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2175.139892578125,
+        "oma_distance": 21.788000106811523,
+        "canonical_accession": "ENSETEP00000007296",
+        "oma_group_id": 1458669
+      }
+    }
+  },
+  "9785": {
+    "taxon_id": 9785,
+    "scientific_name": "Loxodonta africana",
+    "oma_code": "LOXAF",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3051.14990234375,
+        "oma_distance": 17.108800888061523,
+        "canonical_accession": "G3T035",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9813": {
+    "taxon_id": 9813,
+    "scientific_name": "Procavia capensis",
+    "oma_code": "PROCA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2882.489990234375,
+        "oma_distance": 25.411699295043945,
+        "canonical_accession": "ENSPCAP00000011892",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9365": {
+    "taxon_id": 9365,
+    "scientific_name": "Erinaceus europaeus",
+    "oma_code": "ERIEU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2305.60009765625,
+        "oma_distance": 31.658300399780273,
+        "canonical_accession": "ENSEEUP00000013295",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "42254": {
+    "taxon_id": 42254,
+    "scientific_name": "Sorex araneus",
+    "oma_code": "SORAR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3162.75,
+        "oma_distance": 22.272199630737305,
+        "canonical_accession": "ENSSARP00000005616",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "132908": {
+    "taxon_id": 132908,
+    "scientific_name": "Pteropus vampyrus",
+    "oma_code": "PTEVA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2235.02001953125,
+        "oma_distance": 18.274900436401367,
+        "canonical_accession": "ENSPVAP00000015400",
+        "oma_group_id": 1458670
+      }
+    }
+  },
+  "59463": {
+    "taxon_id": 59463,
+    "scientific_name": "Myotis lucifugus",
+    "oma_code": "MYOLU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 2830.27001953125,
+        "oma_distance": 25.411699295043945,
+        "canonical_accession": "L7N1B2",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "59472": {
+    "taxon_id": 59472,
+    "scientific_name": "Pipistrellus kuhlii",
+    "oma_code": "PIPKU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2697.929931640625,
+        "oma_distance": 28.993900299072266,
+        "canonical_accession": "XP_045442514.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "59479": {
+    "taxon_id": 59479,
+    "scientific_name": "Rhinolophus ferrumequinum",
+    "oma_code": "RHIFE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3334.9599609375,
+        "oma_distance": 17.48900032043457,
+        "canonical_accession": "A0A671EZ36",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "186990": {
+    "taxon_id": 186990,
+    "scientific_name": "Hipposideros armiger",
+    "oma_code": "HIPAR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3301.389892578125,
+        "oma_distance": 19.52050018310547,
+        "canonical_accession": "A0A8B7T4A5",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "83772": {
+    "taxon_id": 83772,
+    "scientific_name": "Equus asinus asinus",
+    "oma_code": "EQUAS",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3474.330078125,
+        "oma_distance": 16.017099380493164,
+        "canonical_accession": "A0A8C4MNX9",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9796": {
+    "taxon_id": 9796,
+    "scientific_name": "Equus caballus",
+    "oma_code": "HORSE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3494.239990234375,
+        "oma_distance": 15.668899536132812,
+        "canonical_accession": "ENSECAP00000032751.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "73337": {
+    "taxon_id": 73337,
+    "scientific_name": "Ceratotherium simum simum",
+    "oma_code": "CERSS",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3318.330078125,
+        "oma_distance": 18.274900436401367,
+        "canonical_accession": "A0ABM1CZQ7",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9974": {
+    "taxon_id": 9974,
+    "scientific_name": "Manis javanica",
+    "oma_code": "MANJA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 3593.199951171875,
+        "oma_distance": 13.732999801635742,
+        "canonical_accession": "XP_017527253.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9685": {
+    "taxon_id": 9685,
+    "scientific_name": "Felis catus",
+    "oma_code": "FELCA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3211.449951171875,
+        "oma_distance": 21.314300537109375,
+        "canonical_accession": "ENSFCAP00000045749.1",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "61384": {
+    "taxon_id": 61384,
+    "scientific_name": "Lynx rufus",
+    "oma_code": "LYNRU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3250.550048828125,
+        "oma_distance": 21.314300537109375,
+        "canonical_accession": "XP_046945854.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "1608482": {
+    "taxon_id": 1608482,
+    "scientific_name": "Puma yagouaroundi",
+    "oma_code": "PUMYA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3278.3701171875,
+        "oma_distance": 20.85099983215332,
+        "canonical_accession": "XP_040309269.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9689": {
+    "taxon_id": 9689,
+    "scientific_name": "Panthera leo",
+    "oma_code": "PANLE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3295.239990234375,
+        "oma_distance": 20.3976993560791,
+        "canonical_accession": "A0A8C8Y413",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "37032": {
+    "taxon_id": 37032,
+    "scientific_name": "Suricata suricatta",
+    "oma_code": "SURSU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3167.7099609375,
+        "oma_distance": 23.273000717163086,
+        "canonical_accession": "A0A673UVB5",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9615": {
+    "taxon_id": 9615,
+    "scientific_name": "Canis lupus familiaris",
+    "oma_code": "CANLF",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3342.7900390625,
+        "oma_distance": 18.680999755859375,
+        "canonical_accession": "A0A8C0RLV2",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9627": {
+    "taxon_id": 9627,
+    "scientific_name": "Vulpes vulpes",
+    "oma_code": "VULVU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3316.929931640625,
+        "oma_distance": 19.096099853515625,
+        "canonical_accession": "A0A3Q7TIN0",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9643": {
+    "taxon_id": 9643,
+    "scientific_name": "Ursus americanus",
+    "oma_code": "URSAM",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3353.68994140625,
+        "oma_distance": 17.108800888061523,
+        "canonical_accession": "A0A452QA33",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "29073": {
+    "taxon_id": 29073,
+    "scientific_name": "Ursus maritimus",
+    "oma_code": "URSMA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3332.969970703125,
+        "oma_distance": 17.48900032043457,
+        "canonical_accession": "A0A384BVC2",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9646": {
+    "taxon_id": 9646,
+    "scientific_name": "Ailuropoda melanoleuca",
+    "oma_code": "AILME",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3373.89990234375,
+        "oma_distance": 17.108800888061523,
+        "canonical_accession": "D2HPX0",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9669": {
+    "taxon_id": 9669,
+    "scientific_name": "Mustela putorius furo",
+    "oma_code": "MUSPF",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3222.919921875,
+        "oma_distance": 19.096099853515625,
+        "canonical_accession": "M3YC88",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9662": {
+    "taxon_id": 9662,
+    "scientific_name": "Meles meles",
+    "oma_code": "MELME",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3148.89990234375,
+        "oma_distance": 21.788000106811523,
+        "canonical_accession": "XP_045841112.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9925": {
+    "taxon_id": 9925,
+    "scientific_name": "Capra hircus",
+    "oma_code": "CAPHI",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3235.949951171875,
+        "oma_distance": 20.85099983215332,
+        "canonical_accession": "A0A452G0A3",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9940": {
+    "taxon_id": 9940,
+    "scientific_name": "Ovis aries",
+    "oma_code": "SHEEP",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3220.389892578125,
+        "oma_distance": 20.85099983215332,
+        "canonical_accession": "C3VC56",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9913": {
+    "taxon_id": 9913,
+    "scientific_name": "Bos taurus",
+    "oma_code": "BOVIN",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3233.409912109375,
+        "oma_distance": 21.314300537109375,
+        "canonical_accession": "P53_BOVIN",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "30522": {
+    "taxon_id": 30522,
+    "scientific_name": "Bos indicus x Bos taurus",
+    "oma_code": "BOBOX",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3233.409912109375,
+        "oma_distance": 21.314300537109375,
+        "canonical_accession": "A0A4W2I2P0",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "9823": {
+    "taxon_id": 9823,
+    "scientific_name": "Sus scrofa",
+    "oma_code": "PIGXX",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3291.300048828125,
+        "oma_distance": 17.48900032043457,
+        "canonical_accession": "ENSSSCP00000020919.2",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9739": {
+    "taxon_id": 9739,
+    "scientific_name": "Tursiops truncatus",
+    "oma_code": "TURTR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3605.0,
+        "oma_distance": 14.994999885559082,
+        "canonical_accession": "A0A2U4C2U9",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9771": {
+    "taxon_id": 9771,
+    "scientific_name": "Balaenoptera musculus",
+    "oma_code": "BALMU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3634.75,
+        "oma_distance": 14.994999885559082,
+        "canonical_accession": "A0A8C0DFA9",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "37347": {
+    "taxon_id": 37347,
+    "scientific_name": "Tupaia belangeri",
+    "oma_code": "TUPBE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 1721.1700439453125,
+        "oma_distance": 28.36359977722168,
+        "canonical_accession": "ENSTBEP00000010189",
+        "oma_group_id": 1458669
+      }
+    }
+  },
+  "379532": {
+    "taxon_id": 379532,
+    "scientific_name": "Propithecus coquereli",
+    "oma_code": "PROCO",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3879.300048828125,
+        "oma_distance": 10.783699989318848,
+        "canonical_accession": "A0A2K6GZU4",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "30608": {
+    "taxon_id": 30608,
+    "scientific_name": "Microcebus murinus",
+    "oma_code": "MICMU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3689.010009765625,
+        "oma_distance": 13.732999801635742,
+        "canonical_accession": "A0A8B7H7E6",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "30611": {
+    "taxon_id": 30611,
+    "scientific_name": "Otolemur garnettii",
+    "oma_code": "OTOGA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3472.409912109375,
+        "oma_distance": 17.48900032043457,
+        "canonical_accession": "H0XGB0",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9483": {
+    "taxon_id": 9483,
+    "scientific_name": "Callithrix jacchus",
+    "oma_code": "CALJA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3733.06005859375,
+        "oma_distance": 11.26830005645752,
+        "canonical_accession": "A0A2R8MYD9",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "2715852": {
+    "taxon_id": 2715852,
+    "scientific_name": "Cebus imitator",
+    "oma_code": "CEBIM",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4050.7099609375,
+        "oma_distance": 10.319899559020996,
+        "canonical_accession": "A0A2K5RMZ8",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "39432": {
+    "taxon_id": 39432,
+    "scientific_name": "Saimiri boliviensis boliviensis",
+    "oma_code": "SAIBB",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3726.4599609375,
+        "oma_distance": 8.46780014038086,
+        "canonical_accession": "A0A2K6SLC5",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "37293": {
+    "taxon_id": 37293,
+    "scientific_name": "Aotus nancymaae",
+    "oma_code": "AOTNA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 2903.14990234375,
+        "oma_distance": 17.48900032043457,
+        "canonical_accession": "A0A2K5DXG0",
+        "oma_group_id": 1458662
+      }
+    }
+  },
+  "9531": {
+    "taxon_id": 9531,
+    "scientific_name": "Cercocebus atys",
+    "oma_code": "CERAT",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4578.06982421875,
+        "oma_distance": 4.190999984741211,
+        "canonical_accession": "A0A2K5N3I9",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9541": {
+    "taxon_id": 9541,
+    "scientific_name": "Macaca fascicularis",
+    "oma_code": "MACFA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4558.93017578125,
+        "oma_distance": 4.4766998291015625,
+        "canonical_accession": "P53_MACFA",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9544": {
+    "taxon_id": 9544,
+    "scientific_name": "Macaca mulatta",
+    "oma_code": "MACMU",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4558.93017578125,
+        "oma_distance": 4.4766998291015625,
+        "canonical_accession": "F7F8L3",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9555": {
+    "taxon_id": 9555,
+    "scientific_name": "Papio anubis",
+    "oma_code": "PAPAN",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4556.02001953125,
+        "oma_distance": 4.4766998291015625,
+        "canonical_accession": "A0A096P2R8",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9568": {
+    "taxon_id": 9568,
+    "scientific_name": "Mandrillus leucophaeus",
+    "oma_code": "MANLE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4578.06982421875,
+        "oma_distance": 4.190999984741211,
+        "canonical_accession": "A0A2K6AAH4",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "60711": {
+    "taxon_id": 60711,
+    "scientific_name": "Chlorocebus sabaeus",
+    "oma_code": "CHLSB",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4578.06982421875,
+        "oma_distance": 4.190999984741211,
+        "canonical_accession": "A0A0D9RG12",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "336983": {
+    "taxon_id": 336983,
+    "scientific_name": "Colobus angolensis palliatus",
+    "oma_code": "COLAP",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4509.43017578125,
+        "oma_distance": 4.996699810028076,
+        "canonical_accession": "A0A2K5JJ67",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "61621": {
+    "taxon_id": 61621,
+    "scientific_name": "Rhinopithecus bieti",
+    "oma_code": "RHIBE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4592.4501953125,
+        "oma_distance": 3.9235999584198,
+        "canonical_accession": "A0A2K6LYM5",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "61622": {
+    "taxon_id": 61622,
+    "scientific_name": "Rhinopithecus roxellana",
+    "oma_code": "RHIRO",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4592.4501953125,
+        "oma_distance": 3.9235999584198,
+        "canonical_accession": "A0A2K6QDI6",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "61853": {
+    "taxon_id": 61853,
+    "scientific_name": "Nomascus leucogenys",
+    "oma_code": "NOMLE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4143.68994140625,
+        "oma_distance": 3.8382999897003174,
+        "canonical_accession": "G1RF61",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9595": {
+    "taxon_id": 9595,
+    "scientific_name": "Gorilla gorilla gorilla",
+    "oma_code": "GORGO",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4986.06982421875,
+        "oma_distance": 0.257099986076355,
+        "canonical_accession": "G3R2U9",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9597": {
+    "taxon_id": 9597,
+    "scientific_name": "Pan paniscus",
+    "oma_code": "PANPA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4531.02001953125,
+        "oma_distance": 0.049400001764297485,
+        "canonical_accession": "A0A2R9A198",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9598": {
+    "taxon_id": 9598,
+    "scientific_name": "Pan troglodytes",
+    "oma_code": "PANTR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 5023.990234375,
+        "oma_distance": 0.049400001764297485,
+        "canonical_accession": "A0A6D2Y7Y2",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9601": {
+    "taxon_id": 9601,
+    "scientific_name": "Pongo abelii",
+    "oma_code": "PONAB",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 4737.06005859375,
+        "oma_distance": 2.3666999340057373,
+        "canonical_accession": "A0A8I5U0Y7",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "1868482": {
+    "taxon_id": 1868482,
+    "scientific_name": "Carlito syrichta",
+    "oma_code": "CARSF",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3925.320068359375,
+        "oma_distance": 10.319899559020996,
+        "canonical_accession": "A0A1U7U5H4",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9978": {
+    "taxon_id": 9978,
+    "scientific_name": "Ochotona princeps",
+    "oma_code": "OCHPR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3016.97998046875,
+        "oma_distance": 20.85099983215332,
+        "canonical_accession": "ENSOPRP00000005906",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9986": {
+    "taxon_id": 9986,
+    "scientific_name": "Oryctolagus cuniculus",
+    "oma_code": "RABIT",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3668.5400390625,
+        "oma_distance": 15.328200340270996,
+        "canonical_accession": "G1SEU0",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "10141": {
+    "taxon_id": 10141,
+    "scientific_name": "Cavia porcellus",
+    "oma_code": "CAVPO",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3091.669921875,
+        "oma_distance": 23.273000717163086,
+        "canonical_accession": "A0A286XW13",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "37548": {
+    "taxon_id": 37548,
+    "scientific_name": "Cavia aperea",
+    "oma_code": "CAVAP",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3074.25,
+        "oma_distance": 24.318899154663086,
+        "canonical_accession": "ENSCAPP00000017521.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "34839": {
+    "taxon_id": 34839,
+    "scientific_name": "Chinchilla lanigera",
+    "oma_code": "CHILA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3478.389892578125,
+        "oma_distance": 18.274900436401367,
+        "canonical_accession": "A0A8C2YMX2",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "10160": {
+    "taxon_id": 10160,
+    "scientific_name": "Octodon degus",
+    "oma_code": "OCTDE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3188.25,
+        "oma_distance": 19.096099853515625,
+        "canonical_accession": "ENSODEP00000024163.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "10181": {
+    "taxon_id": 10181,
+    "scientific_name": "Heterocephalus glaber",
+    "oma_code": "HETGA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3499.6201171875,
+        "oma_distance": 16.017099380493164,
+        "canonical_accession": "G5B5D6",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "885580": {
+    "taxon_id": 885580,
+    "scientific_name": "Fukomys damarensis",
+    "oma_code": "FUKDA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3359.030029296875,
+        "oma_distance": 16.37299919128418,
+        "canonical_accession": "ENSFDAP00000011613.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "43179": {
+    "taxon_id": 43179,
+    "scientific_name": "Ictidomys tridecemlineatus",
+    "oma_code": "ICTTR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3760.72998046875,
+        "oma_distance": 14.350099563598633,
+        "canonical_accession": "I3N5N2",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "10020": {
+    "taxon_id": 10020,
+    "scientific_name": "Dipodomys ordii",
+    "oma_code": "DIPOR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2898.8701171875,
+        "oma_distance": 17.877599716186523,
+        "canonical_accession": "ENSDORP00000023664.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "10090": {
+    "taxon_id": 10090,
+    "scientific_name": "Mus musculus",
+    "oma_code": "MOUSE",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3038.639892578125,
+        "oma_distance": 23.273000717163086,
+        "canonical_accession": "P53_MOUSE",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "10116": {
+    "taxon_id": 10116,
+    "scientific_name": "Rattus norvegicus",
+    "oma_code": "RATNO",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3068.639892578125,
+        "oma_distance": 20.85099983215332,
+        "canonical_accession": "ENSRNOP00000092831.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "10117": {
+    "taxon_id": 10117,
+    "scientific_name": "Rattus rattus",
+    "oma_code": "RATRT",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "multiple_copies",
+        "rel_type_raw": "1:n",
+        "oma_score": 3062.75,
+        "oma_distance": 21.314300537109375,
+        "canonical_accession": "XP_032768227.1",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "1026970": {
+    "taxon_id": 1026970,
+    "scientific_name": "Nannospalax galili",
+    "oma_code": "NANGA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3637.199951171875,
+        "oma_distance": 13.732999801635742,
+        "canonical_accession": "A0A0K1TP12",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "10029": {
+    "taxon_id": 10029,
+    "scientific_name": "Cricetulus griseus",
+    "oma_code": "CRIGR",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 2285.780029296875,
+        "oma_distance": 28.36359977722168,
+        "canonical_accession": "ENSCGRP00000015264.1",
+        "oma_group_id": 1458669
+      }
+    }
+  },
+  "79684": {
+    "taxon_id": 79684,
+    "scientific_name": "Microtus ochrogaster",
+    "oma_code": "MICOH",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3464.919921875,
+        "oma_distance": 17.108800888061523,
+        "canonical_accession": "A0A172Q425",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "51337": {
+    "taxon_id": 51337,
+    "scientific_name": "Jaculus jaculus",
+    "oma_code": "JACJA",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "1:1",
+        "oma_score": 3234.2900390625,
+        "oma_distance": 17.48900032043457,
+        "canonical_accession": "A0A8C5KEJ4",
+        "oma_group_id": 1458663
+      }
+    }
+  },
+  "9606": {
+    "taxon_id": 9606,
+    "scientific_name": "Homo sapiens",
+    "oma_code": "HUMAN",
+    "anchors": {
+      "P04637": {
+        "has_ortholog": true,
+        "orthology_confidence": "confident",
+        "rel_type_raw": "SELF",
+        "oma_score": null,
+        "oma_distance": 0.0,
+        "canonical_accession": "P53_HUMAN",
+        "oma_group_id": 1458663
+      }
+    },
+    "note": "ANCHOR_SELF: orthology endpoint excludes query protein"
+  },
+  "7227": {
+    "taxon_id": 7227,
+    "scientific_name": null,
+    "oma_code": null,
+    "anchors": {
+      "P04637": {
+        "has_ortholog": false,
+        "orthology_confidence": "not_found",
+        "rel_type_raw": "",
+        "oma_score": null,
+        "oma_distance": null,
+        "canonical_accession": null
+      }
+    },
+    "note": "NOT_FOUND: not in OMA orthologs for this anchor"
+  }
+}

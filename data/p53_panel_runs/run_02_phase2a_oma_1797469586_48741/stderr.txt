@@ -1,0 +1,3 @@
+usage: fetch_oma_orthology.py [-h] [--anchor ANCHOR] [--out-dir OUT_DIR]
+                              [--target-taxa-csv TARGET_TAXA_CSV]
+fetch_oma_orthology.py: error: unrecognized arguments: --overwrite

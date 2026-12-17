@@ -1,0 +1,12 @@
+[OMA] Fetching orthologs for anchor=P04637 ...
+[OMA] 157 entries, HTTP 200, response_sha256=065b134dfc99ffce
+[normalize] 157 records → /workspace/genome-evolution-platform/data/p53_panel_2026-12-17_phase2a/orthologs_normalized.jsonl
+
+=== Phase 2a 输出 ===
+  out_dir: /workspace/genome-evolution-platform/data/p53_panel_2026-12-17_phase2a
+  raw entries: 157
+  normalized records: 157
+  unique taxa: 143
+  confidence dist: {'confident': 130, 'multiple_copies': 27}
+  Phase 1 面板覆盖: {'target_taxa': [7227, 7955, 9031, 9606, 10090, 10116], 'found_in_oma': [7955, 9031, 10090, 10116], 'missing_from_oma': [7227, 9606]}
+  response_sha256: 065b134dfc99ffce405ea5a84ec0122572a95914ba658673157b397cf03a5363

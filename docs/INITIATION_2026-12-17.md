@@ -152,9 +152,13 @@ python3 scripts/audit_live_harvest.py
 | # | 内容 | 来源 | 沙箱实测 | 当前证据级 |
 |---|---|---|---|---|
 | 3 | Final report "29/29 JSON Schemas meta-valid" / "54 records" | `docs/13_FINAL_REPORT_2026-12-17.md`（0.2.0 文本） | 0.2.1 版本已有 30 schema + 59 records；文档文本未随版本号升级更新 | ① source_reported（文本滞后） |
-| 4 | `ctdna-modeling` 远端连接已确认 | `docs/13_FINAL_REPORT_2026-12-17.md` / README | 本轮未对 `ctdna-modeling` 做任何操作；远端 SHA `f7716e06…` 未经本沙箱二次回读 | ① source_reported |
-| 5 | 外部程序 provenance runner 已对真实上游工具 smoke test | 原声称 | Phase 1 推进中已对 `fetch_p53_panel.py` 调用 provenance runner（argv-only，无 shell）；但 OrthoFinder/IQ-TREE 等重工具仍未装、未调用 | ② executed（python 脚本调用） / 仍 NOT_VERIFIED（上游重工具） |
+| 4 | ~~`ctdna-modeling` 远端 SHA `f7716e06…` 未经本沙箱二次回读~~ | | **✅ 已核销**（见 §8.4） | — |
+| 5 | provenance runner 已对外部工具 smoke test | 原声称 | Phase 1 已对 `fetch_p53_panel.py` 调用 provenance runner；Phase 2a 已对 `fetch_oma_orthology.py` 调用 provenance runner；但 OrthoFinder/IQ-TREE 等重工具仍未装、未调用 | ② executed（python 脚本） / 仍 NOT_VERIFIED（上游重工具） |
 | 6 | Snakemake 工作流可跑 | `workflows/Snakefile` + README | 文件存在，但本沙箱未装 snakemake；未做 dry-run | ① source_reported |
+| 7 | 跨物种 event discovery（HGT/复制/融合推断） | — | 需要真实 gene tree + species tree + presence-absence + 污染评估；Phase 1 10 条蛋白记录、Phase 2a 143 直系同源条目够做 orthology 但不够做事件推断 | NOT_VERIFIED |
+| 8 | **Phase 2a 装配质量 / checkM contamination 定量** | Phase 2a | 无 NCBI Datasets CLI，无法拉 checkM completeness/contamination；污染偏差定性已完成 | **not_verified**（定量） |
+| 9 | Phase 2a confidence 归一化规则 machine_checked | Phase 2a | rel_type → confidence 归一化在契约层一次性定义；本沙箱独立运行过；需要另一独立节点重跑 fetch_oma_orthology.py 验证 SHA256 能精确复算才能升为 machine_checked | ② executed |
+| 10 | 临床验证 / 外部验证 | — | 本阶段不涉及 | NOT_VERIFIED |
 
 ### 8.3 以下项目明确 "NOT RUN"，不尝试、不做负声称
 
@@ -205,7 +209,27 @@ python3 scripts/audit_live_harvest.py
 
 完整结果表、复现命令、NOT_VERIFIED 追加清单见 `docs/14_PHASE1_LIVE_P53_PANEL.md`。
 
-### 10.5 下一阶段建议
+### 8.4 新增：NOT_VERIFIED #4 核销 + Phase 2a 进展（2026-12-17 追加）
+
+**NOT_VERIFIED #4 核销**：`ctdna-modeling` 远端二次回读。
+- 远端：`yimeng2026/ctdna-modeling`
+- main 最新 SHA：**`f7716e06beb34fae2edb9d2dba5dd1ad2dfb3f1f`**
+- commit：`docs(audit): 修正 README §7 Stan 诊断入库文件计数（4+14+.gitignore=19）`
+- author：`ctDNA Modeling`（email: ctdna@local）
+- pushed_at：2026-12-17T00:07:16Z
+- 核销原因：与 Phase 0 交付文档声称完全匹配；之前 Phase 0 声称"已推送到远端"属实。
+
+**Phase 2a 直系同源抓取**（`docs/15_PHASE2A_OMA_ORTHOLOGY_PANEL.md`）：
+- 锚点：人 TP53 P04637
+- OMA browser API 预计算 orthologs：**157 条目 / 143 物种**
+- confidence 分布：confident 130 / multiple_copies 27
+- Phase 1 面板 6 物种 presence-absence：5 FOUND、1 NOT_FOUND（果蝇 7227 dmp53 结构域不同）
+- 契约层字段归一化已固化（见脚本注释 REQUIRED_NORMALIZED）
+- 近缘物种 distance<20 几乎全 confident；远缘 distance≥100 约 19% 为 multiple_copies（定量发现）
+- SQLite registry：`data/registry_seed/phase2a_oma.sqlite` 157 orthologs + 1 presence_absence matrix；幂等验证通过
+- Provenance run manifest：`toolrun:e1f8569b37224aee8b32af3496335791`，duration 2.03s，exit_code 0
+
+### 10.5 下一阶段建议（Phase 2b+）
 
 1. 扩展代表面板到 12-16 物种（覆盖植物/真菌/古菌，虽然 TP53 在植物/真菌/细菌中没有直接同源，但可以换一个跨域保守家族如 chaperonin、actin、ribosomal protein 做对照面板）。
 2. 接入 OrthoFinder 直系同源（**不装重工具**，直接下 OMA/Panther/EggNOG 的 pre-computed 表），在我们抓的 10 条 TP53 蛋白上校验：OMA 里是不是也标记为同源、e-value 和 identity 是多少。

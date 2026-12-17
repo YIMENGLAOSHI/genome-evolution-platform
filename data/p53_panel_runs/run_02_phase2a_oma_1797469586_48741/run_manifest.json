@@ -1,0 +1,25 @@
+{
+  "run_id": "toolrun:2842feebfd724bf8a978c33414d0b8c7",
+  "software_id": "precomputed_orthology_lookup",
+  "software_version": "OMA browser API 2027 + genome-evolution-platform:fetch_oma_orthology.py",
+  "command_argv": [
+    "python3",
+    "scripts/fetch_oma_orthology.py",
+    "--overwrite"
+  ],
+  "shell_used": false,
+  "cwd": "/workspace/genome-evolution-platform",
+  "started_at": "2026-12-17T01:06:26.522080+00:00",
+  "duration_seconds": 0.088247,
+  "status": "completed",
+  "exit_code": 2,
+  "timed_out": false,
+  "timeout_seconds": 120,
+  "platform": "Linux-6.18.5-x86_64-with-glibc2.41",
+  "python_version": "3.13.5",
+  "inputs": [],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "4d9cd15d4f05a01727d26def87f10eb466d4fbb05197e3b6e14c509bc193fcd4",
+  "stdout_path": "stdout.txt",
+  "stderr_path": "stderr.txt"
+}
