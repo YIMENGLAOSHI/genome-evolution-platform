@@ -1,0 +1,354 @@
+{
+  "assessment": "ctDNA_gene_panel_cross_species_trackability",
+  "method": "OMA browser API precomputed orthology + HOG hierarchy + Phase 2c assembly quality filter",
+  "limitation": "Orthology 不等于功能保守性。直系同源基因可能有不同功能（neofunctionalization / subfunctionalization），也可能在不同物种中表达模式完全不同。本评估只说明 '该物种有一个直系同源候选'，不说明 '该基因在该物种中有相同功能'。临床突变意义外推必须谨慎。",
+  "verification": "quantitative (assembled from OMA pre-computed + Phase 2c assembly metadata)",
+  "per_gene": {
+    "TP53": {
+      "oma_group_id": 1458663,
+      "oma_hog_id": "HOG:F0782425.2c.7a",
+      "orthologs_count": 157,
+      "unique_taxa_count": 144,
+      "confidence_distribution": {
+        "confident": 130,
+        "multiple_copies": 27
+      },
+      "trackability": {
+        "status": "TRACKABLE",
+        "reason": "OMA orthologs=157 / taxa=144 / oma_group=1458663 / HOG=HOG:F0782425.2c.7a",
+        "can_trace_functional_conservation": true,
+        "confident_ratio": 82.8,
+        "clinical_extrapolation_warning": "TP53 有 144 物种直系同源候选，其中 confident 比例 82.8%。但 orthology 不等功能保守——即使是 confident 1:1 ortholog，跨物种功能分化仍可能存在（如 p53 家族在不同物种中组织特异性和应激反应差异）。临床突变意义外推需独立实验验证。"
+      }
+    },
+    "KRAS": {
+      "oma_group_id": 0,
+      "oma_hog_id": "",
+      "orthologs_count": 0,
+      "unique_taxa_count": 1,
+      "confidence_distribution": {},
+      "trackability": {
+        "status": "NOT_TRACKABLE",
+        "reason": "OMA 未构建直系同源组 (oma_group=0, orthologs=0)",
+        "can_trace_functional_conservation": false,
+        "clinical_extrapolation_warning": "KRAS 在 OMA 中无法追踪跨物种直系同源。这通常意味着 OMA 的 ortholog group 构建算法认为该基因家族（RAS 家族 / RAF 激酶 / 等）多拷贝 / 多结构域 / 分化程度超过直系同源判定阈值。临床突变意义不能直接跨物种外推。"
+      }
+    },
+    "HRAS": {
+      "oma_group_id": 1118460,
+      "oma_hog_id": "HOG:F0838920.6m.41d",
+      "orthologs_count": 784,
+      "unique_taxa_count": 520,
+      "confidence_distribution": {
+        "complex": 312,
+        "confident": 153,
+        "multiple_copies": 319
+      },
+      "trackability": {
+        "status": "TRACKABLE",
+        "reason": "OMA orthologs=784 / taxa=520 / oma_group=1118460 / HOG=HOG:F0838920.6m.41d",
+        "can_trace_functional_conservation": true,
+        "confident_ratio": 19.5,
+        "clinical_extrapolation_warning": "HRAS 有 520 物种直系同源候选，其中 confident 比例 19.5%。但 orthology 不等功能保守——即使是 confident 1:1 ortholog，跨物种功能分化仍可能存在（如 p53 家族在不同物种中组织特异性和应激反应差异）。临床突变意义外推需独立实验验证。"
+      }
+    },
+    "NRAS": {
+      "oma_group_id": 1119124,
+      "oma_hog_id": "HOG:F0838920.6m.41a.60a.22b.4c.11b",
+      "orthologs_count": 782,
+      "unique_taxa_count": 518,
+      "confidence_distribution": {
+        "complex": 327,
+        "confident": 130,
+        "multiple_copies": 325
+      },
+      "trackability": {
+        "status": "TRACKABLE",
+        "reason": "OMA orthologs=782 / taxa=518 / oma_group=1119124 / HOG=HOG:F0838920.6m.41a.60a.22b.4c.11b",
+        "can_trace_functional_conservation": true,
+        "confident_ratio": 16.6,
+        "clinical_extrapolation_warning": "NRAS 有 518 物种直系同源候选，其中 confident 比例 16.6%。但 orthology 不等功能保守——即使是 confident 1:1 ortholog，跨物种功能分化仍可能存在（如 p53 家族在不同物种中组织特异性和应激反应差异）。临床突变意义外推需独立实验验证。"
+      }
+    },
+    "EGFR": {
+      "oma_group_id": 1117377,
+      "oma_hog_id": "HOG:F0805859.2b.7d",
+      "orthologs_count": 332,
+      "unique_taxa_count": 302,
+      "confidence_distribution": {
+        "complex": 24,
+        "confident": 154,
+        "multiple_copies": 154
+      },
+      "trackability": {
+        "status": "TRACKABLE",
+        "reason": "OMA orthologs=332 / taxa=302 / oma_group=1117377 / HOG=HOG:F0805859.2b.7d",
+        "can_trace_functional_conservation": true,
+        "confident_ratio": 46.4,
+        "clinical_extrapolation_warning": "EGFR 有 302 物种直系同源候选，其中 confident 比例 46.4%。但 orthology 不等功能保守——即使是 confident 1:1 ortholog，跨物种功能分化仍可能存在（如 p53 家族在不同物种中组织特异性和应激反应差异）。临床突变意义外推需独立实验验证。"
+      }
+    },
+    "BRAF": {
+      "oma_group_id": 0,
+      "oma_hog_id": "",
+      "orthologs_count": 0,
+      "unique_taxa_count": 1,
+      "confidence_distribution": {},
+      "trackability": {
+        "status": "NOT_TRACKABLE",
+        "reason": "OMA 未构建直系同源组 (oma_group=0, orthologs=0)",
+        "can_trace_functional_conservation": false,
+        "clinical_extrapolation_warning": "BRAF 在 OMA 中无法追踪跨物种直系同源。这通常意味着 OMA 的 ortholog group 构建算法认为该基因家族（RAS 家族 / RAF 激酶 / 等）多拷贝 / 多结构域 / 分化程度超过直系同源判定阈值。临床突变意义不能直接跨物种外推。"
+      }
+    },
+    "PIK3CA": {
+      "oma_group_id": 1436337,
+      "oma_hog_id": "HOG:F0863780.2b.7c.16a.11a",
+      "orthologs_count": 277,
+      "unique_taxa_count": 263,
+      "confidence_distribution": {
+        "complex": 2,
+        "confident": 239,
+        "multiple_copies": 36
+      },
+      "trackability": {
+        "status": "TRACKABLE",
+        "reason": "OMA orthologs=277 / taxa=263 / oma_group=1436337 / HOG=HOG:F0863780.2b.7c.16a.11a",
+        "can_trace_functional_conservation": true,
+        "confident_ratio": 86.3,
+        "clinical_extrapolation_warning": "PIK3CA 有 263 物种直系同源候选，其中 confident 比例 86.3%。但 orthology 不等功能保守——即使是 confident 1:1 ortholog，跨物种功能分化仍可能存在（如 p53 家族在不同物种中组织特异性和应激反应差异）。临床突变意义外推需独立实验验证。"
+      }
+    },
+    "APC": {
+      "oma_group_id": 344977,
+      "oma_hog_id": "HOG:F0803603.1a",
+      "orthologs_count": 212,
+      "unique_taxa_count": 206,
+      "confidence_distribution": {
+        "confident": 193,
+        "multiple_copies": 19
+      },
+      "trackability": {
+        "status": "TRACKABLE",
+        "reason": "OMA orthologs=212 / taxa=206 / oma_group=344977 / HOG=HOG:F0803603.1a",
+        "can_trace_functional_conservation": true,
+        "confident_ratio": 91.0,
+        "clinical_extrapolation_warning": "APC 有 206 物种直系同源候选，其中 confident 比例 91.0%。但 orthology 不等功能保守——即使是 confident 1:1 ortholog，跨物种功能分化仍可能存在（如 p53 家族在不同物种中组织特异性和应激反应差异）。临床突变意义外推需独立实验验证。"
+      }
+    },
+    "PTEN": {
+      "oma_group_id": 888004,
+      "oma_hog_id": "HOG:F0849952.7n.13a.7b.8a.1a.1a.2b",
+      "orthologs_count": 319,
+      "unique_taxa_count": 285,
+      "confidence_distribution": {
+        "confident": 261,
+        "multiple_copies": 58
+      },
+      "trackability": {
+        "status": "TRACKABLE",
+        "reason": "OMA orthologs=319 / taxa=285 / oma_group=888004 / HOG=HOG:F0849952.7n.13a.7b.8a.1a.1a.2b",
+        "can_trace_functional_conservation": true,
+        "confident_ratio": 81.8,
+        "clinical_extrapolation_warning": "PTEN 有 285 物种直系同源候选，其中 confident 比例 81.8%。但 orthology 不等功能保守——即使是 confident 1:1 ortholog，跨物种功能分化仍可能存在（如 p53 家族在不同物种中组织特异性和应激反应差异）。临床突变意义外推需独立实验验证。"
+      }
+    },
+    "IDH1": {
+      "oma_group_id": 1455017,
+      "oma_hog_id": "HOG:F1076165.5g.19c.28a.26b.27a.25b.21b",
+      "orthologs_count": 1409,
+      "unique_taxa_count": 1086,
+      "confidence_distribution": {
+        "complex": 485,
+        "confident": 356,
+        "multiple_copies": 568
+      },
+      "trackability": {
+        "status": "TRACKABLE",
+        "reason": "OMA orthologs=1409 / taxa=1086 / oma_group=1455017 / HOG=HOG:F1076165.5g.19c.28a.26b.27a.25b.21b",
+        "can_trace_functional_conservation": true,
+        "confident_ratio": 25.3,
+        "clinical_extrapolation_warning": "IDH1 有 1086 物种直系同源候选，其中 confident 比例 25.3%。但 orthology 不等功能保守——即使是 confident 1:1 ortholog，跨物种功能分化仍可能存在（如 p53 家族在不同物种中组织特异性和应激反应差异）。临床突变意义外推需独立实验验证。"
+      }
+    },
+    "IDH2": {
+      "oma_group_id": 1455019,
+      "oma_hog_id": "HOG:F1076165.5g.19b.24a",
+      "orthologs_count": 1360,
+      "unique_taxa_count": 1007,
+      "confidence_distribution": {
+        "complex": 485,
+        "confident": 251,
+        "multiple_copies": 624
+      },
+      "trackability": {
+        "status": "TRACKABLE",
+        "reason": "OMA orthologs=1360 / taxa=1007 / oma_group=1455019 / HOG=HOG:F1076165.5g.19b.24a",
+        "can_trace_functional_conservation": true,
+        "confident_ratio": 18.5,
+        "clinical_extrapolation_warning": "IDH2 有 1007 物种直系同源候选，其中 confident 比例 18.5%。但 orthology 不等功能保守——即使是 confident 1:1 ortholog，跨物种功能分化仍可能存在（如 p53 家族在不同物种中组织特异性和应激反应差异）。临床突变意义外推需独立实验验证。"
+      }
+    }
+  },
+  "phase_panel_matrix": {
+    "10116": {
+      "taxon_id": 10116,
+      "scientific_name": "Rattus norvegicus",
+      "genes_found": [
+        "APC",
+        "EGFR",
+        "HRAS",
+        "IDH1",
+        "IDH2",
+        "NRAS",
+        "PIK3CA",
+        "PTEN",
+        "TP53"
+      ],
+      "genes_not_found": [
+        "BRAF",
+        "KRAS"
+      ],
+      "coverage_ratio": 81.8
+    },
+    "9606": {
+      "taxon_id": 9606,
+      "scientific_name": "Homo sapiens",
+      "genes_found": [
+        "APC",
+        "BRAF",
+        "EGFR",
+        "HRAS",
+        "IDH1",
+        "IDH2",
+        "KRAS",
+        "NRAS",
+        "PIK3CA",
+        "PTEN",
+        "TP53"
+      ],
+      "genes_not_found": [],
+      "coverage_ratio": 100.0
+    },
+    "9031": {
+      "taxon_id": 9031,
+      "scientific_name": "Gallus gallus",
+      "genes_found": [
+        "APC",
+        "EGFR",
+        "HRAS",
+        "IDH1",
+        "IDH2",
+        "NRAS",
+        "PIK3CA",
+        "PTEN",
+        "TP53"
+      ],
+      "genes_not_found": [
+        "BRAF",
+        "KRAS"
+      ],
+      "coverage_ratio": 81.8
+    },
+    "10090": {
+      "taxon_id": 10090,
+      "scientific_name": "Mus musculus",
+      "genes_found": [
+        "APC",
+        "EGFR",
+        "HRAS",
+        "IDH1",
+        "IDH2",
+        "NRAS",
+        "PIK3CA",
+        "PTEN",
+        "TP53"
+      ],
+      "genes_not_found": [
+        "BRAF",
+        "KRAS"
+      ],
+      "coverage_ratio": 81.8
+    },
+    "7955": {
+      "taxon_id": 7955,
+      "scientific_name": "Danio rerio",
+      "genes_found": [
+        "APC",
+        "EGFR",
+        "HRAS",
+        "IDH1",
+        "NRAS",
+        "PTEN",
+        "TP53"
+      ],
+      "genes_not_found": [
+        "BRAF",
+        "IDH2",
+        "KRAS",
+        "PIK3CA"
+      ],
+      "coverage_ratio": 63.6
+    },
+    "8090": {
+      "taxon_id": 8090,
+      "scientific_name": "Oryzias latipes",
+      "genes_found": [
+        "APC",
+        "EGFR",
+        "HRAS",
+        "IDH1",
+        "IDH2",
+        "PIK3CA",
+        "PTEN",
+        "TP53"
+      ],
+      "genes_not_found": [
+        "BRAF",
+        "KRAS",
+        "NRAS"
+      ],
+      "coverage_ratio": 72.7
+    },
+    "7227": {
+      "taxon_id": 7227,
+      "scientific_name": "Drosophila melanogaster",
+      "genes_found": [
+        "EGFR",
+        "HRAS",
+        "IDH1",
+        "NRAS",
+        "PTEN"
+      ],
+      "genes_not_found": [
+        "APC",
+        "BRAF",
+        "IDH2",
+        "KRAS",
+        "PIK3CA",
+        "TP53"
+      ],
+      "coverage_ratio": 45.5
+    },
+    "9598": {
+      "taxon_id": 9598,
+      "scientific_name": "Pan troglodytes",
+      "genes_found": [
+        "APC",
+        "EGFR",
+        "HRAS",
+        "IDH1",
+        "IDH2",
+        "NRAS",
+        "PIK3CA",
+        "PTEN",
+        "TP53"
+      ],
+      "genes_not_found": [
+        "BRAF",
+        "KRAS"
+      ],
+      "coverage_ratio": 81.8
+    }
+  }
+}

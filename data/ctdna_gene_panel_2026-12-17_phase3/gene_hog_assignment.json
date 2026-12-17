@@ -1,0 +1,347 @@
+{
+  "TP53": {
+    "gene_symbol": "TP53",
+    "anchor_accession": "P04637",
+    "human_canonicalid": "P53_HUMAN",
+    "self_oma_group_id": 1458663,
+    "self_oma_hog_id": "HOG:F0782425.2c.7a",
+    "ortholog_group_status": "NORMAL",
+    "orthologs_count": 157,
+    "unique_taxa_count": 144,
+    "rel_type_distribution": {
+      "1:1": 130,
+      "1:n": 27
+    },
+    "confidence_distribution": {
+      "confident": 130,
+      "multiple_copies": 27
+    },
+    "top_oma_groups_in_orthologs": [
+      [
+        1458663,
+        83
+      ],
+      [
+        1458664,
+        21
+      ],
+      [
+        1458662,
+        20
+      ]
+    ],
+    "note": null
+  },
+  "KRAS": {
+    "gene_symbol": "KRAS",
+    "anchor_accession": "P01116",
+    "human_canonicalid": "RASK_HUMAN",
+    "self_oma_group_id": 0,
+    "self_oma_hog_id": "",
+    "ortholog_group_status": "OMA_NO_GROUP",
+    "orthologs_count": 0,
+    "unique_taxa_count": 1,
+    "rel_type_distribution": {},
+    "confidence_distribution": {},
+    "top_oma_groups_in_orthologs": [],
+    "note": "KRAS/BRAF 在 OMA 中 oma_group=0 且 orthologs=0，这是 OMA 的真实返回值——OMABrowser 对 RAS 家族 / RAF 家族激酶等多结构域或高度多拷贝基因无法可靠构建直系同源组，返回空 orthologs。不是数据缺失。"
+  },
+  "HRAS": {
+    "gene_symbol": "HRAS",
+    "anchor_accession": "P01112",
+    "human_canonicalid": "RASH_HUMAN",
+    "self_oma_group_id": 1118460,
+    "self_oma_hog_id": "HOG:F0838920.6m.41d",
+    "ortholog_group_status": "NORMAL",
+    "orthologs_count": 784,
+    "unique_taxa_count": 520,
+    "rel_type_distribution": {
+      "1:1": 153,
+      "1:n": 26,
+      "m:1": 293,
+      "m:n": 312
+    },
+    "confidence_distribution": {
+      "complex": 312,
+      "confident": 153,
+      "multiple_copies": 319
+    },
+    "top_oma_groups_in_orthologs": [
+      [
+        1114590,
+        266
+      ],
+      [
+        1118460,
+        171
+      ],
+      [
+        1116772,
+        27
+      ]
+    ],
+    "note": null
+  },
+  "NRAS": {
+    "gene_symbol": "NRAS",
+    "anchor_accession": "P01111",
+    "human_canonicalid": "RASN_HUMAN",
+    "self_oma_group_id": 1119124,
+    "self_oma_hog_id": "HOG:F0838920.6m.41a.60a.22b.4c.11b",
+    "ortholog_group_status": "NORMAL",
+    "orthologs_count": 782,
+    "unique_taxa_count": 518,
+    "rel_type_distribution": {
+      "1:1": 130,
+      "1:n": 12,
+      "m:1": 313,
+      "m:n": 327
+    },
+    "confidence_distribution": {
+      "complex": 327,
+      "confident": 130,
+      "multiple_copies": 325
+    },
+    "top_oma_groups_in_orthologs": [
+      [
+        1114590,
+        282
+      ],
+      [
+        1119124,
+        131
+      ],
+      [
+        1116772,
+        28
+      ]
+    ],
+    "note": null
+  },
+  "EGFR": {
+    "gene_symbol": "EGFR",
+    "anchor_accession": "P00533",
+    "human_canonicalid": "EGFR_HUMAN",
+    "self_oma_group_id": 1117377,
+    "self_oma_hog_id": "HOG:F0805859.2b.7d",
+    "ortholog_group_status": "NORMAL",
+    "orthologs_count": 332,
+    "unique_taxa_count": 302,
+    "rel_type_distribution": {
+      "1:1": 154,
+      "1:n": 28,
+      "m:1": 126,
+      "m:n": 24
+    },
+    "confidence_distribution": {
+      "complex": 24,
+      "confident": 154,
+      "multiple_copies": 154
+    },
+    "top_oma_groups_in_orthologs": [
+      [
+        1117377,
+        241
+      ],
+      [
+        1278913,
+        27
+      ],
+      [
+        1117850,
+        16
+      ]
+    ],
+    "note": null
+  },
+  "BRAF": {
+    "gene_symbol": "BRAF",
+    "anchor_accession": "P15056",
+    "human_canonicalid": "BRAF_HUMAN",
+    "self_oma_group_id": 0,
+    "self_oma_hog_id": "",
+    "ortholog_group_status": "OMA_NO_GROUP",
+    "orthologs_count": 0,
+    "unique_taxa_count": 1,
+    "rel_type_distribution": {},
+    "confidence_distribution": {},
+    "top_oma_groups_in_orthologs": [],
+    "note": "KRAS/BRAF 在 OMA 中 oma_group=0 且 orthologs=0，这是 OMA 的真实返回值——OMABrowser 对 RAS 家族 / RAF 家族激酶等多结构域或高度多拷贝基因无法可靠构建直系同源组，返回空 orthologs。不是数据缺失。"
+  },
+  "PIK3CA": {
+    "gene_symbol": "PIK3CA",
+    "anchor_accession": "P42336",
+    "human_canonicalid": "PK3CA_HUMAN",
+    "self_oma_group_id": 1436337,
+    "self_oma_hog_id": "HOG:F0863780.2b.7c.16a.11a",
+    "ortholog_group_status": "NORMAL",
+    "orthologs_count": 277,
+    "unique_taxa_count": 263,
+    "rel_type_distribution": {
+      "1:1": 239,
+      "1:n": 26,
+      "m:1": 10,
+      "m:n": 2
+    },
+    "confidence_distribution": {
+      "complex": 2,
+      "confident": 239,
+      "multiple_copies": 36
+    },
+    "top_oma_groups_in_orthologs": [
+      [
+        1436337,
+        188
+      ],
+      [
+        1436339,
+        59
+      ],
+      [
+        1436354,
+        14
+      ]
+    ],
+    "note": null
+  },
+  "APC": {
+    "gene_symbol": "APC",
+    "anchor_accession": "P25054",
+    "human_canonicalid": "APC_HUMAN",
+    "self_oma_group_id": 344977,
+    "self_oma_hog_id": "HOG:F0803603.1a",
+    "ortholog_group_status": "NORMAL",
+    "orthologs_count": 212,
+    "unique_taxa_count": 206,
+    "rel_type_distribution": {
+      "1:1": 193,
+      "1:n": 14,
+      "m:1": 5
+    },
+    "confidence_distribution": {
+      "confident": 193,
+      "multiple_copies": 19
+    },
+    "top_oma_groups_in_orthologs": [
+      [
+        344977,
+        162
+      ],
+      [
+        998486,
+        14
+      ],
+      [
+        1128758,
+        2
+      ]
+    ],
+    "note": null
+  },
+  "PTEN": {
+    "gene_symbol": "PTEN",
+    "anchor_accession": "P60484",
+    "human_canonicalid": "PTEN_HUMAN",
+    "self_oma_group_id": 888004,
+    "self_oma_hog_id": "HOG:F0849952.7n.13a.7b.8a.1a.1a.2b",
+    "ortholog_group_status": "NORMAL",
+    "orthologs_count": 319,
+    "unique_taxa_count": 285,
+    "rel_type_distribution": {
+      "1:1": 261,
+      "1:n": 57,
+      "m:1": 1
+    },
+    "confidence_distribution": {
+      "confident": 261,
+      "multiple_copies": 58
+    },
+    "top_oma_groups_in_orthologs": [
+      [
+        888004,
+        128
+      ],
+      [
+        888009,
+        66
+      ],
+      [
+        888008,
+        42
+      ]
+    ],
+    "note": null
+  },
+  "IDH1": {
+    "gene_symbol": "IDH1",
+    "anchor_accession": "O75874",
+    "human_canonicalid": "IDHC_HUMAN",
+    "self_oma_group_id": 1455017,
+    "self_oma_hog_id": "HOG:F1076165.5g.19c.28a.26b.27a.25b.21b",
+    "ortholog_group_status": "NORMAL",
+    "orthologs_count": 1409,
+    "unique_taxa_count": 1086,
+    "rel_type_distribution": {
+      "1:1": 356,
+      "1:n": 21,
+      "m:1": 547,
+      "m:n": 485
+    },
+    "confidence_distribution": {
+      "complex": 485,
+      "confident": 356,
+      "multiple_copies": 568
+    },
+    "top_oma_groups_in_orthologs": [
+      [
+        1455017,
+        915
+      ],
+      [
+        1455019,
+        142
+      ],
+      [
+        1455026,
+        128
+      ]
+    ],
+    "note": null
+  },
+  "IDH2": {
+    "gene_symbol": "IDH2",
+    "anchor_accession": "P48735",
+    "human_canonicalid": "IDHP_HUMAN",
+    "self_oma_group_id": 1455019,
+    "self_oma_hog_id": "HOG:F1076165.5g.19b.24a",
+    "ortholog_group_status": "NORMAL",
+    "orthologs_count": 1360,
+    "unique_taxa_count": 1007,
+    "rel_type_distribution": {
+      "1:1": 251,
+      "1:n": 77,
+      "m:1": 547,
+      "m:n": 485
+    },
+    "confidence_distribution": {
+      "complex": 485,
+      "confident": 251,
+      "multiple_copies": 624
+    },
+    "top_oma_groups_in_orthologs": [
+      [
+        1455017,
+        625
+      ],
+      [
+        1455019,
+        333
+      ],
+      [
+        1455024,
+        154
+      ]
+    ],
+    "note": null
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "run_id": "fetchrun:oma_phase3_ctdna_2026-12-17T01:26:42.938429+00:00",
+  "run_type": "public_precomputed_multi_gene_ctdna_panel",
+  "genes": {
+    "TP53": "P04637",
+    "KRAS": "P01116",
+    "HRAS": "P01112",
+    "NRAS": "P01111",
+    "EGFR": "P00533",
+    "BRAF": "P15056",
+    "PIK3CA": "P42336",
+    "APC": "P25054",
+    "PTEN": "P60484",
+    "IDH1": "O75874",
+    "IDH2": "P48735"
+  },
+  "source_resource": "OMA browser API",
+  "source_endpoints": [
+    "https://omabrowser.org/api/protein/{acc}/orthologs/",
+    "https://omabrowser.org/api/protein/{acc}/"
+  ],
+  "source_version": "OMA 2027 release (API unversioned; retrieved live)",
+  "access_class": "open",
+  "retrieved_at": "2026-12-17T01:26:42.938429+00:00",
+  "python_version": "3.13.5",
+  "sha256_per_gene": {
+    "TP53": "065b134dfc99ffce405ea5a84ec0122572a95914ba658673157b397cf03a5363",
+    "KRAS": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "HRAS": "46f9a885f528fe40f3e0c7a1679e618540b83538d09310093f120070207f181d",
+    "NRAS": "ee98d79d8a4cf138d6875ed3eac1e41a106610f21390c9c6a702c5841d7ef5a8",
+    "EGFR": "2811764bdf29d60f50f867083fd0078ff2dd071045ff00b7aec1ce3a27bc1977",
+    "BRAF": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "PIK3CA": "74e216457a400a8c7a9eebb7c578be4226f3c6b523b596d7a5972e472e170d27",
+    "APC": "1e453e7b5e3e4e84eba4b07e78806ba4e11b98f98fd9f671fc9e41f7c08b6338",
+    "PTEN": "ee3478dc1c4c41584e356ead89d3e9009feba84e250b9aa6711c04b040cc4f09",
+    "IDH1": "0ea1fe2ad93321c507f3404c313b8a7dbbd74f8070239d588d1290de8279f15b",
+    "IDH2": "4d290855c0d40719525e890c8f253df3e3e2a9bd059b9a3bbf9befc6300b2f68"
+  },
+  "assembly_summary_source": "/workspace/genome-evolution-platform/data/assembly_quality_2026-12-17/assembly_quality_summary.json",
+  "records": {
+    "total_normalized": 5632,
+    "genes_count": 11,
+    "oma_no_group_genes": [
+      "KRAS",
+      "BRAF"
+    ],
+    "phase_panel_tids": [
+      7227,
+      7955,
+      8090,
+      9031,
+      9598,
+      9606,
+      10090,
+      10116
+    ]
+  },
+  "gene_summaries": [
+    {
+      "gene": "TP53",
+      "accession": "P04637",
+      "grp": 1458663,
+      "hog": "HOG:F0782425.2c.7a",
+      "orths": 157,
+      "taxa": 144,
+      "self_sha": "54bfe69d3706730c...",
+      "orths_sha": "065b134dfc99ffce..."
+    },
+    {
+      "gene": "KRAS",
+      "accession": "P01116",
+      "grp": 0,
+      "hog": "",
+      "orths": 0,
+      "taxa": 1,
+      "self_sha": "8a5a5ddf553a2c1f...",
+      "orths_sha": "4f53cda18c2baa0c..."
+    },
+    {
+      "gene": "HRAS",
+      "accession": "P01112",
+      "grp": 1118460,
+      "hog": "HOG:F0838920.6m.41d",
+      "orths": 784,
+      "taxa": 520,
+      "self_sha": "82a175f0a2f5285a...",
+      "orths_sha": "46f9a885f528fe40..."
+    },
+    {
+      "gene": "NRAS",
+      "accession": "P01111",
+      "grp": 1119124,
+      "hog": "HOG:F0838920.6m.41a.60a.22b.4c",
+      "orths": 782,
+      "taxa": 518,
+      "self_sha": "f6c51215ab7001d7...",
+      "orths_sha": "ee98d79d8a4cf138..."
+    },
+    {
+      "gene": "EGFR",
+      "accession": "P00533",
+      "grp": 1117377,
+      "hog": "HOG:F0805859.2b.7d",
+      "orths": 332,
+      "taxa": 302,
+      "self_sha": "898bb59483bbfb77...",
+      "orths_sha": "2811764bdf29d60f..."
+    },
+    {
+      "gene": "BRAF",
+      "accession": "P15056",
+      "grp": 0,
+      "hog": "",
+      "orths": 0,
+      "taxa": 1,
+      "self_sha": "b5716d93974bbde9...",
+      "orths_sha": "4f53cda18c2baa0c..."
+    },
+    {
+      "gene": "PIK3CA",
+      "accession": "P42336",
+      "grp": 1436337,
+      "hog": "HOG:F0863780.2b.7c.16a.11a",
+      "orths": 277,
+      "taxa": 263,
+      "self_sha": "2baed751317faaa6...",
+      "orths_sha": "74e216457a400a8c..."
+    },
+    {
+      "gene": "APC",
+      "accession": "P25054",
+      "grp": 344977,
+      "hog": "HOG:F0803603.1a",
+      "orths": 212,
+      "taxa": 206,
+      "self_sha": "e0d6741a7d05fee4...",
+      "orths_sha": "1e453e7b5e3e4e84..."
+    },
+    {
+      "gene": "PTEN",
+      "accession": "P60484",
+      "grp": 888004,
+      "hog": "HOG:F0849952.7n.13a.7b.8a.1a.1",
+      "orths": 319,
+      "taxa": 285,
+      "self_sha": "9e0dafed09b1a58b...",
+      "orths_sha": "ee3478dc1c4c4158..."
+    },
+    {
+      "gene": "IDH1",
+      "accession": "O75874",
+      "grp": 1455017,
+      "hog": "HOG:F1076165.5g.19c.28a.26b.27",
+      "orths": 1409,
+      "taxa": 1086,
+      "self_sha": "ed043e3428b1119b...",
+      "orths_sha": "0ea1fe2ad93321c5..."
+    },
+    {
+      "gene": "IDH2",
+      "accession": "P48735",
+      "grp": 1455019,
+      "hog": "HOG:F1076165.5g.19b.24a",
+      "orths": 1360,
+      "taxa": 1007,
+      "self_sha": "da2f712be6841769...",
+      "orths_sha": "4d290855c0d40719..."
+    }
+  ],
+  "files": {
+    "normalized": {
+      "path": "orthologs_normalized.jsonl",
+      "sha256": "36ba086daf5b9dd9a63fefb4f3e358c3377d881db4fbc4d14040af1be457f2ce"
+    }
+  }
+}

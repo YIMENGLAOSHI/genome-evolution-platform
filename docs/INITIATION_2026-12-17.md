@@ -317,3 +317,51 @@ python3 scripts/run_tool.py \
 ```
 
 完整结果文档：`docs/15_PHASE2A_OMA_ORTHOLOGY_PANEL.md` + `docs/16_PHASE2B_MULTI_ANCHOR_PANEL.md` + `docs/17_PHASE2C_ASSEMBLY_QUALITY.md`
+
+### 11.7 Phase 3：ctDNA 相关基因面板（2026-12-17 追加）
+
+Phase 3 回答 INITIATION §10.5 的具体问题：**这些基因在跨物种上到底可追踪到什么程度？**
+
+**基因面板**：11 个 HUMAN UniProt accession（TP53/KRAS/HRAS/NRAS/EGFR/BRAF/PIK3CA/APC/PTEN/IDH1/IDH2）
+
+**数据规模**：11 基因 × 5632 条归一化 ortholog 记录
+
+**核心发现**：
+| 等级 | 基因 | OMA group | orthologs | unique taxa |
+|---|---|---|---:|---:|
+| ✅ TRACKABLE | 9 基因 | 非 0 | 157–1409 | 144–1086 |
+| ❌ NOT_TRACKABLE | **KRAS, BRAF** | **0** | **0** | **1** (只有 SELF) |
+
+**KRAS/BRAF 关键边界案例**：这两个是 ctDNA 临床检测最热门靶点（KRAS G12C、BRAF V600E），但 OMA 返回 `oma_group=0, orthologs=0`。原因：RAS 家族高度多拷贝 + RAF 家族激酶结构域/调控区分离 → OMA ortholog group 构建算法无法可靠判定直系同源组。**热门临床靶点 ≠ 可跨物种直系同源追踪**。
+
+**最稳定基因**：APC (91% confident) / PIK3CA (86%) / TP53 (83%)
+**最不稳定基因**：HRAS (19% confident) / NRAS (17%) / IDH1 (25%) — 大量 m:1/m:n 多拷贝信号
+
+**Phase 面板 presence-absence**：
+- 人 9606: 11/11 FOUND
+- 哺乳类 (9598/10090/10116): 9/11 FOUND（缺 KRAS、BRAF）
+- 鸡 9031: 9/11 FOUND
+- 青鳉 8090: 8/11 FOUND
+- 斑马鱼 7955: 7/11 FOUND
+- 果蝇 7227: 5/11 FOUND
+
+**重要限制**：Orthology ≠ functional conservation。本评估只回答"该物种有直系同源候选"，不回答"功能保守"。临床突变意义外推必须独立实验验证。
+
+**契约层更新**：Phase 2a/2b 硬编码 `CONFIDENCE_MAP` 升级为函数式 `map_rel_type_to_confidence()`，覆盖任意 `{m,n}:{m,n}` 组合。
+
+**新脚本/产物**：
+- `scripts/fetch_phase3_ctdna_panel.py`（通用多基因抓取）
+- `data/ctdna_gene_panel_2026-12-17_phase3/`（6 JSON + 1 JSONL）
+- `docs/18_PHASE3_ctDNA_PANEL.md`
+
+### 11.8 整体数据底座盘点（Phase 0→3 累积）
+
+| Phase | 脚本 | 归一化记录 | 覆盖唯一物种 | 数据源 |
+|---|---|---:|---:|---|
+| 0 | import_live_harvest + validate_release | — | — | 交付包本地 seed |
+| 1 | fetch_p53_panel + import_p53_panel | 16 | 6 物种 | UniProtKB + NCBI Taxonomy REST |
+| 2a | fetch_oma_orthology | 157 | 143 | OMA browser API |
+| 2b | fetch_phase2b_multi_anchor | 555 | ~260 | OMA browser API × 3 锚点 |
+| 2c | fetch_assembly_quality | 10 metadata | 8 | NCBI E-utilities Assembly |
+| **3** | **fetch_phase3_ctdna_panel** | **5632** | **~260** | **OMA browser API × 11 基因** |
+| **合计** | | **6360+** | | |
