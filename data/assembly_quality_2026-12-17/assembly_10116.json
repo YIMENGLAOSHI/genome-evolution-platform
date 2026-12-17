@@ -1,0 +1,112 @@
+{
+  "search_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=assembly&term=txid10116%5BAssembly+taxonomy%5D&retmode=json&retmax=20",
+  "summary_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=assembly&id=34391301,34391281,33650461,25708251,25708241&retmode=json",
+  "best_assembly": {
+    "uid": "33650461",
+    "rsuid": "89966088",
+    "gbuid": "86929788",
+    "assemblyaccession": "GCF_021556685.1",
+    "lastmajorreleaseaccession": "GCF_021556685.1",
+    "latestaccession": "",
+    "chainid": "21556685",
+    "assemblyname": "SHRSP_T2T",
+    "ucscname": "",
+    "ensemblname": "",
+    "taxid": "10116",
+    "organism": "Rattus norvegicus (Norway rat)",
+    "speciestaxid": "10116",
+    "speciesname": "Rattus norvegicus",
+    "assemblytype": "haploid",
+    "assemblystatus": "Chromosome",
+    "assemblystatussort": 3,
+    "wgs": "JAKEKU02",
+    "gb_bioprojects": [
+      {
+        "bioprojectaccn": "PRJNA793432",
+        "bioprojectid": 793432
+      }
+    ],
+    "gb_projects": [],
+    "rs_bioprojects": [
+      {
+        "bioprojectaccn": "PRJNA1504386",
+        "bioprojectid": 1504386
+      }
+    ],
+    "rs_projects": [],
+    "biosampleaccn": "SAMN24538170",
+    "biosampleid": "24538170",
+    "biosource": {
+      "infraspecieslist": [
+        {
+          "sub_type": "strain",
+          "sub_value": "SHRSP/BbbUtx"
+        }
+      ],
+      "sex": "male",
+      "isolate": ""
+    },
+    "coverage": "199",
+    "partialgenomerepresentation": "false",
+    "primary": "89966078",
+    "assemblydescription": "",
+    "releaselevel": "Major",
+    "releasetype": "Major",
+    "asmreleasedate_genbank": "2026/05/21 00:00",
+    "asmreleasedate_refseq": "2026/07/29 00:00",
+    "seqreleasedate": "2026/05/21 00:00",
+    "asmupdatedate": "2026/08/26 00:00",
+    "submissiondate": "2026/05/21 00:00",
+    "lastupdatedate": "2026/08/26 00:00",
+    "submitterorganization": "Inbred Rat Genome Sequencing Project (UTH/UK/UofL)",
+    "refseq_category": "na",
+    "anomalouslist": [],
+    "exclfromrefseq": [],
+    "propertylist": [
+      "full-genome-representation",
+      "has-chromosome",
+      "has-mitochondrion",
+      "has_annotation",
+      "has_egap_annotation",
+      "latest",
+      "latest_genbank",
+      "latest_refseq",
+      "refseq_has_annotation",
+      "wgs"
+    ],
+    "fromtype": "",
+    "synonym": {
+      "genbank": "GCA_021556685.2",
+      "refseq": "GCF_021556685.1",
+      "similarity": "different"
+    },
+    "contign50": 131669355,
+    "scaffoldn50": 144522229,
+    "annotrpturl": "https://www.ncbi.nlm.nih.gov/genome/annotation_euk/Rattus_norvegicus/GCF_021556685.1-RS_2026_08.html",
+    "ftppath_genbank": "ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/021/556/685/GCA_021556685.2_SHRSP_T2T",
+    "ftppath_refseq": "ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/021/556/685/GCF_021556685.1_SHRSP_T2T",
+    "ftppath_assembly_rpt": "ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/021/556/685/GCF_021556685.1_SHRSP_T2T/GCF_021556685.1_SHRSP_T2T_assembly_report.txt",
+    "ftppath_stats_rpt": "ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/021/556/685/GCF_021556685.1_SHRSP_T2T/GCF_021556685.1_SHRSP_T2T_assembly_stats.txt",
+    "ftppath_regions_rpt": "",
+    "busco": {
+      "refseqannotationrelease": "RS_2026_08",
+      "buscolineage": "glires_odb10",
+      "buscover": "5.7.1",
+      "complete": "0.993767",
+      "singlecopy": "0.985578",
+      "duplicated": "0.00818959",
+      "fragmented": "0.00362371",
+      "missing": "0.00260907",
+      "totalcount": 13798
+    },
+    "sortorder": "5C3X03038683306440215566859798",
+    "meta": " <Stats> <Stat category=\"alt_loci_count\" sequence_tag=\"all\">0</Stat> <Stat category=\"chromosome_count\" sequence_tag=\"all\">22</Stat> <Stat category=\"contig_count\" sequence_tag=\"all\">200</Stat> <Stat category=\"contig_l50\" sequence_tag=\"all\">8</Stat> <Stat category=\"contig_n50\" sequence_tag=\"all\">131669355</Stat> <Stat category=\"non_chromosome_replicon_count\" sequence_tag=\"all\">1</Stat> <Stat category=\"replicon_count\" sequence_tag=\"all\">23</Stat> <Stat category=\"scaffold_count\" sequence_tag=\"all\">193</Stat> <Stat category=\"scaffold_count\" sequence_tag=\"placed\">23</Stat> <Stat category=\"scaffold_count\" sequence_tag=\"unlocalized\">0</Stat> <Stat category=\"scaffold_count\" sequence_tag=\"unplaced\">170</Stat> <Stat category=\"scaffold_l50\" sequence_tag=\"all\">8</Stat> <Stat category=\"scaffold_n50\" sequence_tag=\"all\">144522229</Stat> <Stat category=\"total_length\" sequence_tag=\"all\">2855461197</Stat> <Stat category=\"ungapped_length\" sequence_tag=\"all\">2855416130</Stat> </Stats> <FtpSites>   <FtpPath type=\"Assembly_rpt\">ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/021/556/685/GCF_021556685.1_SHRSP_T2T/GCF_021556685.1_SHRSP_T2T_assembly_report.txt</FtpPath>   <FtpPath type=\"GenBank\">ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/021/556/685/GCA_021556685.2_SHRSP_T2T</FtpPath>   <FtpPath type=\"RefSeq\">ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/021/556/685/GCF_021556685.1_SHRSP_T2T</FtpPath>   <FtpPath type=\"Stats_rpt\">ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/021/556/685/GCF_021556685.1_SHRSP_T2T/GCF_021556685.1_SHRSP_T2T_assembly_stats.txt</FtpPath> </FtpSites> <assembly-level>3</assembly-level> <assembly-status>Chromosome</assembly-status> <representative-status>na</representative-status> <submitter-organization>Inbred Rat Genome Sequencing Project (UTH/UK/UofL)</submitter-organization>    "
+  },
+  "all_uids": [
+    "34391301",
+    "34391281",
+    "33650461",
+    "25708251",
+    "25708241"
+  ]
+}

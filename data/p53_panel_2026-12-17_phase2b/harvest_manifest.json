@@ -1,0 +1,44 @@
+{
+  "run_id": "fetchrun:oma_phase2b_multi_2026-12-17T01:15:31.556504+00:00",
+  "run_type": "public_precomputed_multi_anchor_harvest",
+  "anchors": {
+    "TP53": "P04637",
+    "TP63": "Q9H3D4",
+    "TP73": "O15350"
+  },
+  "source_resource": "OMA browser API",
+  "source_endpoints": [
+    "https://omabrowser.org/api/protein/{acc}/orthologs/",
+    "https://omabrowser.org/api/protein/{acc}/"
+  ],
+  "source_version": "OMA 2027 release (API unversioned; retrieved live)",
+  "license_note": "OMA open source (Apache 2.0 for code).",
+  "access_class": "open",
+  "retrieved_at": "2026-12-17T01:15:31.556504+00:00",
+  "python_version": "3.13.5",
+  "sha256_per_anchor": {
+    "TP53": "065b134dfc99ffce405ea5a84ec0122572a95914ba658673157b397cf03a5363",
+    "TP63": "4c8d7d14210bf12780bbe88b28a968726d304aac2b6f2526cb8ab4ee923df6fa",
+    "TP73": "21519e75cc18cfdafee3229b016c196b690e02ef0d5909277433ad243159cf70"
+  },
+  "records": {
+    "total_normalized": 555,
+    "total_unique_taxa": 238,
+    "per_label_entries": {
+      "TP53": 157,
+      "TP63": 210,
+      "TP73": 188
+    },
+    "expanded_rel_types_found": [
+      "1:1",
+      "1:n",
+      "m:1"
+    ]
+  },
+  "files": {
+    "normalized": {
+      "path": "orthologs_normalized.jsonl",
+      "sha256": "83b58ac744d84409c880704cdb080533eac9301bf3ee94304c31cc9617c0bc56"
+    }
+  }
+}

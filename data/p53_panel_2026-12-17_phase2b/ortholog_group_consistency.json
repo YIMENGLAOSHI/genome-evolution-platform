@@ -1,0 +1,161 @@
+{
+  "anchor_self_proteins": {
+    "TP53": {
+      "anchor_accession": "P04637",
+      "canonicalid": "P53_HUMAN",
+      "oma_group_id": 1458663,
+      "oma_hog_id": "HOG:F0782425.2c.7a",
+      "species": "Homo sapiens",
+      "taxon_id": 9606,
+      "distance_from_self": 0.0,
+      "note": "SELF: oma_group 和 oma_hog_id 来自 anchor protein 端点（orthologs 端点不返回锚点自身）"
+    },
+    "TP63": {
+      "anchor_accession": "Q9H3D4",
+      "canonicalid": "P63_HUMAN",
+      "oma_group_id": 1457195,
+      "oma_hog_id": "HOG:F0805998.2a",
+      "species": "Homo sapiens",
+      "taxon_id": 9606,
+      "distance_from_self": 0.0,
+      "note": "SELF: oma_group 和 oma_hog_id 来自 anchor protein 端点（orthologs 端点不返回锚点自身）"
+    },
+    "TP73": {
+      "anchor_accession": "O15350",
+      "canonicalid": "P73_HUMAN",
+      "oma_group_id": 1458661,
+      "oma_hog_id": "HOG:F0805998.2b",
+      "species": "Homo sapiens",
+      "taxon_id": 9606,
+      "distance_from_self": 0.0,
+      "note": "SELF: oma_group 和 oma_hog_id 来自 anchor protein 端点（orthologs 端点不返回锚点自身）"
+    }
+  },
+  "anchor_unique_oma_groups": {
+    "TP53": {
+      "top_3_oma_groups": [
+        [
+          1458663,
+          83
+        ],
+        [
+          1458664,
+          21
+        ],
+        [
+          1458662,
+          20
+        ]
+      ],
+      "top_3_hogs": [
+        [
+          "HOG:F0782425.2c",
+          44
+        ],
+        [
+          "HOG:F0782425.2c.7a",
+          18
+        ],
+        [
+          "HOG:F0782425",
+          16
+        ]
+      ],
+      "unique_taxa_count": 143,
+      "total_entries": 157
+    },
+    "TP63": {
+      "top_3_oma_groups": [
+        [
+          1457195,
+          187
+        ],
+        [
+          1457196,
+          19
+        ],
+        [
+          1458676,
+          1
+        ]
+      ],
+      "top_3_hogs": [
+        [
+          "HOG:F0805998.2a",
+          124
+        ],
+        [
+          "HOG:F0805998.2a.1a",
+          40
+        ],
+        [
+          "HOG:F0805998",
+          27
+        ]
+      ],
+      "unique_taxa_count": 204,
+      "total_entries": 210
+    },
+    "TP73": {
+      "top_3_oma_groups": [
+        [
+          1458661,
+          158
+        ],
+        [
+          1457195,
+          14
+        ],
+        [
+          1457196,
+          8
+        ]
+      ],
+      "top_3_hogs": [
+        [
+          "HOG:F0805998.2b",
+          156
+        ],
+        [
+          "HOG:F0805998",
+          22
+        ],
+        [
+          "HOG:F0805998.2b.5a",
+          1
+        ]
+      ],
+      "unique_taxa_count": 185,
+      "total_entries": 188
+    }
+  },
+  "anchor_taxon_overlap": {
+    "TP53∩TP63": {
+      "intersection": 112,
+      "only_TP53": 32,
+      "only_TP63": 93,
+      "total_unique_union": 237
+    },
+    "TP53∩TP73": {
+      "intersection": 103,
+      "only_TP53": 41,
+      "only_TP73": 83,
+      "total_unique_union": 227
+    },
+    "TP63∩TP73": {
+      "intersection": 182,
+      "only_TP63": 23,
+      "only_TP73": 4,
+      "total_unique_union": 209
+    }
+  },
+  "claim": "三个锚点属于三个不同的 OMA group：TP53(1458663)、TP63(1457195)、TP73(1458661)，但 TP63 和 TP73 共享同一个 HOG(F0805998)，TP53 属于不同 HOG(F0782425)；这支持 TP63/TP73 是近 paralog 分支、TP53 在另一个分支的 claim。",
+  "verification": "quantitative",
+  "note": "三个锚点 ortholog group 不重叠（TP53 top group=1458663/TP63=1457195/TP73=1458661），但物种覆盖存在大量交集（三者交集 ~100 物种），说明它们的 ortholog group 虽然不同，但覆盖相似的物种集合。",
+  "three_way_intersection_count": 101,
+  "all_labels": [
+    "TP53",
+    "TP63",
+    "TP73"
+  ]
+}

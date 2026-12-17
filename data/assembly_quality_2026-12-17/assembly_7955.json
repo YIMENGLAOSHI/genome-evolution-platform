@@ -1,0 +1,97 @@
+{
+  "search_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=assembly&term=txid7955%5BAssembly+taxonomy%5D&retmode=json&retmax=20",
+  "summary_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=assembly&id=37225721,35360201,34803881,29568341,28102451&retmode=json",
+  "best_assembly": {
+    "uid": "37225721",
+    "rsuid": "",
+    "gbuid": "95806168",
+    "assemblyaccession": "GCA_062068135.1",
+    "lastmajorreleaseaccession": "GCA_062068135.1",
+    "latestaccession": "",
+    "chainid": "62068135",
+    "assemblyname": "ASM62068135v1",
+    "ucscname": "",
+    "ensemblname": "",
+    "taxid": "7955",
+    "organism": "Danio rerio (zebrafish)",
+    "speciestaxid": "7955",
+    "speciesname": "Danio rerio",
+    "assemblytype": "haploid",
+    "assemblystatus": "Chromosome",
+    "assemblystatussort": 2,
+    "wgs": "JBRKTT01",
+    "gb_bioprojects": [
+      {
+        "bioprojectaccn": "PRJNA1328946",
+        "bioprojectid": 1328946
+      }
+    ],
+    "gb_projects": [],
+    "rs_bioprojects": [],
+    "rs_projects": [],
+    "biosampleaccn": "SAMN51365270",
+    "biosampleid": "51365270",
+    "biosource": {
+      "infraspecieslist": [],
+      "sex": "male",
+      "isolate": "XW-2025a"
+    },
+    "coverage": "63.35",
+    "partialgenomerepresentation": "false",
+    "primary": "95806118",
+    "assemblydescription": "",
+    "releaselevel": "Major",
+    "releasetype": "Major",
+    "asmreleasedate_genbank": "2026/10/29 00:00",
+    "asmreleasedate_refseq": "1/01/01 00:00",
+    "seqreleasedate": "2026/10/29 00:00",
+    "asmupdatedate": "2026/10/29 00:00",
+    "submissiondate": "2026/10/29 00:00",
+    "lastupdatedate": "2026/10/29 00:00",
+    "submitterorganization": "Fujian Maternity and Child Health Hospital,Affiliated Hospital of Fujian Medical University",
+    "refseq_category": "na",
+    "anomalouslist": [],
+    "exclfromrefseq": [],
+    "propertylist": [
+      "full-genome-representation",
+      "has-chromosome",
+      "latest",
+      "latest_genbank",
+      "wgs"
+    ],
+    "fromtype": "",
+    "synonym": {
+      "genbank": "GCA_062068135.1",
+      "refseq": "",
+      "similarity": ""
+    },
+    "contign50": 52108424,
+    "scaffoldn50": 59996296,
+    "annotrpturl": "",
+    "ftppath_genbank": "ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/068/135/GCA_062068135.1_ASM62068135v1",
+    "ftppath_refseq": "",
+    "ftppath_assembly_rpt": "ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/068/135/GCA_062068135.1_ASM62068135v1/GCA_062068135.1_ASM62068135v1_assembly_report.txt",
+    "ftppath_stats_rpt": "ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/068/135/GCA_062068135.1_ASM62068135v1/GCA_062068135.1_ASM62068135v1_assembly_stats.txt",
+    "ftppath_regions_rpt": "",
+    "busco": {
+      "refseqannotationrelease": "",
+      "buscolineage": "",
+      "buscover": "",
+      "complete": "",
+      "singlecopy": "",
+      "duplicated": "",
+      "fragmented": "",
+      "missing": "",
+      "totalcount": ""
+    },
+    "sortorder": "5C2X08089478915750620681359800",
+    "meta": " <Stats> <Stat category=\"alt_loci_count\" sequence_tag=\"all\">0</Stat> <Stat category=\"chromosome_count\" sequence_tag=\"all\">25</Stat> <Stat category=\"contig_count\" sequence_tag=\"all\">39</Stat> <Stat category=\"contig_l50\" sequence_tag=\"all\">12</Stat> <Stat category=\"contig_n50\" sequence_tag=\"all\">52108424</Stat> <Stat category=\"non_chromosome_replicon_count\" sequence_tag=\"all\">0</Stat> <Stat category=\"replicon_count\" sequence_tag=\"all\">25</Stat> <Stat category=\"scaffold_count\" sequence_tag=\"all\">25</Stat> <Stat category=\"scaffold_count\" sequence_tag=\"placed\">25</Stat> <Stat category=\"scaffold_count\" sequence_tag=\"unlocalized\">0</Stat> <Stat category=\"scaffold_count\" sequence_tag=\"unplaced\">0</Stat> <Stat category=\"scaffold_l50\" sequence_tag=\"all\">11</Stat> <Stat category=\"scaffold_n50\" sequence_tag=\"all\">59996296</Stat> <Stat category=\"total_length\" sequence_tag=\"all\">1497190653</Stat> <Stat category=\"ungapped_length\" sequence_tag=\"all\">1497184383</Stat> </Stats> <FtpSites>   <FtpPath type=\"Assembly_rpt\">ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/068/135/GCA_062068135.1_ASM62068135v1/GCA_062068135.1_ASM62068135v1_assembly_report.txt</FtpPath>   <FtpPath type=\"GenBank\">ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/068/135/GCA_062068135.1_ASM62068135v1</FtpPath>   <FtpPath type=\"Stats_rpt\">ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/068/135/GCA_062068135.1_ASM62068135v1/GCA_062068135.1_ASM62068135v1_assembly_stats.txt</FtpPath> </FtpSites> <assembly-level>4</assembly-level> <assembly-status>Chromosome</assembly-status> <representative-status>na</representative-status> <submitter-organization>Fujian Maternity and Child Health Hospital,Affiliated Hospital of Fujian Medical University</submitter-organization>    "
+  },
+  "all_uids": [
+    "37225721",
+    "35360201",
+    "34803881",
+    "29568341",
+    "28102451"
+  ]
+}

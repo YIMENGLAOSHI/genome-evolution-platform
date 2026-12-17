@@ -1,0 +1,51 @@
+{
+  "total_rel_type_distribution": {
+    "1:1": 464,
+    "1:n": 45,
+    "m:1": 46
+  },
+  "per_label_rel_type_distribution": {
+    "TP53": {
+      "1:1": 130,
+      "1:n": 27
+    },
+    "TP63": {
+      "m:1": 23,
+      "1:1": 175,
+      "1:n": 12
+    },
+    "TP73": {
+      "m:1": 23,
+      "1:1": 159,
+      "1:n": 6
+    }
+  },
+  "total_confidence_distribution": {
+    "confident": 464,
+    "multiple_copies": 91
+  },
+  "per_label_confidence_distribution": {
+    "TP53": {
+      "confident": 130,
+      "multiple_copies": 27
+    },
+    "TP63": {
+      "multiple_copies": 35,
+      "confident": 175
+    },
+    "TP73": {
+      "multiple_copies": 29,
+      "confident": 159
+    }
+  },
+  "expanded_confidence_map": {
+    "1:1": "confident",
+    "1:n": "multiple_copies",
+    "n:1": "multiple_copies",
+    "m:1": "multiple_copies",
+    "N:N": "complex",
+    "m:n": "complex",
+    "": "not_found"
+  },
+  "note": "Phase 2b 扩展了 Phase 2a CONFIDENCE_MAP，新增 m:1→multiple_copies / m:n→complex。Phase 2a 未出现 m:1/m:n。"
+}

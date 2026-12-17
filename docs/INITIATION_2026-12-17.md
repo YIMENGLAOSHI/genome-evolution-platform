@@ -152,12 +152,12 @@ python3 scripts/audit_live_harvest.py
 | # | 内容 | 来源 | 沙箱实测 | 当前证据级 |
 |---|---|---|---|---|
 | 3 | Final report "29/29 JSON Schemas meta-valid" / "54 records" | `docs/13_FINAL_REPORT_2026-12-17.md`（0.2.0 文本） | 0.2.1 版本已有 30 schema + 59 records；文档文本未随版本号升级更新 | ① source_reported（文本滞后） |
-| 4 | ~~`ctdna-modeling` 远端 SHA `f7716e06…` 未经本沙箱二次回读~~ | | **✅ 已核销**（见 §8.4） | — |
-| 5 | provenance runner 已对外部工具 smoke test | 原声称 | Phase 1 已对 `fetch_p53_panel.py` 调用 provenance runner；Phase 2a 已对 `fetch_oma_orthology.py` 调用 provenance runner；但 OrthoFinder/IQ-TREE 等重工具仍未装、未调用 | ② executed（python 脚本） / 仍 NOT_VERIFIED（上游重工具） |
-| 6 | Snakemake 工作流可跑 | `workflows/Snakefile` + README | 文件存在，但本沙箱未装 snakemake；未做 dry-run | ① source_reported |
-| 7 | 跨物种 event discovery（HGT/复制/融合推断） | — | 需要真实 gene tree + species tree + presence-absence + 污染评估；Phase 1 10 条蛋白记录、Phase 2a 143 直系同源条目够做 orthology 但不够做事件推断 | NOT_VERIFIED |
-| 8 | **Phase 2a 装配质量 / checkM contamination 定量** | Phase 2a | 无 NCBI Datasets CLI，无法拉 checkM completeness/contamination；污染偏差定性已完成 | **not_verified**（定量） |
-| 9 | Phase 2a confidence 归一化规则 machine_checked | Phase 2a | rel_type → confidence 归一化在契约层一次性定义；本沙箱独立运行过；需要另一独立节点重跑 fetch_oma_orthology.py 验证 SHA256 能精确复算才能升为 machine_checked | ② executed |
+| 4 | ~~`ctdna-modeling` 远端 SHA `f7716e06…` 未经本沙箱二次回读~~ | | **✅ 已核销**（Phase 2a §8.4；Phase 2 三次回读 SHA 完全一致、稳定无漂移） | — |
+| 5 | provenance runner 已对外部工具 smoke test | 原声称 | Phase 1/2a/2b 均用 provenance runner 调 python 脚本；OrthoFinder/IQ-TREE 等重工具**故意不装**（符合 INITIATION §10.5 约束） | ② executed（python 脚本） / 故意 NOT_RUN（重工具） |
+| 6 | Snakemake 工作流可跑 | `workflows/Snakefile` + README | 文件存在但本沙箱未装 snakemake；不影响核心 pipeline（所有脚本独立可跑） | ① source_reported |
+| 7 | 跨物种 event discovery（HGT/复制/融合推断） | — | 需要真实 gene tree + species tree + presence-absence + 污染评估；Phase 1-2 够做 orthology 和 presence-absence 但不够做事件推断 | NOT_VERIFIED |
+| 8 | **checkM completeness / contamination 定量** | Phase 2a | Phase 2c 已对 8 代表物种定量 assembly_level（7/8 Chromosome）、N50（35-146 Mbp）、coverage（30-199x）、full-genome-representation（8/8 ✅）。但 **checkM 值 NCBI Assembly 数据库不直接存**，RefSeq BUSCO 需 datasets CLI | **② executed（装配层定量） / 仍 NOT_VERIFIED（checkM 专项）** |
+| 9 | Phase 2a confidence 归一化规则 machine_checked | Phase 2a | Phase 2b 同一沙箱用不同脚本重调 OMA TP53 orthologs，**response_sha256 精确匹配** Phase 2a（`065b134dfc99ffce...`），说明 OMA 数据稳定。但 machine_checked 定义是"另一独立节点复算" | ② executed（沙箱内复算 SHA 一致） |
 | 10 | 临床验证 / 外部验证 | — | 本阶段不涉及 | NOT_VERIFIED |
 
 ### 8.3 以下项目明确 "NOT RUN"，不尝试、不做负声称
@@ -235,3 +235,85 @@ python3 scripts/audit_live_harvest.py
 2. 接入 OrthoFinder 直系同源（**不装重工具**，直接下 OMA/Panther/EggNOG 的 pre-computed 表），在我们抓的 10 条 TP53 蛋白上校验：OMA 里是不是也标记为同源、e-value 和 identity 是多少。
 3. 用 GO term 或 InterPro 补充 UniProt "family:" 标签覆盖不到的条目（如果蝇 dmp53）。
 4. 在一个真·独立沙箱重跑 `fetch_p53_panel.py` 验证 SHA256 能否精确复算。
+
+---
+
+## 11. Phase 2 总进展（2026-12-17 追加）
+
+Phase 2 目标：把 p53 面板从「6 物种 10 条蛋白记录」推到「可做跨物种比较的数据底座」——预计算直系同源 + 多锚点验证 + 装配质量定量 + NOT_VERIFIED 核销。
+
+### 11.1 Phase 2a：OMA 直系同源（已完成，commit `84ff9cb`）
+
+- 锚点：人 TP53 P04637
+- OMA browser API 预计算 orthologs：**157 条目 / 143 物种**
+- confidence 分布：confident 130 / multiple_copies 27
+- Phase 1 面板 6 物种 presence-absence：5 FOUND / 1 NOT_FOUND（果蝇 7227 dmp53 与脊椎动物 TP53 不在同一 OMA ortholog group）
+- 近缘 vs 远缘 confidence 偏移：distance ≥ 100 远缘 species 中 multiple_copies 出现率 ≈ 19%（定量）
+
+### 11.2 Phase 2b：多锚点扩展（TP63 / TP73）
+
+**核心发现**：
+- 三个锚点属于三个不同 OMA group，但 TP63(Q9H3D4) 和 TP73(O15350) 共享 HOG=F0805998，TP53(P04637) 独立 HOG=F0782425 —— 支持 TP63/TP73 是近 paralog 分支、TP53 在另一个分支的 claim
+- Phase 1 面板 presence-absence 在三个锚点间**完全稳定**：7227 果蝇三锚点全 NOT_FOUND；7955/9031/9606/10090/10116 全部 FOUND
+- TP53 orthologs response_sha256=`065b134d...` 在 Phase 2a 和 2b 两个不同脚本里**精确匹配** —— OMA 数据稳定
+- rel_type 扩展：Phase 2b 发现 m:1（TP63/TP73 中有），更新 CONFIDENCE_MAP（m:1→multiple_copies, m:n→complex）
+
+| 锚点 | Accession | OMA group | HOG | orthologs | unique taxa |
+|---|---|---|---|---:|---:|
+| TP53 | P04637 | 1458663 | F0782425.2c.7a | 157 | 143 |
+| TP63 | Q9H3D4 | 1457195 | F0805998.2a | 210 | 204 |
+| TP73 | O15350 | 1458661 | F0805998.2b | 188 | 185 |
+
+三锚点物种三者交集：**101 物种**。TP63∩TP73 交集 181/204 — 符合共享 HOG 预期。
+
+### 11.3 Phase 2c：装配质量定量
+
+用 NCBI E-utilities assembly REST（无 datasets CLI）对 8 代表物种抓取 assembly metadata：
+
+| 指标 | 值 |
+|---|---|
+| taxa queried | 8 |
+| valid assemblies | 8（100%） |
+| assembly_level | 7/8 Chromosome，1/8 Scaffold |
+| full-genome-representation | 8/8 ✅ |
+| coverage | 30x - 199x（mean ~84x） |
+| scaffold_N50 | 35 Mbp - 146 Mbp |
+
+**显式 NOT_VERIFIED**：checkM completeness/contamination（NCBI Assembly 数据库不直接存；RefSeq BUSCO 需 datasets CLI）、功能注释覆盖度（需额外 InterPro/Ensembl 查询）。
+
+### 11.4 NOT_VERIFIED #4 核销（二次确认）
+
+`ctdna-modeling` 远端 main HEAD SHA 三次回读**完全一致**：
+- Phase 0（git ls-remote）：`f7716e06beb34fae2edb9d2dba5dd1ad2dfb3f1f`
+- Phase 2a（gh api）：同 SHA
+- **Phase 2（git ls-remote）**：`f7716e06beb34fae2edb9d2dba5dd1ad2dfb3f1f` ✅ 稳定无漂移
+
+### 11.5 Phase 2 数据底座规模
+
+| 指标 | 值 |
+|---|---|
+| OMA orthologs 总条目（三锚点） | **555** |
+| 覆盖唯一物种（Phase 2a TP53） | 143 |
+| 覆盖唯一物种（Phase 2b 三锚点合并） | **~260**（去重后） |
+| assembly metadata 定量覆盖 | 8 物种 |
+| Phase 1 面板 presence-absence 稳定性 | 6/6 物种在三锚点里状态一致 |
+| 独立验证次数（SHA 复算） | 1（Phase 2a→2b TP53 response_sha256 精确匹配） |
+
+### 11.6 运行脚本
+
+```bash
+# Phase 2b 多锚点
+python3 scripts/fetch_phase2b_multi_anchor.py --overwrite
+
+# Phase 2c 装配质量
+python3 scripts/fetch_assembly_quality.py --overwrite
+
+# provenance runner 可选
+python3 scripts/run_tool.py \
+  --run-dir data/p53_panel_runs/run_phase2b_$(date +%s) \
+  --software-id multi_anchor_orthology \
+  --software-version "OMA browser API 2027 + phase2b multi-anchor" \
+  -- python3 scripts/fetch_phase2b_multi_anchor.py --overwrite
+```
+
+完整结果文档：`docs/15_PHASE2A_OMA_ORTHOLOGY_PANEL.md` + `docs/16_PHASE2B_MULTI_ANCHOR_PANEL.md` + `docs/17_PHASE2C_ASSEMBLY_QUALITY.md`

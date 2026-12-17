@@ -1,0 +1,273 @@
+{
+  "run_id": "fetchrun:assembly_quality_phase2c_2026-12-17T01:18:07.028885+00:00",
+  "run_type": "ncbi_eutils_assembly_metadata_harvest",
+  "source_resource": "NCBI E-utilities (esearch + esummary, db=assembly)",
+  "source_endpoints": [
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=assembly&term=txid{tid}[Assembly taxonomy]",
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=assembly&id={uids}"
+  ],
+  "access_class": "open",
+  "retrieved_at": "2026-12-17T01:18:07.028885+00:00",
+  "python_version": "3.13.5",
+  "target_taxa": [
+    9606,
+    9598,
+    10090,
+    10116,
+    9031,
+    7955,
+    7227,
+    8090
+  ],
+  "valid_assemblies": 8,
+  "missing_assemblies": [],
+  "distribution": {
+    "assembly_status": {
+      "Scaffold": 1,
+      "Chromosome": 7
+    },
+    "full_genome_representation_count": 8,
+    "coverage": {
+      "min": 30.0,
+      "max": 199.0,
+      "mean": 91.3,
+      "count": 8
+    },
+    "scaffold_or_contig_N50": {
+      "min": 35120072,
+      "max": 146288486,
+      "count": 8
+    }
+  },
+  "per_taxon_metadata": {
+    "9606": {
+      "assemblyaccession": "GCA_990211458.1",
+      "assemblyname": "200080.verkko.refOri.hap2.fa.gz",
+      "speciesname": "Homo sapiens",
+      "taxid": "9606",
+      "assemblytype": "haploid (haplotype 2)",
+      "assemblystatus": "Scaffold",
+      "assemblylevel": "Scaffold",
+      "contign50": 134137659,
+      "scaffoldn50": 134778210,
+      "coverage": 76.0,
+      "propertylist": [
+        "full-genome-representation",
+        "has_linked_assembly",
+        "latest",
+        "latest_genbank",
+        "wgs"
+      ],
+      "refseq_category": "na",
+      "full_genome_representation": true,
+      "contig_count": 49,
+      "scaffold_count": 39,
+      "total_length": 3006045796,
+      "chromosome_count": 0
+    },
+    "9598": {
+      "assemblyaccession": "GCA_028858775.2",
+      "assemblyname": "NHGRI_mPanTro3-v2.0_pri",
+      "speciesname": "Pan troglodytes",
+      "taxid": "9598",
+      "assemblytype": "haploid (principal pseudohaplotype of diploid)",
+      "assemblystatus": "Chromosome",
+      "assemblylevel": "Chromosome",
+      "contign50": 146288486,
+      "scaffoldn50": 146288486,
+      "coverage": 60.0,
+      "propertylist": [
+        "full-genome-representation",
+        "has-chromosome",
+        "has_linked_assembly",
+        "replaced",
+        "replaced_genbank",
+        "wgs"
+      ],
+      "refseq_category": "na",
+      "full_genome_representation": true,
+      "contig_count": 30,
+      "scaffold_count": 25,
+      "total_length": 3177739762,
+      "chromosome_count": 25
+    },
+    "10090": {
+      "assemblyaccession": "GCA_052575565.1",
+      "assemblyname": "ASM5257556v1",
+      "speciesname": "Mus musculus",
+      "taxid": "10090",
+      "assemblytype": "haploid",
+      "assemblystatus": "Chromosome",
+      "assemblylevel": "Chromosome",
+      "contign50": 120867929,
+      "scaffoldn50": 120867929,
+      "coverage": 30.0,
+      "propertylist": [
+        "full-genome-representation",
+        "has-chromosome",
+        "latest",
+        "latest_genbank",
+        "wgs"
+      ],
+      "refseq_category": "na",
+      "full_genome_representation": true,
+      "contig_count": 37,
+      "scaffold_count": 37,
+      "total_length": 2613050807,
+      "chromosome_count": 20
+    },
+    "10116": {
+      "assemblyaccession": "GCF_021556685.1",
+      "assemblyname": "SHRSP_T2T",
+      "speciesname": "Rattus norvegicus",
+      "taxid": "10116",
+      "assemblytype": "haploid",
+      "assemblystatus": "Chromosome",
+      "assemblylevel": "Chromosome",
+      "contign50": 131669355,
+      "scaffoldn50": 144522229,
+      "coverage": 199.0,
+      "propertylist": [
+        "full-genome-representation",
+        "has-chromosome",
+        "has-mitochondrion",
+        "has_annotation",
+        "has_egap_annotation",
+        "latest",
+        "latest_genbank",
+        "latest_refseq",
+        "refseq_has_annotation",
+        "wgs"
+      ],
+      "refseq_category": "na",
+      "full_genome_representation": true,
+      "contig_count": 200,
+      "scaffold_count": 193,
+      "total_length": 2855461197,
+      "chromosome_count": 22
+    },
+    "9031": {
+      "assemblyaccession": "GCA_057662215.1",
+      "assemblyname": "ASM5766221v1",
+      "speciesname": "Gallus gallus",
+      "taxid": "9031",
+      "assemblytype": "haploid",
+      "assemblystatus": "Chromosome",
+      "assemblylevel": "Chromosome",
+      "contign50": 50302712,
+      "scaffoldn50": 84844615,
+      "coverage": 183.0,
+      "propertylist": [
+        "full-genome-representation",
+        "has-chromosome",
+        "latest",
+        "latest_genbank",
+        "wgs"
+      ],
+      "refseq_category": "na",
+      "full_genome_representation": true,
+      "contig_count": 590,
+      "scaffold_count": 431,
+      "total_length": 1130013469,
+      "chromosome_count": 40
+    },
+    "7955": {
+      "assemblyaccession": "GCA_062068135.1",
+      "assemblyname": "ASM62068135v1",
+      "speciesname": "Danio rerio",
+      "taxid": "7955",
+      "assemblytype": "haploid",
+      "assemblystatus": "Chromosome",
+      "assemblylevel": "Chromosome",
+      "contign50": 52108424,
+      "scaffoldn50": 59996296,
+      "coverage": 63.35,
+      "propertylist": [
+        "full-genome-representation",
+        "has-chromosome",
+        "latest",
+        "latest_genbank",
+        "wgs"
+      ],
+      "refseq_category": "na",
+      "full_genome_representation": true,
+      "contig_count": 39,
+      "scaffold_count": 25,
+      "total_length": 1497190653,
+      "chromosome_count": 25
+    },
+    "7227": {
+      "assemblyaccession": "GCA_059582545.1",
+      "assemblyname": "GUM",
+      "speciesname": "Drosophila melanogaster",
+      "taxid": "7227",
+      "assemblytype": "haploid",
+      "assemblystatus": "Chromosome",
+      "assemblylevel": "Chromosome",
+      "contign50": 21803554,
+      "scaffoldn50": 35120072,
+      "coverage": 51.0,
+      "propertylist": [
+        "full-genome-representation",
+        "has-chromosome",
+        "latest",
+        "latest_genbank",
+        "wgs"
+      ],
+      "refseq_category": "na",
+      "full_genome_representation": true,
+      "contig_count": 60,
+      "scaffold_count": 37,
+      "total_length": 156093308,
+      "chromosome_count": 6
+    },
+    "8090": {
+      "assemblyaccession": "GCF_053564925.1",
+      "assemblyname": "Olatipes_Hd-rR_3.1",
+      "speciesname": "Oryzias latipes",
+      "taxid": "8090",
+      "assemblytype": "haploid",
+      "assemblystatus": "Chromosome",
+      "assemblylevel": "Chromosome",
+      "contign50": 36065826,
+      "scaffoldn50": 36065826,
+      "coverage": 68.0,
+      "propertylist": [
+        "full-genome-representation",
+        "has-chromosome",
+        "has-mitochondrion",
+        "has_annotation",
+        "has_egap_annotation",
+        "latest",
+        "latest_genbank",
+        "latest_refseq",
+        "reference",
+        "refseq_has_annotation"
+      ],
+      "refseq_category": "reference genome",
+      "full_genome_representation": true,
+      "contig_count": 27,
+      "scaffold_count": 27,
+      "total_length": 863417014,
+      "chromosome_count": 24
+    }
+  },
+  "evidence_level_assessment": {
+    "assembly_level": {
+      "verification": "quantitative",
+      "note": "来自 NCBI Assembly 数据库 assemblystatus 字段；通过 E-utilities REST 抓取。字段可能滞后于 RefSeq/GenBank 最新提交。"
+    },
+    "N50_and_coverage": {
+      "verification": "quantitative",
+      "note": "contign50/scaffoldn50/coverage 来自 NCBI Assembly esummary 顶层字段；contig_count/scaffold_count/total_length 从 meta XML 里正则提取。"
+    },
+    "checkM_completeness_contamination": {
+      "verification": "not_verified",
+      "note": "NCBI Assembly 数据库不直接存 checkM 值；RefSeq BUSCO 也需要 datasets CLI 或 BioSample API。当前沙箱无 datasets CLI，无法定量。"
+    },
+    "functional_annotation_coverage": {
+      "verification": "not_verified",
+      "note": "注释完整度（有多少蛋白被 UniProt/Ensembl 覆盖、interpro 注释比例等）需要额外 REST 查询，当前阶段未覆盖。"
+    }
+  }
+}
