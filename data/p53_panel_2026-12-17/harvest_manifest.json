@@ -1,0 +1,64 @@
+{
+  "run_id": "fetchrun:p53_panel_2026-12-17T00:54:53.998903+00:00",
+  "run_type": "live_public_metadata_harvest",
+  "panel": [
+    {
+      "taxon_namespace_id": "NCBI:9606",
+      "scientific_name": "Homo sapiens",
+      "gene_focus": "TP53"
+    },
+    {
+      "taxon_namespace_id": "NCBI:10090",
+      "scientific_name": "Mus musculus",
+      "gene_focus": "Tp53"
+    },
+    {
+      "taxon_namespace_id": "NCBI:10116",
+      "scientific_name": "Rattus norvegicus",
+      "gene_focus": "Tp53"
+    },
+    {
+      "taxon_namespace_id": "NCBI:9031",
+      "scientific_name": "Gallus gallus",
+      "gene_focus": "TP53"
+    },
+    {
+      "taxon_namespace_id": "NCBI:7955",
+      "scientific_name": "Danio rerio",
+      "gene_focus": "tp53"
+    },
+    {
+      "taxon_namespace_id": "NCBI:7227",
+      "scientific_name": "Drosophila melanogaster",
+      "gene_focus": "dmp53"
+    }
+  ],
+  "retrieved_at": "2026-12-17T00:54:53.998903+00:00",
+  "python_version": "3.13.5",
+  "source_versions": {
+    "UniProtKB/Swiss-Prot": "current release (unversioned REST; retrieved live)",
+    "NCBI Taxonomy E-utilities ESummary": "current (unversioned; retrieved live)"
+  },
+  "license_notes": {
+    "UniProtKB": "UniProt states that database copyrightable parts are CC BY 4.0; components may have different licenses.",
+    "NCBI E-utilities": "Public records. NCBI accession-based data usage policy applies."
+  },
+  "access_class": "open",
+  "records": {
+    "taxonomy": {
+      "count": 6,
+      "path": "data/p53_panel_2026-12-17/taxonomy.jsonl",
+      "sha256": "83302d483a60c0b072850d16fc07200c6e239b9bb2c1e967cc931c9f4c0ff2a8"
+    },
+    "p53_family_proteins": {
+      "count": 10,
+      "path": "data/p53_panel_2026-12-17/p53_family_proteins.jsonl",
+      "sha256": "fbb2f5ea45173f68de6ab9abb1a515ffca34d44e79e904bc5f744f1a457188a3"
+    },
+    "provenance_entries": {
+      "count": 12,
+      "path": "data/p53_panel_2026-12-17/provenance.jsonl",
+      "sha256": "6f86cf5db90d41b59a3e94d9b3d9a25c4c223475c47c344b22b1c277a85eae77"
+    }
+  }
+}

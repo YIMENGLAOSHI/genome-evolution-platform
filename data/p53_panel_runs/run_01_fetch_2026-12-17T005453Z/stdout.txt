@@ -1,0 +1,12 @@
+  [UniProt] Homo sapiens                   (  9606)  p53 family: 3 proteins  focus=TP53
+  [UniProt] Mus musculus                   ( 10090)  p53 family: 3 proteins  focus=Tp53
+  [UniProt] Rattus norvegicus              ( 10116)  p53 family: 2 proteins  focus=Tp53
+  [UniProt] Gallus gallus                  (  9031)  p53 family: 1 proteins  focus=TP53
+  [UniProt] Danio rerio                    (  7955)  p53 family: 1 proteins  focus=tp53
+  [UniProt] Drosophila melanogaster        (  7227)  p53 family: 0 proteins  focus=dmp53
+
+Wrote to: data/p53_panel_2026-12-17
+  taxonomy records: 6
+  p53 family proteins: 10
+  provenance entries: 12
+  manifest: data/p53_panel_2026-12-17/harvest_manifest.json

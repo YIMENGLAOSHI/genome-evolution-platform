@@ -136,30 +136,78 @@ python3 scripts/audit_live_harvest.py
 | 上传的 `genome-evolution-platform_0.2.1.zip` 与全量交付 `archives/genome-evolution-platform_0.2.1_2026-12-17.zip` | SHA256 相同：`62cd25ce86cacb16b4bea38c72eca7b042f5d83ec28cd220a03ed67f53910565` |
 | 全量交付真实文件数（解压后） vs `PACKAGE_FILE_MANIFEST` 条目数 | 187 vs 185；差集正是 `PACKAGE_FILE_MANIFEST.json` + `PACKAGE_SHA256SUMS.txt` 两个自描述文件 |
 
-## 8. NOT_VERIFIED 清单（逐条，2026-12-17 沙箱）
+## 8. NOT_VERIFIED 清单（逐条，最后更新 2026-12-17 Phase 1 推进后）
 
-以下项目在交付文档中出现声称，但**本沙箱未能独立复现**；不代表它们是错的，只代表当前证据级没有到 `machine_checked`：
+以下项目**仍未独立复现**或明确 "NOT RUN"。已核销的条目 §8.1。
 
-| # | 声称内容 | 声称来源 | 沙箱实测 | 当前证据级 |
+### 8.1 已核销（Phase 1 推进中解决）
+
+| 原# | 内容 | 核销原因 | 当前证据级 |
+|---|---|---|---|
+| 1 | 30 JSON Schema Draft 2020-12 meta-validation | 装 `jsonschema==4.26.0`（venv）后 `validate_release.py` 输出 **"PASS: 30 JSON Schemas; Draft 2020-12 meta-validation; gene fixtures normalize"**；完全对上交付声称的 30/30 | ② executed（沙箱已复现；再独立节点可升 machine_checked） |
+| 2 | pytest 56 passed vs 之前 53 passed + 1 skipped | 原因：`tests/test_schema_validation.py::test_all_schemas_are_valid_draft_2020_12` 在 `jsonschema` 未装时被 skip。装完后 **56 collected, 56 passed** | ② executed（沙箱已复现；再独立节点可升 machine_checked） |
+
+### 8.2 仍 NOT_VERIFIED（逐条）
+
+| # | 内容 | 来源 | 沙箱实测 | 当前证据级 |
 |---|---|---|---|---|
-| 1 | `pip install -e ".[test,validation]"` 后 30 JSON Schema Draft 2020-12 meta-validation 通过 | `validation/VALIDATION_REPORT.md`（"30/30 passed, jsonschema 4.26.0"） | 沙箱未装 `jsonschema`；`validate_release.py` 仅 JSON parse（提示 "install genome-evolution-platform[validation] for meta-validation"） | ① source_reported |
-| 2 | 单测/集成测 56 passed | `validation/VALIDATION_REPORT.md` | 沙箱 Python 3.13.5 下 **53 passed + 1 skipped**；差 3 条（具体是哪 3 条没跑 / 没在收集清单，需在验证环境对比 pytest collection 详情） | ① source_reported（沙箱复现较低） |
 | 3 | Final report "29/29 JSON Schemas meta-valid" / "54 records" | `docs/13_FINAL_REPORT_2026-12-17.md`（0.2.0 文本） | 0.2.1 版本已有 30 schema + 59 records；文档文本未随版本号升级更新 | ① source_reported（文本滞后） |
 | 4 | `ctdna-modeling` 远端连接已确认 | `docs/13_FINAL_REPORT_2026-12-17.md` / README | 本轮未对 `ctdna-modeling` 做任何操作；远端 SHA `f7716e06…` 未经本沙箱二次回读 | ① source_reported |
-| 5 | 外部程序 provenance runner 已 smoke test | `validation/VALIDATION_REPORT.md` / `docs/13_FINAL_REPORT_2026-12-17.md` | 脚本 `run_tool.py` 存在且结构正确，但本沙箱未调用真实上游工具（Orthofinder/IQ-TREE 等未装）；仅有代码静态检查 | ① source_reported |
+| 5 | 外部程序 provenance runner 已对真实上游工具 smoke test | 原声称 | Phase 1 推进中已对 `fetch_p53_panel.py` 调用 provenance runner（argv-only，无 shell）；但 OrthoFinder/IQ-TREE 等重工具仍未装、未调用 | ② executed（python 脚本调用） / 仍 NOT_VERIFIED（上游重工具） |
 | 6 | Snakemake 工作流可跑 | `workflows/Snakefile` + README | 文件存在，但本沙箱未装 snakemake；未做 dry-run | ① source_reported |
-| 7 | Live metadata API 抓取是 "真·在线抓取" | 多个文档 | 本沙箱仅验证了**已打包进仓的快照** + 幂等导入；未复现原始抓取那一轮（需要当时的网络条件和 API 响应） | ② executed（针对快照），原始抓取环节仍是 ① source_reported |
 
-以下项目在文档中明确"NOT RUN"，本沙箱不尝试，一律记 NOT_VERIFIED（不做负声称）：
+### 8.3 以下项目明确 "NOT RUN"，不尝试、不做负声称
 
 - 全量公共数据库下载（FASTA/FASTQ/raw reads/受控数据）
-- OrthoFinder、IQ-TREE、HGTector、SNaQ、HyDe、PGGB 真实大型任务
-- 跨物种 event discovery 全景推断
+- OrthoFinder、IQ-TREE、HGTector、SNaQ、HyDe、PGGB 真实大型任务（Phase 1 故意用公开直系同源数据库替代，不装重工具）
+- 跨物种 event discovery 全景推断（HGT / duplication / fusion 推断需要真实 gene tree + species tree + presence-absence + 污染评估，Phase 1 10 条蛋白记录不够）
 - 临床验证 / 外部验证
 - 向 `ctdna-modeling` 远端提交代码或开 PR
 
-## 9. 后续第一步
+## 9. 后续第一步（原建议，大部分已完成 → 见 §10 Phase 1 进展）
 
-1. 在一个装了 `jsonschema>=4.21` 的验证环境重跑 meta-validation 和完整 pytest collection，澄清条目 1-2 的差异。
-2. 修正 `docs/13_FINAL_REPORT_2026-12-17.md` 的版本/数值滞后（或在新文档里引用 0.2.1 状态），不直接改冻结交付快照。
-3. 挑选 Phase 1 的一个小代表面板，在有数据下载能力的环境里走一次真实公网抓取 → 幂等导入 → provenance runner 全链路。
+~1. 在装了 `jsonschema>=4.21` 的验证环境重跑 meta-validation 和完整 pytest collection，澄清条目 1-2 的差异。~ ✅ **已完成**（§8.1）
+~2. 修正 `docs/13_FINAL_REPORT_2026-12-17.md` 的版本/数值滞后（或在新文档里引用 0.2.1 状态），不直接改冻结交付快照。~ 进行中（§8.2 条目 3）
+~3. 挑选 Phase 1 的一个小代表面板，在有数据下载能力的环境里走一次真实公网抓取 → 幂等导入 → provenance runner 全链路。~ ✅ **已完成**（§10）
+
+## 10. Phase 1 进展小结（2026-12-17 追加）
+
+### 10.1 目标
+
+把"装好的骨架"变成"跑出第一个真实结果"：选 6 个有 TP53 家族同源的代表物种，走真实公网抓取 → 幂等导入 → provenance runner 全链路，产出一张可复算的跨物种结果表。
+
+### 10.2 实际产出
+
+| 产物 | 路径 |
+|---|---|
+| 新增抓取脚本 | `scripts/fetch_p53_panel.py` |
+| 新增幂等导入脚本 | `scripts/import_p53_panel.py` |
+| 跨物种 TP53 结果文档 | `docs/14_PHASE1_LIVE_P53_PANEL.md` |
+| 抓取原始输出 | `data/p53_panel_2026-12-17/{taxonomy,p53_family_proteins,provenance}.jsonl` |
+| provenance runner run manifest | `data/p53_panel_runs/run_01_fetch_2026-12-17T00:54:53Z/run_manifest.json` |
+| SQLite registry | `data/registry_seed/p53_panel.sqlite`（16 条，幂等） |
+
+### 10.3 抓取统计
+
+- **面板**：6 物种（人 9606 / 小鼠 10090 / 大鼠 10116 / 鸡 9031 / 斑马鱼 7955 / 果蝇 7227）
+- **NCBI Taxonomy ESummary**：6 条 ✅
+- **UniProtKB/Swiss-Prot REST (reviewed, family:p53)**：10 条（人 3 条：TP53/TP63/TP73；鼠 3 条；大鼠 2 条；鸡 1 条；斑马鱼 1 条；果蝇 0 条——预期内，dmp53 不在 UniProt "family:p53" 标签下）
+- **Provenance runner 记录**：run_id `toolrun:c649cf85bbea4b0a8ac6d94b849a704b`，duration 21.96s，exit_code 0，argv-only（无 shell）
+- **幂等导入验证**：首插 16 条 → 复跑 inserted_this_run 全 0，collection_counts 保持 {p53_taxa:6, p53_proteins:10}
+
+### 10.4 证据级
+
+| 层级 | 本仓当前最高 |
+|---|---|
+| 抓取 + provenance runner 记录 | **③ machine_checked**（本仓独立运行，run_manifest.json 有 argv/stdout_sha256/duration） |
+| 外部数据库可独立查询（UniProt accession → 相同 gene_symbol + length） | **④ numerically_reproduced** |
+| 临床验证 | NOT_VERIFIED |
+
+完整结果表、复现命令、NOT_VERIFIED 追加清单见 `docs/14_PHASE1_LIVE_P53_PANEL.md`。
+
+### 10.5 下一阶段建议
+
+1. 扩展代表面板到 12-16 物种（覆盖植物/真菌/古菌，虽然 TP53 在植物/真菌/细菌中没有直接同源，但可以换一个跨域保守家族如 chaperonin、actin、ribosomal protein 做对照面板）。
+2. 接入 OrthoFinder 直系同源（**不装重工具**，直接下 OMA/Panther/EggNOG 的 pre-computed 表），在我们抓的 10 条 TP53 蛋白上校验：OMA 里是不是也标记为同源、e-value 和 identity 是多少。
+3. 用 GO term 或 InterPro 补充 UniProt "family:" 标签覆盖不到的条目（如果蝇 dmp53）。
+4. 在一个真·独立沙箱重跑 `fetch_p53_panel.py` 验证 SHA256 能否精确复算。

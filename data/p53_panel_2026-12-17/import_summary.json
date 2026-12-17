@@ -1,0 +1,19 @@
+{
+  "run_id": "importrun:p53_panel_2026-12-17T00:56:54.435959+00:00",
+  "run_type": "idempotent_sqlite_import",
+  "db_path": "/workspace/genome-evolution-platform/data/registry_seed/p53_panel.sqlite",
+  "source_panel_dir": "/workspace/genome-evolution-platform/data/p53_panel_2026-12-17",
+  "source_panel_sha256": "f1783982ec2156b73e00eba4eecfa8c9858310f982594faabfcae416214dc619",
+  "source_retrieved_at": "2026-12-17T00:54:53.998903+00:00",
+  "inserted_this_run": {
+    "taxa": 0,
+    "p53_family_proteins": 0
+  },
+  "collection_counts": {
+    "p53_taxa": 6,
+    "p53_proteins": 10
+  },
+  "total_records": 16,
+  "software_version": "genome-evolution-platform 0.2.1 + Phase 1 live panel",
+  "note": "Live public metadata; UniProtKB reviewed protein annotations (Swiss-Prot, CC BY 4.0); NCBI Taxonomy ESummary public records. No sequence data, no clinical data, no raw reads. Import is idempotent; inserted_this_run may be zero on a repeat run."
+}

@@ -1,0 +1,27 @@
+{
+  "run_id": "toolrun:c649cf85bbea4b0a8ac6d94b849a704b",
+  "software_id": "custom_python_script",
+  "software_version": "genome-evolution-platform:fetch_p53_panel.py",
+  "command_argv": [
+    "python3",
+    "scripts/fetch_p53_panel.py",
+    "--out-dir",
+    "data/p53_panel_2026-12-17",
+    "--overwrite"
+  ],
+  "shell_used": false,
+  "cwd": "/workspace/genome-evolution-platform",
+  "started_at": "2026-12-17T00:54:53.911121+00:00",
+  "duration_seconds": 21.962681,
+  "status": "completed",
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 600,
+  "platform": "Linux-6.18.5-x86_64-with-glibc2.41",
+  "python_version": "3.13.5",
+  "inputs": [],
+  "stdout_sha256": "5a34c3d2d75902ef285e0421cc500f6b00bed0bf1ac9ce82afdf25008a483316",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_path": "stdout.txt",
+  "stderr_path": "stderr.txt"
+}
