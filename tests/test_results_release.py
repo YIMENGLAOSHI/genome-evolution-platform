@@ -30,13 +30,13 @@ def test_every_phase_has_manifest_and_release_lists_it():
     listed = {p["phase"] for p in release["phases"]}
     on_disk = {d.name for d in RESULTS.iterdir() if d.is_dir() and d.name.startswith("phase")}
     assert listed == on_disk
-    for phase in listed:
-        manifest = RESULTS / phase / "run_manifest.json"
+    for phase in release["phases"]:
+        manifest = RESULTS / phase["manifest"]
         assert manifest.is_file(), f"missing {manifest}"
         data = json.loads(manifest.read_text(encoding="utf-8"))
-        assert data["phase"] == phase
+        assert data["phase"] == phase["phase"]
         assert data["data_files"] == len(data["files"])
-        assert data["files"], f"{phase} has no files"
+        assert data["files"], f"{phase['phase']} has no files"
 
 
 def test_release_totals_are_consistent():

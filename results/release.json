@@ -1,7 +1,7 @@
 {
   "release": "results-v1",
   "release_id": "R-2026-12-17.1",
-  "layout": "results/<phase>/<data> + run_manifest.json + release.json; 汇总见 results/release.json",
+  "layout": "results/<phase>/<release_id>/artifacts/ + run_manifest.json + release.json （M1_SPEC §2.2）；未搬迁相位仍为扁平 results/<phase>/<data>",
   "data_policy": "只放公开可再分发或本仓自产的聚合结果；受控/患者级数据不入库（见 NOTICE 与 ctdna-modeling DATA_POLICY）",
   "index": "results/INDEX.json",
   "legacy_map": "results/LEGACY_MAP.json",
@@ -36,7 +36,7 @@
     },
     {
       "phase": "phase3_ctdna_panel",
-      "manifest": "phase3_ctdna_panel/run_manifest.json",
+      "manifest": "phase3_ctdna_panel/R-2026-12-17.1/run_manifest.json",
       "manifest_sha256": "d394e56fc89c72f5e15e9e66bc7423edce8f4cedf7018f91b987dfa98918aabc",
       "data_files": 27,
       "data_bytes": 11330771

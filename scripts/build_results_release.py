@@ -77,6 +77,8 @@ PHASES = {
         "docs": ["docs/18_PHASE3_ctDNA_PANEL.md"],
         "producers": ["scripts/fetch_phase3_ctdna_panel.py"],
         "status": "executed",
+        # M2-G1：首个按 M1_SPEC §2.2 落地的相位 —— results/<phase>/<release_id>/artifacts/
+        "layout": "nested",
         "notes": [
             "8 物种 × 11 基因；KRAS/BRAF 在 OMA 无分组（NOT_TRACKABLE）",
             "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发",
@@ -103,10 +105,32 @@ LEGACY_MAP_NAME = "LEGACY_MAP.json"
 
 RELEASE_ID = "R-2026-12-17.1"
 DATA_DATE = "2026-12-17"
+
 # M1 契约冻结的发布时间：数据实际抓取时间见各 phase 的 harvest_manifest.json。
 # 使用常量而非当前时间，保证 `--check` 可重复且 diff 稳定。
 PUBLISHED_AT = "2026-12-18T00:00:00Z"
 LEGACY_REF = "d02294b"
+
+
+def is_nested(phase: str) -> bool:
+    """该相位是否采用 `results/<phase>/<release_id>/` 布局（M1_SPEC §2.2）。"""
+    return PHASES[phase].get("layout") == "nested"
+
+
+def release_root(phase: str) -> pathlib.Path:
+    """release 元数据（release.json / run_manifest / checksums）所在目录。"""
+    return RESULTS / phase / RELEASE_ID if is_nested(phase) else RESULTS / phase
+
+
+def data_root(phase: str) -> pathlib.Path:
+    """发布数据文件所在目录：嵌套布局为 artifacts/，扁平布局为相位目录本身。"""
+    return release_root(phase) / "artifacts" if is_nested(phase) else RESULTS / phase
+
+
+def data_root_rel(phase: str) -> str:
+    """数据目录相对 release 根的后缀，写进 LEGACY_MAP 供只读复算。"""
+    return "artifacts" if is_nested(phase) else ""
+
 
 # 旧路径 -> canonical 的文件级绑定（sha256 取自 d02294b 树，用于证明迁移未改字节）。
 LEGACY_FILES = {
@@ -360,9 +384,10 @@ def legacy_entries() -> list[dict]:
         canonical = None
         canonical_digest = None
         if relation["status"] == "absorbed_by_move":
-            phase_dir = RESULTS / relation["phase"]
+            phase = relation["phase"]
+            phase_dir = data_root(phase)
             relocation = relation["relocation"] or ""
-            canonical = f"results/{relation['phase']}"
+            canonical = f"results/{phase}/{RELEASE_ID}" if is_nested(phase) else f"results/{phase}"
             rows = []
             content_rows = []
             for rel in names:
@@ -388,6 +413,9 @@ def legacy_entries() -> list[dict]:
             "file_count": len(names),
             "files": sorted(names),
         }
+        if canonical:
+            # 数据文件相对 release 根的路径后缀（嵌套布局为 artifacts）；digest 口径以该后缀为根。
+            entry["data_root"] = data_root_rel(relation["phase"])
         if relation.get("note"):
             entry["note"] = relation["note"]
         entries.append(entry)
@@ -492,7 +520,7 @@ def build() -> tuple[dict, dict, dict, dict]:
             legacy_by_phase.setdefault(relation["phase"], []).append(entry)
 
     for name, meta in PHASES.items():
-        d = RESULTS / name
+        d = data_root(name)
         if not d.is_dir():
             raise SystemExit(f"missing results dir: {d}")
         files = inventory(d)
@@ -517,7 +545,7 @@ def build() -> tuple[dict, dict, dict, dict]:
             "canonical_digest": entries[0]["canonical_digest"] if entries else None,
             "content_match": all(e["content_match"] for e in entries) if entries else None,
             "pointer": None,
-            "layout": "flat",
+            "layout": "release_id_subdir" if is_nested(name) else "flat",
         }
         release_doc = {
             "release_id": RELEASE_ID,
@@ -531,16 +559,19 @@ def build() -> tuple[dict, dict, dict, dict]:
         }
         releases[name] = release_doc
 
-        dir_digest = schema_gate.dir_digest(d, exclude={RELEASE_NAME, CHECKSUMS_NAME})
+        root = release_root(name)
+        canonical_rel = f"results/{name}/{RELEASE_ID}" if is_nested(name) else f"results/{name}"
+        dir_digest = schema_gate.dir_digest(root, exclude={RELEASE_NAME, CHECKSUMS_NAME})
         index_entries.append(
             {
                 "release_id": RELEASE_ID,
                 "phase": name,
                 "status": "active",
                 "data_date": DATA_DATE,
-                "path": f"results/{name}",
-                "release_json": f"results/{name}/{RELEASE_NAME}",
-                "checksums": f"results/{name}/{CHECKSUMS_NAME}",
+                "layout": "release_id_subdir" if is_nested(name) else "flat",
+                "path": canonical_rel,
+                "release_json": f"{canonical_rel}/{RELEASE_NAME}",
+                "checksums": f"{canonical_rel}/{CHECKSUMS_NAME}",
                 "digest": dir_digest,
                 "data_files": len(files),
                 "data_bytes": manifest["data_bytes"],
@@ -549,7 +580,7 @@ def build() -> tuple[dict, dict, dict, dict]:
         phases.append(
             {
                 "phase": name,
-                "manifest": f"{name}/{MANIFEST_NAME}",
+                "manifest": f"{canonical_rel[len('results/') :]}/{MANIFEST_NAME}",
                 "manifest_sha256": hashlib.sha256(
                     json.dumps(manifest, ensure_ascii=False, indent=2).encode()
                 ).hexdigest(),
@@ -562,7 +593,8 @@ def build() -> tuple[dict, dict, dict, dict]:
         "release": "results-v1",
         "release_id": RELEASE_ID,
         "layout": (
-            "results/<phase>/<data> + run_manifest.json + release.json; 汇总见 results/release.json"
+            "results/<phase>/<release_id>/artifacts/ + run_manifest.json + release.json "
+            "（M1_SPEC §2.2）；未搬迁相位仍为扁平 results/<phase>/<data>"
         ),
         "data_policy": (
             "只放公开可再分发或本仓自产的聚合结果；"
@@ -626,10 +658,10 @@ def main() -> int:
     manifests, releases, release, summary = build()
     drift: list[str] = []
     for name, manifest in manifests.items():
-        emit(RESULTS / name / MANIFEST_NAME, dump(manifest), args.check, drift)
-    for name, release_doc in releases.items():
-        emit(RESULTS / name / RELEASE_NAME, dump(release_doc), args.check, drift)
-        emit(RESULTS / name / CHECKSUMS_NAME, checksums_text(RESULTS / name), args.check, drift)
+        root = release_root(name)
+        emit(root / MANIFEST_NAME, dump(manifest), args.check, drift)
+        emit(root / RELEASE_NAME, dump(releases[name]), args.check, drift)
+        emit(root / CHECKSUMS_NAME, checksums_text(root), args.check, drift)
     emit(RESULTS / RELEASE_NAME, dump(release), args.check, drift)
     emit(RESULTS / INDEX_NAME, dump(summary["index"]), args.check, drift)
     emit(RESULTS / LEGACY_MAP_NAME, dump(summary["legacy_map"]), args.check, drift)

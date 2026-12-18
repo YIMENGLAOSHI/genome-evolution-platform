@@ -62,9 +62,13 @@ def load_map() -> dict:
 
 
 def canonical_rows(entry: dict) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:
-    """返回 (canonical 路径行, 保持 legacy 相对名的内容行)。"""
+    """返回 (canonical 路径行, 保持 legacy 相对名的内容行)。
+
+    嵌套布局（`results/<phase>/<release_id>/artifacts/`）由 LEGACY_MAP 的
+    `data_root` 声明数据根；该路径后缀同时是 digest 的复算根。
+    """
     phase = entry["canonical"].split("/", 1)[1]
-    base = RESULTS / phase
+    base = RESULTS / phase / entry.get("data_root", "")
     relocation = entry.get("relocation") or ""
     rows, content_rows = [], []
     for rel in entry["files"]:
