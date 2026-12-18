@@ -1,8 +1,7 @@
 """Append-only JSONL registry with deterministic IDs and content-hash duplicate detection."""
 from __future__ import annotations
-import json, hashlib
+import json
 from pathlib import Path
-from typing import Iterable
 from ..ids import canonical_json, content_hash
 
 class RegistryStore:

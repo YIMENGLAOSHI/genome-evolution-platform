@@ -1,5 +1,12 @@
 import pytest
-from genome_evolution.symbolizer import *
+from genome_evolution.symbolizer import (
+    LocusInput,
+    classify_mutation,
+    classify_sbs96,
+    dynamic_biology_context,
+    schema_fingerprint,
+    symbolize_locus,
+)
 
 def test_sbs96_canonical():
     assert classify_sbs96("C","T","ACG")=="A[C>T]G"

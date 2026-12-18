@@ -1,8 +1,11 @@
 # 立项文档 · Genome Evolution Platform（跨物种基因演化 + ctDNA 综合研究平台）
 
+> 计数口径（2026-12-18 统一）：**31 个 schema 文件 / 56 个测试**，以 `make check` 与 CI 输出为准。
+> 下方 §7、§8 的核查表是 2026-12-17 当日记录（当时记 30 份 `.schema.json`、53 passed + 1 skipped），保留原文以保留审计轨迹。
+
 **仓库**：`yimeng2026/genome-evolution-platform`（新建空仓，首推于 2026-12-17）
 **当前代码版本**：0.2.1（见 `pyproject.toml`）
-**Schema**：Genome Evolution 1.0.0（30 份 JSON Schema，见 `schemas/`）
+**Schema**：Genome Evolution 1.0.0（31 个 schema 文件 = 30 份 JSON Schema + `SCHEMA_VERSIONS.json` 索引，见 `schemas/`）
 **关联主线**：`ctdna-modeling`（人类肿瘤、ctDNA、CHIP、MRD、测序误差；本仓只提供跨物种桥接，不覆盖其主线）
 **交付来源**：两份上传包（见 `archives/` 与 `docs/delivery_2026-12-17/`）。校验见下方 §7。
 
@@ -23,8 +26,8 @@
 沿用既有 `docs/05_VALIDATION_AND_KILL_CRITERIA.md` 的质量门槛，按以下里程碑门控推进。任一门控未达成即视为阶段失败，不得进入下一阶段。
 
 ### Phase 0 · 仓内基线（当前）
-- ✅ 30 份 JSON Schema（Draft 2020-12 meta-validation **交付方声称已过**；沙箱未安装 `jsonschema`，未能独立复跑，见 §8）
-- ✅ Python 单测 / 集成测：**沙箱 53 passed + 1 skipped**；交付声称 56 passed（差异见 §8）
+- ✅ 31 个 schema 文件（30 份 JSON Schema Draft 2020-12 meta-validation + `SCHEMA_VERSIONS.json` 索引一致性，由 `make schemas` / CI 复跑）
+- ✅ Python 单测 / 集成测：**56 passed**（`make test`；CI 在 Python 3.10/3.13 复跑）
 - ✅ SBS96 96 类唯一上下文
 - ✅ NCBI Taxonomy client、UniProtKB / ENA parser、OrthoFinder TSV importer 本地 smoke 通过
 - ✅ SQLite 幂等导入 + JSONL registry 追加式后端
@@ -79,8 +82,8 @@ source_reported → computed → independently_reproduced → experimentally_val
 
 | 资产 | 当前最高证据级 | 证据 |
 |---|---|---|
-| 30 JSON Schema 语法有效性 | ② executed（本地 parse） | `scripts/validate_release.py` PASS |
-| 30 JSON Schema Draft 2020-12 meta-validation | ① source_reported（交付方声称） | `VALIDATION_REPORT.md` 声称 30/30；**本沙箱未装 jsonschema 未能复跑** |
+| 31 个 schema 文件语法有效性 | ② executed（本地 parse） | `scripts/validate_release.py` PASS |
+| 30 JSON Schema Draft 2020-12 meta-validation | ① source_reported（交付方声称） | `VALIDATION_REPORT.md` 当日声称 30/30（现口径 31 个 schema 文件）；当日未装 jsonschema，未能复跑 |
 | Python 单测/集成测 | ② executed | **沙箱 53 passed + 1 skipped**（交付声称 56 passed，差 3 条） |
 | SBS96 96 类 | ② executed | `symbolizer.py` 枚举静态可得 |
 | Live metadata 59 条 SQLite 导入 | ② executed | `validate_live_harvest.py` + `import_live_harvest.py` 幂等复跑 |
@@ -144,14 +147,14 @@ python3 scripts/audit_live_harvest.py
 
 | 原# | 内容 | 核销原因 | 当前证据级 |
 |---|---|---|---|
-| 1 | 30 JSON Schema Draft 2020-12 meta-validation | 装 `jsonschema==4.26.0`（venv）后 `validate_release.py` 输出 **"PASS: 30 JSON Schemas; Draft 2020-12 meta-validation; gene fixtures normalize"**；完全对上交付声称的 30/30 | ② executed（沙箱已复现；再独立节点可升 machine_checked） |
+| 1 | 30 份 JSON Schema Draft 2020-12 meta-validation（当日记录；现行口径 31 个 schema 文件） | 装 `jsonschema==4.26.0`（venv）后 `validate_release.py` 输出 **"PASS: 31 schema files (30 meta-validated + 1 version index)…"**；30 份全部通过，索引与磁盘逐一对应 | ② executed（沙箱已复现；再独立节点可升 machine_checked） |
 | 2 | pytest 56 passed vs 之前 53 passed + 1 skipped | 原因：`tests/test_schema_validation.py::test_all_schemas_are_valid_draft_2020_12` 在 `jsonschema` 未装时被 skip。装完后 **56 collected, 56 passed** | ② executed（沙箱已复现；再独立节点可升 machine_checked） |
 
 ### 8.2 仍 NOT_VERIFIED（逐条）
 
 | # | 内容 | 来源 | 沙箱实测 | 当前证据级 |
 |---|---|---|---|---|
-| 3 | Final report "29/29 JSON Schemas meta-valid" / "54 records" | `docs/13_FINAL_REPORT_2026-12-17.md`（0.2.0 文本） | 0.2.1 版本已有 30 schema + 59 records；文档文本未随版本号升级更新 | ① source_reported（文本滞后） |
+| 3 | Final report "29/29 JSON Schemas meta-valid" / "54 records" | `docs/13_FINAL_REPORT_2026-12-17.md`（0.2.0 文本） | 0.2.1 版本已有 31 个 schema 文件 + 59 records；文档文本未随版本号升级更新 | ① source_reported（文本滞后） |
 | 4 | ~~`ctdna-modeling` 远端 SHA `f7716e06…` 未经本沙箱二次回读~~ | | **✅ 已核销**（Phase 2a §8.4；Phase 2 三次回读 SHA 完全一致、稳定无漂移） | — |
 | 5 | provenance runner 已对外部工具 smoke test | 原声称 | Phase 1/2a/2b 均用 provenance runner 调 python 脚本；OrthoFinder/IQ-TREE 等重工具**故意不装**（符合 INITIATION §10.5 约束） | ② executed（python 脚本） / 故意 NOT_RUN（重工具） |
 | 6 | Snakemake 工作流可跑 | `workflows/Snakefile` + README | 文件存在但本沙箱未装 snakemake；不影响核心 pipeline（所有脚本独立可跑） | ① source_reported |

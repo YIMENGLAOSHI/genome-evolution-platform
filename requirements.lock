@@ -1,0 +1,26 @@
+# genome-evolution-platform — CI 锁定环境（2026-12-18 实测）
+#
+# 在本机实测装成功并跑过 `make check`（ruff + pytest 56 passed + 31 schema 文件校验）。
+# 来源：python3 -m venv + pip install pytest jsonschema ruff（Python 3.13.5）。
+# 仅用于测试/校验/静态检查；平台运行时本身零第三方依赖。
+#
+# 用法：
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.lock
+#   make check
+#
+# 说明：GitHub Actions 的 CI 矩阵为 Python 3.10 与 3.13；本文件中的 wheel
+# 在两个版本上均有对应构建（rpds-py 在 3.10 上回退到 0.30.0，见下方 marker）。
+
+attrs==26.1.0
+iniconfig==2.3.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+packaging==26.2
+pluggy==1.6.0
+Pygments==2.20.0
+pytest==9.1.1
+referencing==0.37.0
+# rpds-py 2026.x 要求 Python >=3.11；CI 同时覆盖 3.10，故按解释器版本分别锁定。
+rpds-py==2026.9.1; python_version >= "3.11"
+rpds-py==0.30.0; python_version < "3.11"
+ruff==0.17.6

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Normalize live metadata pilot records into JSONL and a SQLite registry."""
 from __future__ import annotations
-import csv, hashlib, json, re, sys
+import csv, json, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'data'/'live_harvest_2026-12-17'
@@ -23,10 +23,6 @@ def main():
     assemblies=[]
     for x in assembly_seed:
         canonical=x.get('paired_refseq') or x.get('accession')
-        if canonical.startswith('GCF_'):
-            source_accession=x.get('accession')
-        else:
-            source_accession=None
         version=canonical.rsplit('.',1)[-1] if '.' in canonical else 'unknown'
         lvl={'Complete Genome':'complete_genome','Chromosome':'chromosome','Scaffold':'scaffold','Contig':'contig'}.get(x.get('assembly_level'),'unknown')
         assemblies.append({

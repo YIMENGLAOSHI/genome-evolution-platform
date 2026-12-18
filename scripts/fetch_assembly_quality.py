@@ -275,7 +275,7 @@ def main() -> int:
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-    print(f"\n=== Phase 2c 输出摘要 ===")
+    print("\n=== Phase 2c 输出摘要 ===")
     print(f"  out_dir: {out}")
     print(f"  taxa queried: {len(tids)}")
     print(f"  valid assemblies: {len(valid)}")

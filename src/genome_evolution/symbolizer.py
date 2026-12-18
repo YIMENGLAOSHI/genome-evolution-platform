@@ -1,6 +1,6 @@
 """Locus Symbolizer v2: sequence motif, technical context and biological context stay orthogonal."""
 from __future__ import annotations
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 import hashlib, json
 from typing import Optional
 

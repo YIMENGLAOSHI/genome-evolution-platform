@@ -3,7 +3,7 @@
 | Check | Result | Notes |
 |---|---:|---|
 | Python unit/integration tests | **56 passed** | Local Python 3.13 runtime; deterministic fixtures |
-| JSON Schema Draft 2020-12 meta-validation | **30/30 passed** | Checked with jsonschema 4.26.0 |
+| JSON Schema validation | **31/31 passed** | 30 `*.schema.json` meta-validated with jsonschema 4.26.0 + `SCHEMA_VERSIONS.json` index consistency (each listed schema exists and every schema is listed) |
 | Normalized gene fixtures | 2 records | Validate against assembly-scoped Gene Instance schema |
 | SBS96 | 96 unique classes | Pyrimidine-folded 6 × 16 trinucleotide contexts |
 | Registry backends | JSONL + SQLite WAL | Idempotence, collision checks and SQLite graph querying tested |
@@ -28,11 +28,13 @@
 cd genome-evolution-platform
 python -m venv .venv
 . .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -e ".[test,validation]"
-PYTHONPATH=src python -m pytest -q
-python scripts/validate_release.py
+pip install -r requirements.lock
+make check          # ruff + pytest（56）+ 31 个 schema 文件校验
 PYTHONPATH=src python scripts/build_synthetic_registry.py
 ```
+
+CI（`.github/workflows/ci.yml`）在 Python 3.10 / 3.13 上执行同一组检查；计数口径固定为
+**31 个 schema 文件 / 56 个测试**，README、本文档与 `make check` 输出一致。
 
 ## Important interpretation
 

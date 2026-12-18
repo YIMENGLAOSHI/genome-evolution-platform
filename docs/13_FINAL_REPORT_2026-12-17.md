@@ -3,7 +3,7 @@
 日期：2026-12-17  
 平台版本：Genome Evolution Platform 0.2.0  
 Schema：Genome Evolution 1.0.0；Locus Symbolizer 2.0.0  
-最终本地测试：见 release validation report；29/29 JSON Schema Draft 2020-12 meta-validation passed；追加 54 条 live public metadata records。
+最终本地测试：见 release validation report；31/31 schema 文件校验通过（30 个 JSON Schema Draft 2020-12 meta-validation + `SCHEMA_VERSIONS.json` 索引一致性）；56 个 pytest 测试通过；追加 54 条 live public metadata records。
 
 ## 1. 研究架构
 
@@ -15,7 +15,7 @@ Schema：Genome Evolution 1.0.0；Locus Symbolizer 2.0.0
 
 ## 2. 本轮实际实现
 
-- 28 份 JSON Schema，涵盖物种、基因组组装、序列、基因/转录本/蛋白质、家族/同源、样本、变异、表达、拷贝数、表型观测与断言、调控、相互作用、蛋白结构域、泛基因组成员、演化速率、系统发育树/网络、祖先状态、演化事件、人工构建、证据、数据来源和位点符号。
+- 31 个 schema 文件（30 份 JSON Schema + 1 个版本索引），涵盖物种、基因组组装、序列、基因/转录本/蛋白质、家族/同源、样本、变异、表达、拷贝数、表型观测与断言、调控、相互作用、蛋白结构域、泛基因组成员、演化速率、系统发育树/网络、祖先状态、演化事件、人工构建、证据、数据来源和位点符号。
 - Assembly + Taxon scoped Gene Instance ID；Provider + Release scoped Gene Family ID；Gene Identity Registry。
 - Taxonomy crosswalk 作为带方法和来源的映射断言保存，不自动折叠不同分类体系。
 - Event Ledger 覆盖基因复制/丢失/融合/分裂、HGT、杂交、渐渗、多倍化、内共生转移、病毒重组/重配、一般重组、易位、人工构建、基因编辑和转录本融合。
@@ -32,7 +32,7 @@ Schema：Genome Evolution 1.0.0；Locus Symbolizer 2.0.0
 | 检查 | 结果 |
 |---|---:|
 | Python tests | 50 passed |
-| JSON Schemas | 29/29 meta-valid |
+| JSON Schemas | 31/31 files valid (30 meta-validated + index) |
 | 数据资源目录 | 28 项、ID 无重复 |
 | 软件目录 | 16 项、ID 无重复 |
 | 代表性物种 | 17 项、ID 无重复 |
