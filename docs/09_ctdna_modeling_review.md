@@ -1,5 +1,7 @@
 # 与 ctdna-modeling 的关系和迁移审计
 
+对应 ctdna-modeling main commit: `3fb464f71202bac963b638d925f89b0c07ae0da4`
+
 主仓库：<https://github.com/yimeng2026/ctdna-modeling>。
 
 本轮为它建立的是跨物种身份与证据服务层的桥接，不尝试覆盖癌症主线。建议只向 ctDNA 变异记录补充 `taxon_id`、`assembly_accession`、`sequence_id`、`position_1based`、`reference_context`、`locus_context`、`schema_version` 和 `schema_fingerprint`。

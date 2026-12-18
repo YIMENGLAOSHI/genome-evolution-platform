@@ -61,6 +61,10 @@ P1：Ensembl Compara、Bgee、Monarch、BioGRID、GWAS Catalog v2、Open Targets
 
 `integration/ctdna_modeling/` 定义了保守桥接接口。跨物种同源关系/功能注释只能作为生物学先验或注释，不能代替患者配对 WBC、临床金标准或独立验证。远端 GitHub 仓库没有在本轮被修改；应先通过 GitHub 连接器建立分支/PR，再合并。
 
+## 相关仓库
+
+- [yimeng2026/ctdna-modeling](https://github.com/yimeng2026/ctdna-modeling)：ctDNA 定量可解释性审计主仓。本平台只引用其聚合结论，不复制 `results/phase3` 原始分片。
+
 ## 目录
 
 - `schemas/`：机器可读 JSON Schema
