@@ -91,7 +91,7 @@
     {
       "legacy": "data/p53_panel_2026-12-17_phase2a",
       "status": "absorbed_by_move",
-      "canonical": "results/phase2a_oma_anchors",
+      "canonical": "results/phase2a_oma_anchors/R-2026-12-17.1",
       "release_id": "R-2026-12-17.1",
       "legacy_digest": "sha256:204e2348bbeb57ac6f9821a19b606cbf1372ea64c30117324939b3dbbe506392",
       "canonical_digest": "sha256:204e2348bbeb57ac6f9821a19b606cbf1372ea64c30117324939b3dbbe506392",
@@ -108,12 +108,12 @@
         "orthology_confidence_distribution.json",
         "presence_absence_matrix.json"
       ],
-      "data_root": "",
+      "data_root": "artifacts",
       "pointer": {
         "pointer_version": "gep_release_pointer_v1",
         "legacy_path": "data/p53_panel_2026-12-17_phase2a",
         "status": "legacy_mirror",
-        "canonical": "results/phase2a_oma_anchors",
+        "canonical": "results/phase2a_oma_anchors/R-2026-12-17.1",
         "release_id": "R-2026-12-17.1",
         "phase": "phase2a_oma_anchors",
         "created_utc": "2026-12-18T00:00:00Z",

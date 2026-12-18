@@ -58,6 +58,8 @@ PHASES = {
         "docs": ["docs/15_PHASE2A_OMA_ORTHOLOGY_PANEL.md"],
         "producers": ["scripts/fetch_oma_orthology.py", "scripts/import_phase2a.py"],
         "status": "executed",
+        # M2-G3：按 M1_SPEC §2.2 迁入 results/<phase>/<release_id>/artifacts/
+        "layout": "nested",
         "notes": ["OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发"],
     },
     "phase2b_panel_expansion": {
