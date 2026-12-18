@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """独立复算 Phase 4 可追踪性汇总（与抓取脚本无共享代码）。
 
-读取 `results/phase4_driver_trackability/oma_compact_*.json` 原始同源记录，
+读取 `results/phase4_driver_trackability/R-2026-12-17.1/artifacts/oma_compact_*.json` 原始同源记录，
 **重新实现**一遍计数逻辑，再与 `trackability.csv` / `presence_absence_panel.json` 逐格比对。
 任何不一致写入 `recompute_diff.json` 并退出码 1。
 
@@ -19,7 +19,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-OUT = ROOT / "results" / "phase4_driver_trackability"
+OUT = ROOT / "results" / "phase4_driver_trackability" / "R-2026-12-17.1" / "artifacts"
 
 MODEL_SPECIES = [9606, 10090, 10116, 7955, 8364, 7227, 6239, 559292, 3702]
 
