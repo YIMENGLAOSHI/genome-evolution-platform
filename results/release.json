@@ -15,7 +15,7 @@
     },
     {
       "phase": "phase2a_oma_anchors",
-      "manifest": "phase2a_oma_anchors/run_manifest.json",
+      "manifest": "phase2a_oma_anchors/R-2026-12-17.1/run_manifest.json",
       "manifest_sha256": "1d388a4cd20c8e7b6e40a2323c30eea33a0909d6a7a98b365ce1378701a7ab0f",
       "data_files": 8,
       "data_bytes": 317780
