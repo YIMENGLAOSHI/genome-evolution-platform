@@ -554,7 +554,7 @@ def main() -> int:
     )
 
     # 打印汇总
-    print(f"\n=== Phase 3 输出摘要 ===")
+    print("\n=== Phase 3 输出摘要 ===")
     print(f"  out_dir: {out}")
     print(f"  基因数: {len(GENES)}")
     print(f"  总归一化记录: {len(all_norm)}")

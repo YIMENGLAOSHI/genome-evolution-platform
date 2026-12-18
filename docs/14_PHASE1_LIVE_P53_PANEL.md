@@ -90,7 +90,7 @@
 # L1 依赖 + 验证
 pip install -e ".[test,validation]"
 pytest -q                         # 56 passed
-python scripts/validate_release.py  # 30/30 Draft 2020-12 meta-validation
+python scripts/validate_release.py  # 31 个 schema 文件（30 meta-validation + 索引）
 
 # L2 真实抓取（需外网）
 python scripts/fetch_p53_panel.py --out-dir data/p53_panel_2026-12-17 --overwrite

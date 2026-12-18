@@ -200,7 +200,6 @@ def build_multi_anchor_presence_absence(
         tid = int((sp_prot.get("species") or {}).get("taxon_id", 0))
         canonical = sp_prot.get("canonicalid") or ""
         og = sp_prot.get("oma_group")
-        acc = ANCHORS[label]
         if tid not in rows:
             rows[tid] = {
                 "taxon_id": tid,
@@ -362,7 +361,6 @@ def main() -> int:
 
         # SELF protein
         prot, pbody, purl, pstatus = fetch_oma_protein(acc)
-        psha = sha256_bytes(pbody)
         self_proteins[label] = prot
         (out / f"oma_protein_{acc}.json").write_text(pbody.decode("utf-8"), encoding="utf-8")
         print(f"  self protein: canonicalid={prot.get('canonicalid')} grp={prot.get('oma_group')} hog={prot.get('oma_hog_id')}")
@@ -446,7 +444,7 @@ def main() -> int:
     )
 
     # --- 打印摘要 ---
-    print(f"\n=== Phase 2b 输出摘要 ===")
+    print("\n=== Phase 2b 输出摘要 ===")
     print(f"  out_dir: {out}")
     print(f"  三锚点合并归一化: {len(all_norm)} 条")
     for label in anchor_labels:
@@ -455,7 +453,7 @@ def main() -> int:
         print(f"  {label} ({ANCHORS[label]}): {len(orths)} orthologs / {len(tids)} taxa")
     print(f"  三锚点物种三者交集: {consistency.get('three_way_intersection_count')}")
     print(f"  扩展 rel_type 出现值: {sorted(total_rel.keys())}")
-    print(f"  Phase 1 面板 presence-absence（多锚点）:")
+    print("  Phase 1 面板 presence-absence（多锚点）:")
     for tid in sorted(target_tids):
         anchors_present = []
         for label in anchor_labels:

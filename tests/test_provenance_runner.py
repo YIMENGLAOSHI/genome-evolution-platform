@@ -1,5 +1,4 @@
 import json, sys
-from pathlib import Path
 from genome_evolution.workflows.provenance_runner import run_external_tool
 
 def test_tool_runner_records_command_and_input_hash(tmp_path):

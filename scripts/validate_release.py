@@ -39,4 +39,18 @@ for rel in ("catalogs/data_sources.csv", "catalogs/software.csv", "config/repres
 
 if errors:
     print("FAIL\n"+"\n".join(errors)); raise SystemExit(1)
-print(f"PASS: {len(schemas)} JSON Schemas; {schema_mode}; gene fixtures normalize")
+
+# Canonical schema count = 31 files: 30 *.schema.json (meta-validated) + SCHEMA_VERSIONS.json (index).
+# The index must list exactly the schemas on disk, with matching versions.
+version_index = ROOT/"schemas/SCHEMA_VERSIONS.json"
+records = json.loads(version_index.read_text(encoding="utf-8")).get("records", [])
+listed = set(records)
+on_disk = set(loaded)
+for name in sorted(on_disk - listed):
+    errors.append(f"SCHEMA_VERSIONS.json missing entry for {name}")
+for name in sorted(listed - on_disk):
+    errors.append(f"SCHEMA_VERSIONS.json lists absent schema {name}")
+if errors:
+    print("FAIL\n"+"\n".join(errors)); raise SystemExit(1)
+print(f"PASS: {len(schemas)+1} schema files ({len(schemas)} meta-validated + 1 version index); "
+      f"{schema_mode}; gene fixtures normalize")

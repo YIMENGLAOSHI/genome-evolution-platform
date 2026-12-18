@@ -4,7 +4,6 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from genome_evolution.ingestion.normalize import normalize_gene_record
 from genome_evolution.registry import RegistryStore, EventLedger
-from genome_evolution.models.events import assess_event
 out=ROOT/"results/synthetic_demo"
 if out.exists(): shutil.rmtree(out)
 store=RegistryStore(out)

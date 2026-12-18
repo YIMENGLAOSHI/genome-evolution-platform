@@ -29,6 +29,7 @@
     "protein.schema.json",
     "protein_domain_observation.schema.json",
     "provenance.schema.json",
+    "protein_metadata_observation.schema.json",
     "reticulation_edge.schema.json",
     "sequence_record.schema.json",
     "taxon.schema.json",

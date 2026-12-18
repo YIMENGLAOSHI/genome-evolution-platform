@@ -120,7 +120,7 @@
 
 ```bash
 # Phase 1 基线
-python3 scripts/validate_release.py    # 30/30 meta-validation
+python3 scripts/validate_release.py    # 31 个 schema 文件（30 meta-validation + 索引）
 python3 -m pytest -q                    # 56 passed
 python3 scripts/import_p53_panel.py     # 幂等
 

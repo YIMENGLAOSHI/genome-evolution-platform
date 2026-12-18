@@ -21,7 +21,7 @@
 """
 from __future__ import annotations
 import argparse, csv, hashlib, json, sys, urllib.request, urllib.parse
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -374,7 +374,6 @@ def main() -> int:
     #   - 额外抓 anchor 自身 protein（OMA orthologs 不返回它）
     anchor_protein, anchor_body, anchor_url, anchor_status = fetch_oma_protein(anchor)
     response_sha256 = sha256_bytes(body)
-    anchor_sha256 = sha256_bytes(anchor_body)
     anchor_taxon_id = int(anchor_protein.get("species", {}).get("taxon_id", 0))
     if not anchor_taxon_id:
         anchor_taxon_id = 9606  # fallback for P04637
@@ -423,7 +422,7 @@ def main() -> int:
     }
     (out / "harvest_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print(f"\n=== Phase 2a 输出 ===")
+    print("\n=== Phase 2a 输出 ===")
     print(f"  out_dir: {out}")
     print(f"  raw entries: {len(raw_list)}")
     print(f"  normalized records: {len(normalized)}")
