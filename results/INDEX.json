@@ -73,11 +73,11 @@
       "phase": "phase4_driver_trackability",
       "status": "active",
       "data_date": "2026-12-17",
-      "layout": "flat",
-      "path": "results/phase4_driver_trackability",
-      "release_json": "results/phase4_driver_trackability/release.json",
-      "checksums": "results/phase4_driver_trackability/checksums.sha256",
-      "digest": "sha256:3761381ef03cd3bfcdcd4e268c1c4ac923533dcfc77a56fde63868797f7afa5f",
+      "layout": "release_id_subdir",
+      "path": "results/phase4_driver_trackability/R-2026-12-17.1",
+      "release_json": "results/phase4_driver_trackability/R-2026-12-17.1/release.json",
+      "checksums": "results/phase4_driver_trackability/R-2026-12-17.1/checksums.sha256",
+      "digest": "sha256:9ba24ffc91f0cd03a7ddc5b24a205fc7266800ba276a93e974378072ac98114a",
       "data_files": 88,
       "data_bytes": 5264129
     }

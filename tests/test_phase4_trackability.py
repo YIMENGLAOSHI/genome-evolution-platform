@@ -11,7 +11,7 @@ import sys
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-OUT = ROOT / "results" / "phase4_driver_trackability"
+OUT = ROOT / "results" / "phase4_driver_trackability" / "R-2026-12-17.1" / "artifacts"
 
 pytestmark = pytest.mark.skipif(
     not (OUT / "trackability.csv").is_file(),
