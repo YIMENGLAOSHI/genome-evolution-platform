@@ -37,12 +37,19 @@
       "manifest_sha256": "d394e56fc89c72f5e15e9e66bc7423edce8f4cedf7018f91b987dfa98918aabc",
       "data_files": 27,
       "data_bytes": 11330771
+    },
+    {
+      "phase": "phase4_driver_trackability",
+      "manifest": "phase4_driver_trackability/run_manifest.json",
+      "manifest_sha256": "654487143a53ece1487c9e8b1debdd77dbf8f2655642c73d06293015aadeae6b",
+      "data_files": 88,
+      "data_bytes": 5264129
     }
   ],
   "totals": {
-    "phases": 5,
-    "data_files": 70,
-    "data_bytes": 12660524
+    "phases": 6,
+    "data_files": 158,
+    "data_bytes": 17924653
   },
   "verify": "python3 scripts/build_results_release.py --check"
 }

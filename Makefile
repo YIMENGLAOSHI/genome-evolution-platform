@@ -1,4 +1,4 @@
-.PHONY: test schemas lint results results-check validate catalog check demo compile manifest clean
+.PHONY: test schemas lint results results-check panel panel-check validate catalog check demo compile manifest clean
 
 test:
 	PYTHONPATH=src python -m pytest -q
@@ -19,6 +19,13 @@ results:
 # 只校验 results/ 清单与磁盘一致（CI 用）
 results-check:
 	python scripts/build_results_release.py --check
+
+# Phase 4 面板：需要网络（UniProt + OMA）；已有 compact 数据则自动复用
+panel:
+	python scripts/fetch_driver_panel.py
+
+panel-check:
+	python scripts/recompute_trackability.py --check
 
 catalog:
 	python scripts/validate_catalogs.py

@@ -77,7 +77,7 @@ P1：Ensembl Compara、Bgee、Monarch、BioGRID、GWAS Catalog v2、Open Targets
 - `src/genome_evolution/`：可运行核心代码
 - `tests/`：回归测试
 - `examples/`：明确标记的合成样例
-- `results/`：Phase 1–3 实算产物，按 phase 分目录 + `run_manifest.json`，汇总在 `release.json`（`make results` / `make results-check`）
+- `results/`：Phase 1–4 实算产物，按 phase 分目录 + `run_manifest.json`，汇总在 `release.json`（`make results` / `make results-check`）
 - `data/`：仅存输入与种子（live harvest、registry seed）；Phase 结果已迁往 `results/`，旧路径映射见 `data/README.md`
 - `config/`：数据源、软件、代表物种和基准面板目录
 - `docs/`：身份规则、事件证据、symbolizer、数据接入、验证、路线图、前沿文献

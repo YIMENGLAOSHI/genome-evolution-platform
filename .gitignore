@@ -25,6 +25,9 @@ results/*
 !results/phase*/
 results/phase*/*
 !results/phase*/run_manifest.json
+# Phase 4 面板：紧凑同源记录与汇总需要入库
+!results/phase4_driver_trackability/
+!results/phase4_driver_trackability/**
 .DS_Store
 Thumbs.db
 external/
