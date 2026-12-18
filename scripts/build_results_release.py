@@ -111,6 +111,16 @@ DATA_DATE = "2026-12-17"
 PUBLISHED_AT = "2026-12-18T00:00:00Z"
 LEGACY_REF = "d02294b"
 
+# M1_SPEC §2.4 的 RELEASE_POINTER.json 语义并入 LEGACY_MAP（取舍见 M1_DEVIATIONS §12）。
+POINTER_VERSION = "gep_release_pointer_v1"
+POINTER_DIGEST_RECIPE = (
+    "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json"
+)
+READ_ONLY_AFTER = PUBLISHED_AT[:10]
+POINTER_NOTE = "此后新工作只写 canonical；本目录仅作历史镜像"
+# 同一批 run 记录既服务 phase1，也服务 phase2a 的历史追溯（spec §2.4 的双目标写法）。
+POINTER_SECONDARY = {"data/p53_panel_runs": "results/phase2a_oma_anchors"}
+
 
 def is_nested(phase: str) -> bool:
     """该相位是否采用 `results/<phase>/<release_id>/` 布局（M1_SPEC §2.2）。"""
@@ -376,6 +386,33 @@ def schema_binding() -> dict:
     }
 
 
+def pointer_block(entry: dict, relation: dict) -> dict:
+    """把 §2.4 的 RELEASE_POINTER.json 字段并入条目（不再落地独立指针文件）。"""
+    block = {
+        "pointer_version": POINTER_VERSION,
+        "legacy_path": entry["legacy"],
+        "status": "legacy_mirror",
+        "canonical": entry["canonical"],
+        "release_id": entry["release_id"],
+        "phase": relation.get("phase"),
+        "created_utc": PUBLISHED_AT,
+        "legacy_digest": entry["legacy_digest"],
+        "canonical_digest": entry["canonical_digest"],
+        "content_match": entry["content_match"],
+        "digest_recipe": POINTER_DIGEST_RECIPE,
+        "read_only_after": READ_ONLY_AFTER,
+        "note": POINTER_NOTE,
+    }
+    if entry["legacy"] in POINTER_SECONDARY:
+        block["canonical_also"] = POINTER_SECONDARY[entry["legacy"]]
+        block["note"] = f"{POINTER_NOTE}；同一批 run 记录也服务 phase2a 的历史追溯"
+    if entry["canonical"] is None:
+        block["note"] = (
+            "未迁移：路径仍被 tests/scripts 引用（spec §2.3 M5），M2 切换后再指向 canonical"
+        )
+    return block
+
+
 def legacy_entries() -> list[dict]:
     entries = []
     for legacy, names in LEGACY_FILES.items():
@@ -418,6 +455,8 @@ def legacy_entries() -> list[dict]:
             entry["data_root"] = data_root_rel(relation["phase"])
         if relation.get("note"):
             entry["note"] = relation["note"]
+        if relation["status"] != "not_a_release":
+            entry["pointer"] = pointer_block(entry, relation)
         entries.append(entry)
     return entries
 
@@ -617,10 +656,23 @@ def build() -> tuple[dict, dict, dict, dict]:
         "releases": index_entries,
     }
     legacy_map = {
-        "map_version": "gep_legacy_map_v1",
+        "map_version": "gep_legacy_map_v2",
         "legacy_ref": LEGACY_REF,
         "data_date": DATA_DATE,
         "release_id": RELEASE_ID,
+        "pointer_semantics": {
+            "absorbed_from": "M1_SPEC §2.4 RELEASE_POINTER.json",
+            "pointer_version": POINTER_VERSION,
+            "location": "results/LEGACY_MAP.json#/entries/*/pointer",
+            "entry_count": sum(1 for e in legacy if "pointer" in e),
+            "digest_recipe": POINTER_DIGEST_RECIPE,
+            "created_utc": PUBLISHED_AT,
+            "read_only_after": READ_ONLY_AFTER,
+            "note": (
+                "旧相位目录在 PR #2 已 git mv 移除，工作树里没有可落地指针文件的位置；"
+                "指针语义改由本表承载，读 entries[].pointer 等价于读旧目录的 RELEASE_POINTER.json"
+            ),
+        },
         "entries": legacy,
     }
     return manifests, releases, release, {"index": index, "legacy_map": legacy_map}
