@@ -85,7 +85,7 @@
     }
   ],
   "notes": [
-    "provenance 运行目录在 runs/（run_manifest 由 run_tool.py 生成）"
+    "provenance 运行目录在 artifacts/runs/（run_manifest 由 run_tool.py 生成）"
   ],
   "rebuild": "python3 scripts/build_results_release.py --check"
 }
