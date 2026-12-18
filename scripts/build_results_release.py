@@ -67,6 +67,8 @@ PHASES = {
         "docs": ["docs/16_PHASE2B_MULTI_ANCHOR_PANEL.md"],
         "producers": ["scripts/fetch_phase2b_multi_anchor.py"],
         "status": "executed",
+        # M2-G4：按 M1_SPEC §2.2 迁入 results/<phase>/<release_id>/artifacts/
+        "layout": "nested",
         "notes": ["OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发"],
     },
     "phase2c_assembly_quality": {

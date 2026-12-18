@@ -128,7 +128,7 @@
     {
       "legacy": "data/p53_panel_2026-12-17_phase2b",
       "status": "absorbed_by_move",
-      "canonical": "results/phase2b_panel_expansion",
+      "canonical": "results/phase2b_panel_expansion/R-2026-12-17.1",
       "release_id": "R-2026-12-17.1",
       "legacy_digest": "sha256:be04c0995b55804b98259e7c02542769ea011a0cb9fac3847bcf4995a3eaaaa4",
       "canonical_digest": "sha256:be04c0995b55804b98259e7c02542769ea011a0cb9fac3847bcf4995a3eaaaa4",
@@ -148,12 +148,12 @@
         "presence_absence_matrix.json",
         "rel_type_complete_distribution.json"
       ],
-      "data_root": "",
+      "data_root": "artifacts",
       "pointer": {
         "pointer_version": "gep_release_pointer_v1",
         "legacy_path": "data/p53_panel_2026-12-17_phase2b",
         "status": "legacy_mirror",
-        "canonical": "results/phase2b_panel_expansion",
+        "canonical": "results/phase2b_panel_expansion/R-2026-12-17.1",
         "release_id": "R-2026-12-17.1",
         "phase": "phase2b_panel_expansion",
         "created_utc": "2026-12-18T00:00:00Z",

@@ -22,7 +22,7 @@
     },
     {
       "phase": "phase2b_panel_expansion",
-      "manifest": "phase2b_panel_expansion/run_manifest.json",
+      "manifest": "phase2b_panel_expansion/R-2026-12-17.1/run_manifest.json",
       "manifest_sha256": "b66dfe79408f348fad26f8f844d6928fadfcf1b808c10c015a558b88ffa7ccd3",
       "data_files": 11,
       "data_bytes": 938707
