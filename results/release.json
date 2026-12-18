@@ -29,7 +29,7 @@
     },
     {
       "phase": "phase2c_assembly_quality",
-      "manifest": "phase2c_assembly_quality/run_manifest.json",
+      "manifest": "phase2c_assembly_quality/R-2026-12-17.1/run_manifest.json",
       "manifest_sha256": "7a40c2fd176358442c034edd4e58cd9092184a5b5d439a6eb5ecbc58b1ee01e2",
       "data_files": 10,
       "data_bytes": 50715

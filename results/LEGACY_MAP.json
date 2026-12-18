@@ -168,7 +168,7 @@
     {
       "legacy": "data/assembly_quality_2026-12-17",
       "status": "absorbed_by_move",
-      "canonical": "results/phase2c_assembly_quality",
+      "canonical": "results/phase2c_assembly_quality/R-2026-12-17.1",
       "release_id": "R-2026-12-17.1",
       "legacy_digest": "sha256:5fc3f2bedeef6c675d2df53ac96712da70a85422b792d8e3c6bb6f0628f274bc",
       "canonical_digest": "sha256:5fc3f2bedeef6c675d2df53ac96712da70a85422b792d8e3c6bb6f0628f274bc",
@@ -187,12 +187,12 @@
         "assembly_quality_summary.json",
         "harvest_manifest.json"
       ],
-      "data_root": "",
+      "data_root": "artifacts",
       "pointer": {
         "pointer_version": "gep_release_pointer_v1",
         "legacy_path": "data/assembly_quality_2026-12-17",
         "status": "legacy_mirror",
-        "canonical": "results/phase2c_assembly_quality",
+        "canonical": "results/phase2c_assembly_quality/R-2026-12-17.1",
         "release_id": "R-2026-12-17.1",
         "phase": "phase2c_assembly_quality",
         "created_utc": "2026-12-18T00:00:00Z",

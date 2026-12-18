@@ -14,7 +14,7 @@ Phase 1–3 的抓取/分析产物已从 `data/` **移动**（`git mv`，内容�
 | `data/p53_panel_runs/` | `results/phase1_p53_panel/R-2026-12-17.1/artifacts/runs/` |
 | `data/p53_panel_2026-12-17_phase2a/` | `results/phase2a_oma_anchors/R-2026-12-17.1/artifacts/` |
 | `data/p53_panel_2026-12-17_phase2b/` | `results/phase2b_panel_expansion/R-2026-12-17.1/artifacts/` |
-| `data/assembly_quality_2026-12-17/` | `results/phase2c_assembly_quality/` |
+| `data/assembly_quality_2026-12-17/` | `results/phase2c_assembly_quality/R-2026-12-17.1/artifacts/` |
 | `data/ctdna_gene_panel_2026-12-17_phase3/` | `results/phase3_ctdna_panel/R-2026-12-17.1/artifacts/` |
 
 仍留在 `data/` 的是**输入/种子**而非 phase 结果：

@@ -120,7 +120,9 @@ M2 第一组（发布管线）起按 §2.2 恢复嵌套布局，逐相位推进�
   `results/phase2a_oma_anchors/R-2026-12-17.1/artifacts/`，字节未变。
 - **phase2b_panel_expansion 已完成（M2-G4）**：11 个数据文件 `git mv` 迁入
   `results/phase2b_panel_expansion/R-2026-12-17.1/artifacts/`，字节未变。
-- **其余 2 个相位暂留扁平**（phase2c / phase4）：`release.json.compat.layout` 与
+- **phase2c_assembly_quality 已完成（M2-G5）**：10 个数据文件 `git mv` 迁入
+  `results/phase2c_assembly_quality/R-2026-12-17.1/artifacts/`，字节未变。
+- **其余 1 个相位暂留扁平**（phase4）：`release.json.compat.layout` 与
   `results/INDEX.json.releases[].layout` 逐条标注 `flat` / `release_id_subdir`，不伪装成已迁移。
 - **digest 口径**：嵌套相位的 `canonical_digest` 以 `artifacts/` 为根复算（`LEGACY_MAP.entries[].data_root`
   显式声明该后缀），因此与 legacy 目录的 `legacy_digest` 仍逐条相等。

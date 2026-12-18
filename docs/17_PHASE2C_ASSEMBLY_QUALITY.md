@@ -91,6 +91,6 @@ NCBI esearch 返回的 assembly 可能很多（人有 3245 个），需要选代
 
 | 产物 | 路径 |
 |---|---|
-| per-taxon raw JSON | `results/phase2c_assembly_quality/assembly_{tid}.json` |
-| 汇总 + 分布 | `results/phase2c_assembly_quality/assembly_quality_summary.json` |
-| harvest_manifest provenance | `results/phase2c_assembly_quality/harvest_manifest.json` |
+| per-taxon raw JSON | `results/phase2c_assembly_quality/R-2026-12-17.1/artifacts/assembly_{tid}.json` |
+| 汇总 + 分布 | `results/phase2c_assembly_quality/R-2026-12-17.1/artifacts/assembly_quality_summary.json` |
+| harvest_manifest provenance | `results/phase2c_assembly_quality/R-2026-12-17.1/artifacts/harvest_manifest.json` |
