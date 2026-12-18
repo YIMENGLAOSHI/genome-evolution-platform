@@ -6,12 +6,28 @@ test:
 lint:
 	ruff check src tests scripts integration
 
+format-check:
+	ruff format --check src tests scripts integration
+
 schemas:
 	python scripts/validate_release.py
 	python scripts/validate_catalogs.py
+	python scripts/sync_doc_versions.py --check
 
-# 兼容旧名：validate = schemas
-validate: schemas
+docs-check:
+	python scripts/sync_doc_versions.py --check
+
+schema-gate:
+	python scripts/schema_gate.py --strict
+
+# 兼容旧名：validate = 完整验收链（G1 + 文档单源 + lint/format + 测试 + 清单 + release 复算）
+validate: schema-gate docs-check lint format-check test schemas results-check release-verify
+
+release-verify:
+	@for f in results/phase*/release.json; do \
+		python scripts/validate_release.py --release "$$(dirname $$f)" --verify-only || exit 1; \
+	done
+	python scripts/migrate_phase_dirs.py --verify
 
 results:
 	python scripts/build_results_release.py
@@ -30,8 +46,8 @@ panel-check:
 catalog:
 	python scripts/validate_catalogs.py
 
-# 一条命令跑齐 CI 三项：lint + pytest + schema
-check: lint test schemas results-check
+# 一条命令跑齐 CI：G1 + 文档 + lint/format + pytest + 清单 + release 复算
+check: validate
 
 demo:
 	PYTHONPATH=src python scripts/build_synthetic_registry.py

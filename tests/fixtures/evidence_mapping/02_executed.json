@@ -1,0 +1,20 @@
+{
+  "evidence_id": "EV-RUN-FETCH-P53",
+  "evidence_type": "tool_run",
+  "source_uri": "https://github.com/yimeng2026/genome-evolution-platform/tree/main/results/phase1_p53_panel/runs",
+  "method": "scripts/fetch_p53_panel.py 成功执行（exit 0，21.96s），留下 stdout/stderr 与 run_manifest",
+  "date_accessed": "2026-12-17",
+  "claim_scope": "data_retrieval_executed",
+  "level": "computed",
+  "provenance_origin": "local_run",
+  "verification_flags": {
+    "gate_passed": false,
+    "numerically_reproduced": false,
+    "externally_validated": false
+  },
+  "consumer_level_hint": "executed",
+  "evidence_status": "supported",
+  "independence_group": "run_01_fetch",
+  "not_valid_for": ["biological_validation"],
+  "notes": "命中 executed 分支：toolrun:c649cf85…；只证明跑过，不代表数据正确。"
+}

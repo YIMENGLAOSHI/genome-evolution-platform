@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/genome-evolution/schemas/phenotype_observation.schema.json",
+  "$id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/phenotype_observation.schema.json",
   "title": "Observed phenotype value in biological context",
   "type": "object",
   "additionalProperties": false,

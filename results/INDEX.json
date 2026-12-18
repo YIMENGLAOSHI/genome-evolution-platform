@@ -1,0 +1,79 @@
+{
+  "index_version": "gep_results_index_v1",
+  "updated_at": "2026-12-18T00:00:00Z",
+  "release_id": "R-2026-12-17.1",
+  "releases": [
+    {
+      "release_id": "R-2026-12-17.1",
+      "phase": "phase1_p53_panel",
+      "status": "active",
+      "data_date": "2026-12-17",
+      "path": "results/phase1_p53_panel",
+      "release_json": "results/phase1_p53_panel/release.json",
+      "checksums": "results/phase1_p53_panel/checksums.sha256",
+      "digest": "sha256:93d9f1d95d4d81fe5d20a6a4b41bf29c0d0ce6142ec47fa228f3e613103c3eee",
+      "data_files": 14,
+      "data_bytes": 22551
+    },
+    {
+      "release_id": "R-2026-12-17.1",
+      "phase": "phase2a_oma_anchors",
+      "status": "active",
+      "data_date": "2026-12-17",
+      "path": "results/phase2a_oma_anchors",
+      "release_json": "results/phase2a_oma_anchors/release.json",
+      "checksums": "results/phase2a_oma_anchors/checksums.sha256",
+      "digest": "sha256:0331666589cb6a35eff6f09073df2ffdd3c8877953df4fdacad438f44c6c70a5",
+      "data_files": 8,
+      "data_bytes": 317780
+    },
+    {
+      "release_id": "R-2026-12-17.1",
+      "phase": "phase2b_panel_expansion",
+      "status": "active",
+      "data_date": "2026-12-17",
+      "path": "results/phase2b_panel_expansion",
+      "release_json": "results/phase2b_panel_expansion/release.json",
+      "checksums": "results/phase2b_panel_expansion/checksums.sha256",
+      "digest": "sha256:b4ae87a0b7443e6c3e6956266b8458e18d352acb9d65c1327334864bb6816b7d",
+      "data_files": 11,
+      "data_bytes": 938707
+    },
+    {
+      "release_id": "R-2026-12-17.1",
+      "phase": "phase2c_assembly_quality",
+      "status": "active",
+      "data_date": "2026-12-17",
+      "path": "results/phase2c_assembly_quality",
+      "release_json": "results/phase2c_assembly_quality/release.json",
+      "checksums": "results/phase2c_assembly_quality/checksums.sha256",
+      "digest": "sha256:266706deeeaa48592d46abf4f9e1c94c56df1c617c192ff55059d4f682eba7dd",
+      "data_files": 10,
+      "data_bytes": 50715
+    },
+    {
+      "release_id": "R-2026-12-17.1",
+      "phase": "phase3_ctdna_panel",
+      "status": "active",
+      "data_date": "2026-12-17",
+      "path": "results/phase3_ctdna_panel",
+      "release_json": "results/phase3_ctdna_panel/release.json",
+      "checksums": "results/phase3_ctdna_panel/checksums.sha256",
+      "digest": "sha256:2674d6dd22f448842603b0b9829ed8eafa75d3b3a18b7fef7570b8183d7b8daa",
+      "data_files": 27,
+      "data_bytes": 11330771
+    },
+    {
+      "release_id": "R-2026-12-17.1",
+      "phase": "phase4_driver_trackability",
+      "status": "active",
+      "data_date": "2026-12-17",
+      "path": "results/phase4_driver_trackability",
+      "release_json": "results/phase4_driver_trackability/release.json",
+      "checksums": "results/phase4_driver_trackability/checksums.sha256",
+      "digest": "sha256:3761381ef03cd3bfcdcd4e268c1c4ac923533dcfc77a56fde63868797f7afa5f",
+      "data_files": 88,
+      "data_bytes": 5264129
+    }
+  ]
+}

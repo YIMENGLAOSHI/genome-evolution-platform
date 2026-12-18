@@ -15,6 +15,7 @@ dependencies = []
 [project.optional-dependencies]
 test = ["pytest>=7"]
 validation = ["jsonschema>=4.21"]
+dev = ["ruff==0.17.6"]
 
 [project.scripts]
 gep = "genome_evolution.cli:main"
@@ -25,12 +26,13 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+addopts = ["--strict-markers"]
 
 [tool.ruff]
 target-version = "py310"
 line-length = 100
-exclude = ["archives", ".venv", "build"]
+extend-exclude = ["archives", "data", "conversation_archive", "docs/delivery_2026-12-17"]
 
 [tool.ruff.lint]
-# 起步阶段只挡住语法级错误与未定义名/未使用导入；不引入风格类规则以免淹没真实问题。
-select = ["E9", "F"]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = []

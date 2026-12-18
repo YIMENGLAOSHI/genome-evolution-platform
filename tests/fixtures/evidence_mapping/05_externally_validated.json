@@ -1,0 +1,21 @@
+{
+  "evidence_id": "EV-EXTERNAL-HYPOTHETICAL",
+  "evidence_type": "external_validation",
+  "source_uri": "https://example.org/external-validation/not-yet-available",
+  "method": "假想的第三方独立验证；本仓当前没有任何此类记录",
+  "date_accessed": "2026-12-17",
+  "claim_scope": "externally_validated_claim",
+  "level": "externally_validated",
+  "provenance_origin": "upstream_provider",
+  "verification_flags": {
+    "gate_passed": true,
+    "numerically_reproduced": true,
+    "externally_validated": true
+  },
+  "flag_evidence_ref": ["external:placeholder"],
+  "grade_cap": "computed",
+  "evidence_status": "candidate",
+  "independence_group": "external_pending",
+  "not_valid_for": ["clinical_interpretation"],
+  "notes": "命中 externally_validated 分支；故意设置 grade_cap=computed，用于验证导出必须被 HINT_OVER_CAP 拒绝。"
+}

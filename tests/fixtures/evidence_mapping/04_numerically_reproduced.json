@@ -1,0 +1,22 @@
+{
+  "evidence_id": "EV-OMA-TP53-GROUP",
+  "evidence_type": "orthology_assertion",
+  "source_uri": "https://omabrowser.org/api/protein/P04637/orthologs/",
+  "method": "OMA precomputed orthology；response_sha256 在 phase2a/2b/3 三次独立脚本中一致",
+  "date_accessed": "2026-12-17",
+  "claim_scope": "provider_asserted_orthology",
+  "level": "independently_reproduced",
+  "provenance_origin": "upstream_provider",
+  "verification_flags": {
+    "gate_passed": true,
+    "numerically_reproduced": true,
+    "externally_validated": false
+  },
+  "consumer_level_hint": "numerically_reproduced",
+  "flag_evidence_ref": ["run:phase2a", "run:phase2b", "run:phase3"],
+  "grade_cap": "independently_reproduced",
+  "evidence_status": "supported",
+  "independence_group": "oma_api",
+  "not_valid_for": ["functional_conservation", "clinical_interpretation"],
+  "notes": "命中 numerically_reproduced 分支：OMA 对 P04637 返回 oma_group=1458663、HOG F0782425.2c.7a、157 orthologs/144 taxa。"
+}

@@ -1,4 +1,5 @@
 """Phase 4 驱动基因面板：覆盖率与独立复算一致性（无网络）。"""
+
 from __future__ import annotations
 
 import csv
@@ -21,7 +22,9 @@ pytestmark = pytest.mark.skipif(
 def test_recompute_matches_summary():
     proc = subprocess.run(
         [sys.executable, "scripts/recompute_trackability.py", "--check"],
-        cwd=ROOT, capture_output=True, text=True,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
     report = json.loads((OUT / "recompute_diff.json").read_text(encoding="utf-8"))
@@ -48,5 +51,5 @@ def test_matrix_dimensions():
         genes = {r["gene"] for r in csv.DictReader(fh)}
     species = matrix["model_species"]
     assert len(species) == 9
-    for tid, block in matrix["matrix"].items():
+    for _tid, block in matrix["matrix"].items():
         assert set(block["genes"]) == genes

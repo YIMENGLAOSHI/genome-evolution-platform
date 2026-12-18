@@ -5,13 +5,19 @@
   record_id 命名空间前缀保持一致（NCBI_TAXON 用于分类学，UniProtKB 用于蛋白），
   避免跨批次冲突。幂等：相同 record_id + 相同 payload 不重复插入。
 """
+
 from __future__ import annotations
-import argparse, hashlib, json, sys
+
+import argparse
+import hashlib
+import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from genome_evolution.registry.sqlite_store import SQLiteRegistryStore
+from genome_evolution.registry.sqlite_store import SQLiteRegistryStore  # noqa: E402
 
 
 def sha256_file(p: Path) -> str:
@@ -131,5 +137,7 @@ def main() -> int:
 
     print(json.dumps(summary, ensure_ascii=False))
     return 0
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

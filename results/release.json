@@ -1,7 +1,10 @@
 {
   "release": "results-v1",
-  "layout": "results/<phase>/<data> + run_manifest.json; 汇总见 results/release.json",
+  "release_id": "R-2026-12-17.1",
+  "layout": "results/<phase>/<data> + run_manifest.json + release.json; 汇总见 results/release.json",
   "data_policy": "只放公开可再分发或本仓自产的聚合结果；受控/患者级数据不入库（见 NOTICE 与 ctdna-modeling DATA_POLICY）",
+  "index": "results/INDEX.json",
+  "legacy_map": "results/LEGACY_MAP.json",
   "phases": [
     {
       "phase": "phase1_p53_panel",

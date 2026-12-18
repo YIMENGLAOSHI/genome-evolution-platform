@@ -27,8 +27,14 @@ Phase 2a 只用 TP53 (P04637) 单锚点；Phase 2b 加 TP63 (Q9H3D4) 和 TP73 (O
     rel_type_complete_distribution.json    扩展 rel_type (含 m:1/m:n) 分布
     harvest_manifest.json                 provenance
 """
+
 from __future__ import annotations
-import argparse, hashlib, json, sys, urllib.request
+
+import argparse
+import hashlib
+import json
+import sys
+import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -123,9 +129,15 @@ def fetch_oma_protein(acc: str) -> tuple[dict, bytes, str, int]:
     return json.loads(body), body, url, status
 
 
-def normalize_ortholog(raw: dict, anchor_label: str, anchor_acc: str,
-                       response_sha256: str, source_url: str,
-                       status: int, retrieved_at: str) -> dict:
+def normalize_ortholog(
+    raw: dict,
+    anchor_label: str,
+    anchor_acc: str,
+    response_sha256: str,
+    source_url: str,
+    status: int,
+    retrieved_at: str,
+) -> dict:
     sp = raw.get("species", {}) or {}
     tid = int(sp.get("taxon_id", 0))
     acc = raw.get("canonicalid") or ""
@@ -166,7 +178,7 @@ def normalize_ortholog(raw: dict, anchor_label: str, anchor_acc: str,
 def build_multi_anchor_presence_absence(
     all_norm: list[dict],
     anchor_labels: list[str],
-    self_proteins: dict[str, dict],   # label → OMA protein 端点返回值
+    self_proteins: dict[str, dict],  # label → OMA protein 端点返回值
     target_tids: set[int],
 ) -> dict:
     """行 = 所有 orthologs 出现过的 taxon_id ∪ target_tids；
@@ -268,14 +280,19 @@ def build_group_consistency(
             "species": sp.get("species"),
             "taxon_id": sp.get("taxon_id"),
             "distance_from_self": 0.0,
-            "note": "SELF: oma_group 和 oma_hog_id 来自 anchor protein 端点（orthologs 端点不返回锚点自身）",
+            "note": "SELF: oma_group 和 oma_hog_id 来自 anchor protein 端点"
+            "（orthologs 端点不返回锚点自身）",
         }
 
     # 每个锚点的 ortholog 里出现过的 oma_group 分布
     for label, orths in orthologs_by_label.items():
         groups = Counter(r.get("oma_group") for r in orths if r.get("oma_group"))
         hogs = Counter(r.get("oma_hog_id") for r in orths if r.get("oma_hog_id"))
-        tids = {(r.get("species") or {}).get("taxon_id") for r in orths if (r.get("species") or {}).get("taxon_id")}
+        tids = {
+            (r.get("species") or {}).get("taxon_id")
+            for r in orths
+            if (r.get("species") or {}).get("taxon_id")
+        }
         out["anchor_unique_oma_groups"][label] = {
             "top_3_oma_groups": groups.most_common(3),
             "top_3_hogs": hogs.most_common(3),
@@ -293,7 +310,7 @@ def build_group_consistency(
         species_per_label[label] = tids
 
     for i, l1 in enumerate(labels):
-        for l2 in labels[i+1:]:
+        for l2 in labels[i + 1 :]:
             inter = species_per_label[l1] & species_per_label[l2]
             only1 = species_per_label[l1] - species_per_label[l2]
             only2 = species_per_label[l2] - species_per_label[l1]
@@ -304,7 +321,9 @@ def build_group_consistency(
                 "total_unique_union": len(species_per_label[l1] | species_per_label[l2]),
             }
 
-    all3 = species_per_label[labels[0]] & species_per_label[labels[1]] & species_per_label[labels[2]]
+    all3 = (
+        species_per_label[labels[0]] & species_per_label[labels[1]] & species_per_label[labels[2]]
+    )
     out["three_way_intersection_count"] = len(all3)
     out["all_labels"] = labels
 
@@ -326,8 +345,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out-dir", default=str(ROOT / "data" / "p53_panel_2026-12-17_phase2b"))
     ap.add_argument("--overwrite", action="store_true")
-    ap.add_argument("--target-tids", default="9606,10090,10116,9031,7955,7227",
-                    help="Phase 1 面板 NCBI taxon_id 逗号分隔")
+    ap.add_argument(
+        "--target-tids",
+        default="9606,10090,10116,9031,7955,7227",
+        help="Phase 1 面板 NCBI taxon_id 逗号分隔",
+    )
     a = ap.parse_args()
 
     out = Path(a.out_dir)
@@ -363,7 +385,10 @@ def main() -> int:
         prot, pbody, purl, pstatus = fetch_oma_protein(acc)
         self_proteins[label] = prot
         (out / f"oma_protein_{acc}.json").write_text(pbody.decode("utf-8"), encoding="utf-8")
-        print(f"  self protein: canonicalid={prot.get('canonicalid')} grp={prot.get('oma_group')} hog={prot.get('oma_hog_id')}")
+        print(
+            f"  self protein: canonicalid={prot.get('canonicalid')} grp={prot.get('oma_group')} "
+            f"hog={prot.get('oma_hog_id')}"
+        )
 
     # --- 归一化合并 ---
     norm_path = out / "orthologs_normalized.jsonl"
@@ -389,22 +414,23 @@ def main() -> int:
     total_rel = Counter(r["rel_type_raw"] for r in all_norm)
     per_label_rel = {}
     for label in anchor_labels:
-        per_label_rel[label] = dict(Counter(
-            r["rel_type_raw"] for r in all_norm if r["anchor_label"] == label
-        ))
+        per_label_rel[label] = dict(
+            Counter(r["rel_type_raw"] for r in all_norm if r["anchor_label"] == label)
+        )
     conf_dist = Counter(r["orthology_confidence"] for r in all_norm)
     per_label_conf = {}
     for label in anchor_labels:
-        per_label_conf[label] = dict(Counter(
-            r["orthology_confidence"] for r in all_norm if r["anchor_label"] == label
-        ))
+        per_label_conf[label] = dict(
+            Counter(r["orthology_confidence"] for r in all_norm if r["anchor_label"] == label)
+        )
     rel_dist_doc = {
         "total_rel_type_distribution": dict(sorted(total_rel.items())),
         "per_label_rel_type_distribution": per_label_rel,
         "total_confidence_distribution": dict(sorted(conf_dist.items())),
         "per_label_confidence_distribution": per_label_conf,
         "expanded_confidence_map": CONFIDENCE_MAP,
-        "note": "Phase 2b 扩展了 Phase 2a CONFIDENCE_MAP，新增 m:1→multiple_copies / m:n→complex。Phase 2a 未出现 m:1/m:n。",
+        "note": "Phase 2b 扩展了 Phase 2a CONFIDENCE_MAP，新增 m:1→multiple_copies / "
+        "m:n→complex。Phase 2a 未出现 m:1/m:n。",
     }
     (out / "rel_type_complete_distribution.json").write_text(
         json.dumps(rel_dist_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -429,7 +455,7 @@ def main() -> int:
         "records": {
             "total_normalized": len(all_norm),
             "total_unique_taxa": len(set(r["taxon_id"] for r in all_norm)),
-            "per_label_entries": {l: len(orths) for l, orths in orthologs_by_label.items()},
+            "per_label_entries": {label: len(orths) for label, orths in orthologs_by_label.items()},
             "expanded_rel_types_found": sorted(total_rel.keys()),
         },
         "files": {

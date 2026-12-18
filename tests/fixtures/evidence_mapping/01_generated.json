@@ -1,0 +1,20 @@
+{
+  "evidence_id": "EV-OMA-TP53-GROUP-CLAIM",
+  "evidence_type": "provider_asserted_orthology",
+  "source_uri": "https://omabrowser.org/api/protein/P04637/",
+  "method": "OMA browser API precomputed orthology（仅转述 provider 声明，未在本仓复算）",
+  "date_accessed": "2026-12-17",
+  "claim_scope": "provider_asserted_orthology",
+  "level": "source_reported",
+  "provenance_origin": "upstream_provider",
+  "verification_flags": {
+    "gate_passed": false,
+    "numerically_reproduced": false,
+    "externally_validated": false
+  },
+  "consumer_level_hint": "generated",
+  "evidence_status": "candidate",
+  "independence_group": "oma_provider",
+  "not_valid_for": ["functional_conservation", "clinical_interpretation"],
+  "notes": "命中 generated 分支：有 provider 出处、无任何机器校验。"
+}

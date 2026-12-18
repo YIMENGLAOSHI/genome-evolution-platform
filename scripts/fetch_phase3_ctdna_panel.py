@@ -30,8 +30,14 @@
     harvest_manifest.json              provenance
   docs/18_PHASE3_ctDNA_PANEL.md        结果文档
 """
+
 from __future__ import annotations
-import argparse, hashlib, json, sys, urllib.request
+
+import argparse
+import hashlib
+import json
+import sys
+import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -63,6 +69,7 @@ CONFIDENCE_MAP_EXACT = {
     "": "not_found",
 }
 
+
 # 通用映射：左侧单拷贝（1）vs 多拷贝（m/n 数字>1）
 def map_rel_type_to_confidence(rel_type: str) -> str:
     """从 OMA rel_type 字符串映射到内部 confidence 枚举。
@@ -82,13 +89,14 @@ def map_rel_type_to_confidence(rel_type: str) -> str:
     if ":" not in rt:
         return "unknown"
     left, right = rt.split(":", 1)
-    left_is_single = (left == "1")
-    right_is_single = (right == "1")
+    left_is_single = left == "1"
+    right_is_single = right == "1"
     if left_is_single and right_is_single:
         return "confident"  # shouldn't reach here (covered above)
     if left_is_single != right_is_single:
         return "multiple_copies"
     return "complex"
+
 
 REQUIRED_NORMALIZED = [
     "record_id",
@@ -118,21 +126,21 @@ REQUIRED_NORMALIZED = [
 # 注：KRAS/BRAF 在 OMA 中 oma_group=0 / 无 orthologs — 这是 OMA 真实返回，不造假
 GENES = {
     # Phase 2a/2b 已验证
-    "TP53":   "P04637",
+    "TP53": "P04637",
     # RAS 家族
-    "KRAS":   "P01116",  # OMA: oma_group=0, orthologs=0 —— 保留为重要边界案例
-    "HRAS":   "P01112",  # 替代 RAF1；784 orthologs / 520 taxa
-    "NRAS":   "P01111",  # 补充 RAS 家族
+    "KRAS": "P01116",  # OMA: oma_group=0, orthologs=0 —— 保留为重要边界案例
+    "HRAS": "P01112",  # 替代 RAF1；784 orthologs / 520 taxa
+    "NRAS": "P01111",  # 补充 RAS 家族
     # RTK / RAF / PI3K
-    "EGFR":   "P00533",
-    "BRAF":   "P15056",  # OMA: oma_group=0, orthologs=0 —— 边界案例
+    "EGFR": "P00533",
+    "BRAF": "P15056",  # OMA: oma_group=0, orthologs=0 —— 边界案例
     "PIK3CA": "P42336",
     # 肿瘤抑制
-    "APC":    "P25054",
-    "PTEN":   "P60484",
+    "APC": "P25054",
+    "PTEN": "P60484",
     # IDH
-    "IDH1":   "O75874",
-    "IDH2":   "P48735",
+    "IDH1": "O75874",
+    "IDH2": "P48735",
 }
 
 
@@ -167,9 +175,15 @@ def fetch_oma_protein(acc: str) -> tuple[dict, bytes, str, int]:
     return json.loads(body), body, url, status
 
 
-def normalize_ortholog(raw: dict, gene: str, anchor_acc: str,
-                       response_sha256: str, source_url: str,
-                       status: int, retrieved_at: str) -> dict:
+def normalize_ortholog(
+    raw: dict,
+    gene: str,
+    anchor_acc: str,
+    response_sha256: str,
+    source_url: str,
+    status: int,
+    retrieved_at: str,
+) -> dict:
     sp = raw.get("species", {}) or {}
     tid = int(sp.get("taxon_id", 0))
     acc = raw.get("canonicalid") or ""
@@ -207,8 +221,8 @@ def normalize_ortholog(raw: dict, gene: str, anchor_acc: str,
 
 def build_multi_gene_presence_absence(
     all_norm: list[dict],
-    genes: dict[str, str],          # gene_symbol → accession
-    self_proteins: dict[str, dict], # gene_symbol → OMA protein 端点返回值
+    genes: dict[str, str],  # gene_symbol → accession
+    self_proteins: dict[str, dict],  # gene_symbol → OMA protein 端点返回值
     target_tids: set[int],
 ) -> dict:
     """行 = target_tids ∪ 所有 orthologs 里出现过的 taxon_id；
@@ -313,9 +327,7 @@ def build_gene_hog_assignment(
             "human_canonicalid": sp_prot.get("canonicalid"),
             "self_oma_group_id": og,
             "self_oma_hog_id": hog,
-            "ortholog_group_status": (
-                "OMA_NO_GROUP" if og == 0 else "NORMAL"
-            ),
+            "ortholog_group_status": ("OMA_NO_GROUP" if og == 0 else "NORMAL"),
             "orthologs_count": len(orths),
             "unique_taxa_count": len(tids),
             "rel_type_distribution": dict(sorted(rt_dist.items())),
@@ -326,7 +338,8 @@ def build_gene_hog_assignment(
                 "这是 OMA 的真实返回值——OMABrowser 对 RAS 家族 / RAF 家族激酶等"
                 "多结构域或高度多拷贝基因无法可靠构建直系同源组，"
                 "返回空 orthologs。不是数据缺失。"
-                if og == 0 else None
+                if og == 0
+                else None
             ),
         }
     return out
@@ -342,19 +355,22 @@ def build_trackability_assessment(
     评估维度：
     1. 基因覆盖度：每个基因有多少物种有 ortholog
     2. 置信度分布：confident / multiple_copies / complex / not_found 比例
-    3. 组装质量过滤：只对 assembly_level ≥ Scaffold 且 full-genome-representation=true 的物种算"有效追踪"
+    3. 组装质量过滤：只对 assembly_level ≥ Scaffold 且
+       full-genome-representation=true 的物种算"有效追踪"
     4. 显式声明 orthology != functional conservation
     """
     out = {
         "assessment": "ctDNA_gene_panel_cross_species_trackability",
-        "method": "OMA browser API precomputed orthology + HOG hierarchy + Phase 2c assembly quality filter",
+        "method": "OMA browser API precomputed orthology + HOG hierarchy + Phase 2c assembly "
+        "quality filter",
         "limitation": (
             "Orthology 不等于功能保守性。直系同源基因可能有不同功能（neofunctionalization / "
             "subfunctionalization），也可能在不同物种中表达模式完全不同。"
             "本评估只说明 '该物种有一个直系同源候选'，不说明 '该基因在该物种中有相同功能'。"
             "临床突变意义外推必须谨慎。"
         ),
-        "verification": "quantitative (assembled from OMA pre-computed + Phase 2c assembly metadata)",
+        "verification": "quantitative (assembled from OMA pre-computed + Phase 2c assembly "
+        "metadata)",
         "per_gene": {},
         "phase_panel_matrix": {},
     }
@@ -373,12 +389,14 @@ def build_trackability_assessment(
             "scientific_name": row.get("scientific_name"),
             "genes_found": sorted(genes_found),
             "genes_not_found": sorted(genes_not),
-            "coverage_ratio": round(len(genes_found) / (len(genes_found) + len(genes_not)) * 100, 1) if (genes_found + genes_not) else 0,
+            "coverage_ratio": round(len(genes_found) / (len(genes_found) + len(genes_not)) * 100, 1)
+            if (genes_found + genes_not)
+            else 0,
         }
 
     for gene, hinfo in hog_assignment.items():
         og = hinfo["self_oma_group_id"]
-        is_no_group = (og == 0)
+        is_no_group = og == 0
         trackability = {}
         if is_no_group:
             trackability = {
@@ -398,7 +416,9 @@ def build_trackability_assessment(
             confident_pct = round(conf.get("confident", 0) / total * 100, 1)
             trackability = {
                 "status": "TRACKABLE",
-                "reason": f"OMA orthologs={hinfo['orthologs_count']} / taxa={hinfo['unique_taxa_count']} / oma_group={og} / HOG={hinfo['self_oma_hog_id']}",
+                "reason": f"OMA orthologs={hinfo['orthologs_count']} / "
+                f"taxa={hinfo['unique_taxa_count']} / oma_group={og} / "
+                f"HOG={hinfo['self_oma_hog_id']}",
                 "can_trace_functional_conservation": True,
                 "confident_ratio": confident_pct,
                 "clinical_extrapolation_warning": (
@@ -425,11 +445,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out-dir", default=str(ROOT / "data" / "ctdna_gene_panel_2026-12-17_phase3"))
     ap.add_argument("--overwrite", action="store_true")
-    ap.add_argument("--phase-panel-tids", default="9606,10090,10116,9031,7955,7227,9598,8090",
-                    help="代表物种 NCBI taxon_ids 逗号分隔")
-    ap.add_argument("--assembly-summary",
-                    default=str(ROOT / "data" / "assembly_quality_2026-12-17" / "assembly_quality_summary.json"),
-                    help="Phase 2c assembly quality summary JSON 路径（可选）")
+    ap.add_argument(
+        "--phase-panel-tids",
+        default="9606,10090,10116,9031,7955,7227,9598,8090",
+        help="代表物种 NCBI taxon_ids 逗号分隔",
+    )
+    ap.add_argument(
+        "--assembly-summary",
+        default=str(
+            ROOT / "data" / "assembly_quality_2026-12-17" / "assembly_quality_summary.json"
+        ),
+        help="Phase 2c assembly quality summary JSON 路径（可选）",
+    )
     a = ap.parse_args()
 
     out = Path(a.out_dir)
@@ -480,16 +507,25 @@ def main() -> int:
         rt = Counter(r.get("rel_type", "") for r in orths)
 
         no_group = og == 0
-        status_label = "OMA_NO_GROUP" if no_group else f"NORMAL ({len(orths)} orthologs / {len(tids)} taxa)"
+        status_label = (
+            "OMA_NO_GROUP" if no_group else f"NORMAL ({len(orths)} orthologs / {len(tids)} taxa)"
+        )
         print(f"  canonicalid={prot.get('canonicalid')} grp={og} hog={hog[:20]} → {status_label}")
         if orths:
             print(f"  rel_type dist: {dict(rt)}")
 
-        gene_summaries.append({
-            "gene": gene, "accession": acc, "grp": og, "hog": hog[:30],
-            "orths": len(orths), "taxa": len(tids),
-            "self_sha": psha[:16] + "...", "orths_sha": sha[:16] + "...",
-        })
+        gene_summaries.append(
+            {
+                "gene": gene,
+                "accession": acc,
+                "grp": og,
+                "hog": hog[:30],
+                "orths": len(orths),
+                "taxa": len(tids),
+                "self_sha": psha[:16] + "...",
+                "orths_sha": sha[:16] + "...",
+            }
+        )
 
     # 归一化落盘
     norm_path = out / "orthologs_normalized.jsonl"
@@ -538,7 +574,9 @@ def main() -> int:
         "records": {
             "total_normalized": len(all_norm),
             "genes_count": len(GENES),
-            "oma_no_group_genes": [g for g, h in hog_assignment.items() if h["ortholog_group_status"] == "OMA_NO_GROUP"],
+            "oma_no_group_genes": [
+                g for g, h in hog_assignment.items() if h["ortholog_group_status"] == "OMA_NO_GROUP"
+            ],
             "phase_panel_tids": sorted(phase_tids),
         },
         "gene_summaries": gene_summaries,
@@ -568,7 +606,10 @@ def main() -> int:
         found = [g for g, v in row.get("genes", {}).items() if v.get("has_ortholog")]
         missing = sorted(set(GENES) - set(found))
         sci = row.get("scientific_name") or "?"
-        print(f"    txid={tid} {sci:25s} FOUND={len(found):>2}/{len(GENES):>2}  missing={','.join(missing[:5])}{'...' if len(missing)>5 else ''}")
+        print(
+            f"    txid={tid} {sci:25s} FOUND={len(found):>2}/{len(GENES):>2}  "
+            f"missing={','.join(missing[:5])}{'...' if len(missing) > 5 else ''}"
+        )
     return 0
 
 

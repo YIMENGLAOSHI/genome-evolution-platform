@@ -1,0 +1,21 @@
+{
+  "evidence_id": "EV-LIVE-HARVEST-59",
+  "evidence_type": "metadata_import",
+  "source_uri": "https://github.com/yimeng2026/genome-evolution-platform/tree/main/data/live_harvest_2026-12-17",
+  "method": "validate_live_harvest.py 的 JSON Schema 校验 + 幂等 SQLite 导入",
+  "date_accessed": "2026-12-17",
+  "claim_scope": "metadata_schema_and_import_integrity",
+  "level": "computed",
+  "provenance_origin": "local_run",
+  "verification_flags": {
+    "gate_passed": true,
+    "numerically_reproduced": false,
+    "externally_validated": false
+  },
+  "consumer_level_hint": "machine_checked",
+  "flag_evidence_ref": ["gate:validate_live_harvest", "run:import_live_harvest"],
+  "evidence_status": "supported",
+  "independence_group": "live_harvest_pilot",
+  "not_valid_for": ["completeness_claim", "biological_validation"],
+  "notes": "命中 machine_checked 分支：59 条公开元数据通过 schema 校验并幂等导入。"
+}

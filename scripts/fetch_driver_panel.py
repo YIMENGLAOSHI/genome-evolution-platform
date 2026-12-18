@@ -19,6 +19,7 @@
     python3 scripts/fetch_driver_panel.py                # 增量抓取（跳过已存在）
     python3 scripts/fetch_driver_panel.py --refresh      # 重抓全部
 """
+
 from __future__ import annotations
 
 import argparse
@@ -73,9 +74,9 @@ def get_json(url: str, *, retries: int = 3, timeout: int = 30):
 
 def resolve_uniprot(symbol: str) -> tuple[str | None, str]:
     query = f"gene_exact:{symbol} AND organism_id:9606 AND reviewed:true"
-    url = ("https://rest.uniprot.org/uniprotkb/search?"
-           + urllib.parse.urlencode({"query": query, "fields": "accession", "size": 5,
-                                     "format": "json"}))
+    url = "https://rest.uniprot.org/uniprotkb/search?" + urllib.parse.urlencode(
+        {"query": query, "fields": "accession", "size": 5, "format": "json"}
+    )
     data, status = get_json(url)
     if not data:
         return None, f"uniprot_http_{status}"
@@ -94,17 +95,19 @@ def fetch_oma(acc: str) -> tuple[list[dict] | None, str]:
     compact = []
     for row in data:
         sp = row.get("species") or {}
-        compact.append({
-            "taxon_id": sp.get("taxon_id"),
-            "scientific_name": sp.get("species"),
-            "oma_code": sp.get("oma_code"),
-            "rel_type": row.get("rel_type"),
-            "oma_group_id": row.get("oma_group"),
-            "oma_hog_id": row.get("oma_hog"),
-            "score": row.get("score"),
-            "distance": row.get("distance"),
-            "canonical_accession": (row.get("canonicalid") or row.get("entry_nr")),
-        })
+        compact.append(
+            {
+                "taxon_id": sp.get("taxon_id"),
+                "scientific_name": sp.get("species"),
+                "oma_code": sp.get("oma_code"),
+                "rel_type": row.get("rel_type"),
+                "oma_group_id": row.get("oma_group"),
+                "oma_hog_id": row.get("oma_hog"),
+                "score": row.get("score"),
+                "distance": row.get("distance"),
+                "canonical_accession": (row.get("canonicalid") or row.get("entry_nr")),
+            }
+        )
     return compact, "ok"
 
 
@@ -170,8 +173,9 @@ def main() -> int:
                     "source": f"https://omabrowser.org/api/protein/{acc}/orthologs/",
                     "orthologs": compact,
                 }
-                compact_path.write_text(json.dumps(payload, ensure_ascii=False, indent=1),
-                                        encoding="utf-8")
+                compact_path.write_text(
+                    json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8"
+                )
                 time.sleep(args.sleep)
         if not compact:
             return {"ok": False, "symbol": symbol, "reason": status}
@@ -196,9 +200,19 @@ def main() -> int:
     map_path.write_text(json.dumps(uni, ensure_ascii=False, indent=1), encoding="utf-8")
 
     with (OUT / "trackability.csv").open("w", encoding="utf-8", newline="") as fh:
-        fields = ["gene", "category", "uniprot", "has_oma_data", "oma_group_ids",
-                  "n_ortholog_records", "n_species", "n_model_species_hit",
-                  "rel_type_counts", "model_species_hits", "trackable"]
+        fields = [
+            "gene",
+            "category",
+            "uniprot",
+            "has_oma_data",
+            "oma_group_ids",
+            "n_ortholog_records",
+            "n_species",
+            "n_model_species_hit",
+            "rel_type_counts",
+            "model_species_hits",
+            "trackable",
+        ]
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
         w.writerows(sorted(rows, key=lambda r: r["gene"]))
@@ -208,18 +222,24 @@ def main() -> int:
         w.writeheader()
         w.writerows(sorted(failed, key=lambda r: r["gene"]))
 
-    presence = {str(tid): {"scientific_name": name, "genes": {}} for tid, name in
-                MODEL_SPECIES.items()}
+    presence = {
+        str(tid): {"scientific_name": name, "genes": {}} for tid, name in MODEL_SPECIES.items()
+    }
     for r in rows:
         hits = set(r["model_species_hits"].split(";")) if r["model_species_hits"] else set()
         for tid in MODEL_SPECIES:
             presence[str(tid)]["genes"][r["gene"]] = str(tid) in hits
     (OUT / "presence_absence_panel.json").write_text(
-        json.dumps({"model_species": list(MODEL_SPECIES), "matrix": presence},
-                   ensure_ascii=False, indent=1), encoding="utf-8")
+        json.dumps(
+            {"model_species": list(MODEL_SPECIES), "matrix": presence}, ensure_ascii=False, indent=1
+        ),
+        encoding="utf-8",
+    )
 
-    sha = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-           for p in sorted(OUT.glob("oma_compact_*.json"))}
+    sha = {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(OUT.glob("oma_compact_*.json"))
+    }
     manifest = {
         "run_type": "phase4_driver_panel_trackability",
         "panel_file": "config/driver_panel_100.csv",
@@ -235,11 +255,14 @@ def main() -> int:
         "retrieved_at": datetime.now(timezone.utc).isoformat(),
         "python_version": ".".join(map(str, __import__("sys").version_info[:3])),
         "sha256_per_gene_file": sha,
-        "coverage_note": ("OMA 预计算同源只覆盖 OMA 已建组的家族；未建组（如 KRAS/BRAF）"
-                          "记 not_fetched/oma_empty，不代表基因不可跨物种研究。"),
+        "coverage_note": (
+            "OMA 预计算同源只覆盖 OMA 已建组的家族；未建组（如 KRAS/BRAF）"
+            "记 not_fetched/oma_empty，不代表基因不可跨物种研究。"
+        ),
     }
     (OUT / "harvest_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+        json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
     print(f"panel={len(panel)} fetched={len(rows)} failed={len(failed)} network={network_ok}")
     return 0 if rows else 1
 

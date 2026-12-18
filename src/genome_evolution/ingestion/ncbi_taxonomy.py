@@ -4,12 +4,14 @@ This client retrieves taxonomy metadata only; it does not download sequence data
 Respect NCBI usage policies, include contact information for production runs, cache results,
 and keep the retrieval date and source release in provenance records.
 """
+
 from __future__ import annotations
+
 import json
 import time
 import urllib.parse
 import urllib.request
-from typing import Iterator
+from collections.abc import Iterator
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 USER_AGENT = "GenomeEvolutionPlatform/0.1.0 (research metadata client)"
@@ -18,7 +20,9 @@ USER_AGENT = "GenomeEvolutionPlatform/0.1.0 (research metadata client)"
 def _get_json(url: str, timeout: int = 30, retries: int = 4) -> dict:
     delay = 1.0
     for attempt in range(retries):
-        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        request = urllib.request.Request(
+            url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}
+        )
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return json.load(response)
@@ -53,27 +57,38 @@ def iter_taxonomy_search(
 
     rate_delay = 0.12 if api_key else 0.36
     params = {"db": "taxonomy", "term": term, "retmode": "json", "retmax": "0"}
-    if email: params["email"] = email
-    if api_key: params["api_key"] = api_key
+    if email:
+        params["email"] = email
+    if api_key:
+        params["api_key"] = api_key
     search = _get_json(BASE + "esearch.fcgi?" + urllib.parse.urlencode(params))
     result = search.get("esearchresult", {})
     total = int(result.get("count", 0))
     limit = total if max_records is None else min(total, max_records)
 
     for start in range(0, limit, page_size):
-        p = {"db": "taxonomy", "term": term, "retmode": "json", "retstart": str(start),
-             "retmax": str(min(page_size, limit - start))}
-        if email: p["email"] = email
-        if api_key: p["api_key"] = api_key
+        p = {
+            "db": "taxonomy",
+            "term": term,
+            "retmode": "json",
+            "retstart": str(start),
+            "retmax": str(min(page_size, limit - start)),
+        }
+        if email:
+            p["email"] = email
+        if api_key:
+            p["api_key"] = api_key
         page = _get_json(BASE + "esearch.fcgi?" + urllib.parse.urlencode(p))
         ids = page.get("esearchresult", {}).get("idlist", [])
         for i in range(0, len(ids), batch_size):
-            chunk = ids[i:i + batch_size]
+            chunk = ids[i : i + batch_size]
             if not chunk:
                 continue
             sp = {"db": "taxonomy", "id": ",".join(chunk), "retmode": "json"}
-            if email: sp["email"] = email
-            if api_key: sp["api_key"] = api_key
+            if email:
+                sp["email"] = email
+            if api_key:
+                sp["api_key"] = api_key
             time.sleep(rate_delay)
             summaries = _get_json(BASE + "esummary.fcgi?" + urllib.parse.urlencode(sp))
             records = summaries.get("result", {})
@@ -92,7 +107,8 @@ def iter_taxonomy_search(
             time.sleep(rate_delay)
 
 
-def taxonomy_search(term: str, email: str | None = None, api_key: str | None = None,
-                    max_records: int | None = 1000) -> list[dict]:
+def taxonomy_search(
+    term: str, email: str | None = None, api_key: str | None = None, max_records: int | None = 1000
+) -> list[dict]:
     """Convenience wrapper returning a list; capped at 1,000 results by default."""
     return list(iter_taxonomy_search(term, email=email, api_key=api_key, max_records=max_records))

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$schema": "https://json-schema.org/draft/2020-12/schema","$id":"https://yimeng2026.github.io/genome-evolution-platform/schemas/gene_expression_observation.schema.json",
   "title": "Gene expression observation",
   "type": "object",
   "required": [

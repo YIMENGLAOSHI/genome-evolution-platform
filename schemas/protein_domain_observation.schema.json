@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/genome-evolution/schemas/protein_domain_observation.schema.json",
+  "$id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/protein_domain_observation.schema.json",
   "title": "Protein domain or motif observation",
   "type": "object",
   "additionalProperties": false,

@@ -2,6 +2,7 @@
 
 不做网络访问：只校验已提交的 results/<phase>/ 目录与 run_manifest.json / release.json 是否一致。
 """
+
 from __future__ import annotations
 
 import json
@@ -16,7 +17,9 @@ RESULTS = ROOT / "results"
 def test_results_manifests_match_disk():
     proc = subprocess.run(
         [sys.executable, "scripts/build_results_release.py", "--check"],
-        cwd=ROOT, capture_output=True, text=True,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "PASS:" in proc.stdout
@@ -25,8 +28,7 @@ def test_results_manifests_match_disk():
 def test_every_phase_has_manifest_and_release_lists_it():
     release = json.loads((RESULTS / "release.json").read_text(encoding="utf-8"))
     listed = {p["phase"] for p in release["phases"]}
-    on_disk = {d.name for d in RESULTS.iterdir()
-               if d.is_dir() and d.name.startswith("phase")}
+    on_disk = {d.name for d in RESULTS.iterdir() if d.is_dir() and d.name.startswith("phase")}
     assert listed == on_disk
     for phase in listed:
         manifest = RESULTS / phase / "run_manifest.json"
