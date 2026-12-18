@@ -1,6 +1,8 @@
-# Genome Evolution Schema v1.0.0
+<!-- VERSION:auto -->
+# Genome Evolution Schema v1.0.1
 
-本平台的跨物种数据契约采用 JSON Schema Draft 2020-12。Schema 版本独立于 Python 工程版本：当前平台 0.2.0，Genome Evolution Schema 1.0.0，Locus Symbolizer 2.0.0。
+本平台的跨物种数据契约采用 JSON Schema Draft 2020-12。Schema 版本独立于 Python 工程版本：当前平台 0.2.1，Genome Evolution Schema 1.0.1，Locus Symbolizer 2.0.0。
+<!-- /VERSION:auto -->
 
 ## 实体类型
 

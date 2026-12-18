@@ -12,6 +12,10 @@ format-check:
 schemas:
 	python scripts/validate_release.py
 	python scripts/validate_catalogs.py
+	python scripts/sync_doc_versions.py --check
+
+docs-check:
+	python scripts/sync_doc_versions.py --check
 
 # 兼容旧名：validate = schemas
 validate: schemas
