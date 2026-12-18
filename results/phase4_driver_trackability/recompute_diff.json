@@ -1,0 +1,9 @@
+{
+ "status": "match",
+ "genes_compared": 82,
+ "fields_compared": 574,
+ "matrix_cells_compared": 738,
+ "matrix_cell_diffs": 0,
+ "diffs": [],
+ "method": "从 oma_compact_*.json 原始记录独立重算（不复用抓取脚本代码）"
+}

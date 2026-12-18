@@ -64,6 +64,15 @@ PHASES = {
         "notes": ["8 物种 × 11 基因；KRAS/BRAF 在 OMA 无分组（NOT_TRACKABLE）",
                   "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发"],
     },
+    "phase4_driver_trackability": {
+        "title": "Phase 4 · ~100 驱动基因跨物种可追踪性面板",
+        "docs": ["docs/19_PHASE4_DRIVER_PANEL.md"],
+        "producers": ["scripts/fetch_driver_panel.py", "scripts/recompute_trackability.py"],
+        "status": "executed",
+        "notes": ["OMA 预计算同源 + UniProt accession 解析；独立复算见 recompute_diff.json",
+                  "OMA 未建组的基因记 not_fetched，不代表不可跨物种研究",
+                  "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发"],
+    },
 }
 
 MANIFEST_NAME = "run_manifest.json"

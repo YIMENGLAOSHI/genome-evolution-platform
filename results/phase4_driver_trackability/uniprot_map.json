@@ -1,0 +1,410 @@
+{
+ "TP53": {
+  "accession": "P04637",
+  "status": "resolved"
+ },
+ "KRAS": {
+  "accession": "P01116",
+  "status": "resolved"
+ },
+ "NRAS": {
+  "accession": "P01111",
+  "status": "resolved"
+ },
+ "HRAS": {
+  "accession": "P01112",
+  "status": "resolved"
+ },
+ "BRAF": {
+  "accession": "P15056",
+  "status": "resolved"
+ },
+ "EGFR": {
+  "accession": "P00533",
+  "status": "resolved"
+ },
+ "PIK3CA": {
+  "accession": "P42336",
+  "status": "resolved"
+ },
+ "PTEN": {
+  "accession": "P60484",
+  "status": "resolved"
+ },
+ "APC": {
+  "accession": "P25054",
+  "status": "resolved"
+ },
+ "IDH1": {
+  "accession": "O75874",
+  "status": "resolved"
+ },
+ "IDH2": {
+  "accession": "P48735",
+  "status": "resolved"
+ },
+ "AKT1": {
+  "accession": "P31749",
+  "status": "resolved"
+ },
+ "ALK": {
+  "accession": "Q9UM73",
+  "status": "resolved"
+ },
+ "AR": {
+  "accession": "P10275",
+  "status": "resolved"
+ },
+ "ARID1A": {
+  "accession": "O14497",
+  "status": "resolved"
+ },
+ "ATM": {
+  "accession": "Q13315",
+  "status": "resolved"
+ },
+ "ATR": {
+  "accession": "P20848",
+  "status": "resolved"
+ },
+ "BAP1": {
+  "accession": "Q96QZ7",
+  "status": "resolved"
+ },
+ "BCL2": {
+  "accession": "P10415",
+  "status": "resolved"
+ },
+ "BCL6": {
+  "accession": "P41182",
+  "status": "resolved"
+ },
+ "BRCA1": {
+  "accession": "P38398",
+  "status": "resolved"
+ },
+ "BRCA2": {
+  "accession": "P51587",
+  "status": "resolved"
+ },
+ "CARD11": {
+  "accession": "Q9BXL7",
+  "status": "resolved"
+ },
+ "CBL": {
+  "accession": "P22681",
+  "status": "resolved"
+ },
+ "CCND1": {
+  "accession": "P24385",
+  "status": "resolved"
+ },
+ "CDH1": {
+  "accession": "P12830",
+  "status": "resolved"
+ },
+ "CDK4": {
+  "accession": "P11802",
+  "status": "resolved"
+ },
+ "CDK6": {
+  "accession": "Q00534",
+  "status": "resolved"
+ },
+ "CDKN2A": {
+  "accession": "P42771",
+  "status": "resolved"
+ },
+ "CHEK2": {
+  "accession": "O96017",
+  "status": "resolved"
+ },
+ "CREBBP": {
+  "accession": "Q92793",
+  "status": "resolved"
+ },
+ "CTNNB1": {
+  "accession": "P35222",
+  "status": "resolved"
+ },
+ "DDR2": {
+  "accession": "Q16832",
+  "status": "resolved"
+ },
+ "DNMT3A": {
+  "accession": "Q9Y6K1",
+  "status": "resolved"
+ },
+ "EP300": {
+  "accession": "Q09472",
+  "status": "resolved"
+ },
+ "ERBB2": {
+  "accession": "P04626",
+  "status": "resolved"
+ },
+ "ERBB3": {
+  "accession": "P21860",
+  "status": "resolved"
+ },
+ "ERBB4": {
+  "accession": "Q15303",
+  "status": "resolved"
+ },
+ "EZH2": {
+  "accession": "Q15910",
+  "status": "resolved"
+ },
+ "FBXW7": {
+  "accession": "Q969H0",
+  "status": "resolved"
+ },
+ "FGFR1": {
+  "accession": "P11362",
+  "status": "resolved"
+ },
+ "FGFR2": {
+  "accession": "P21802",
+  "status": "resolved"
+ },
+ "FGFR3": {
+  "accession": "P22607",
+  "status": "resolved"
+ },
+ "FLT3": {
+  "accession": "P36888",
+  "status": "resolved"
+ },
+ "FOXL2": {
+  "accession": "P58012",
+  "status": "resolved"
+ },
+ "GATA3": {
+  "accession": "P23771",
+  "status": "resolved"
+ },
+ "GNA11": {
+  "accession": "P29992",
+  "status": "resolved"
+ },
+ "GNAQ": {
+  "accession": "P50148",
+  "status": "resolved"
+ },
+ "GNAS": {
+  "accession": "P84996",
+  "status": "resolved"
+ },
+ "HIF1A": {
+  "accession": "Q16665",
+  "status": "resolved"
+ },
+ "HNF1A": {
+  "accession": "P20823",
+  "status": "resolved"
+ },
+ "JAK1": {
+  "accession": "P23458",
+  "status": "resolved"
+ },
+ "JAK2": {
+  "accession": "O60674",
+  "status": "resolved"
+ },
+ "JAK3": {
+  "accession": "P52333",
+  "status": "resolved"
+ },
+ "KIT": {
+  "accession": "P10721",
+  "status": "resolved"
+ },
+ "MAP2K1": {
+  "accession": "Q02750",
+  "status": "resolved"
+ },
+ "MAP2K2": {
+  "accession": "P36507",
+  "status": "resolved"
+ },
+ "MDM2": {
+  "accession": "Q00987",
+  "status": "resolved"
+ },
+ "MED12": {
+  "accession": "Q93074",
+  "status": "resolved"
+ },
+ "MEN1": {
+  "accession": "O00255",
+  "status": "resolved"
+ },
+ "MET": {
+  "accession": "P08581",
+  "status": "resolved"
+ },
+ "MLH1": {
+  "accession": "P40692",
+  "status": "resolved"
+ },
+ "MPL": {
+  "accession": "P40238",
+  "status": "resolved"
+ },
+ "MSH2": {
+  "accession": "P43246",
+  "status": "resolved"
+ },
+ "MSH6": {
+  "accession": "P52701",
+  "status": "resolved"
+ },
+ "MTOR": {
+  "accession": "P42345",
+  "status": "resolved"
+ },
+ "MYC": {
+  "accession": "P01106",
+  "status": "resolved"
+ },
+ "MYD88": {
+  "accession": "Q99836",
+  "status": "resolved"
+ },
+ "NF1": {
+  "accession": "P21359",
+  "status": "resolved"
+ },
+ "NF2": {
+  "accession": "P35240",
+  "status": "resolved"
+ },
+ "NFE2L2": {
+  "accession": "Q16236",
+  "status": "resolved"
+ },
+ "NOTCH1": {
+  "accession": "P46531",
+  "status": "resolved"
+ },
+ "NPM1": {
+  "accession": "P06748",
+  "status": "resolved"
+ },
+ "NTRK1": {
+  "accession": "P04629",
+  "status": "resolved"
+ },
+ "PALB2": {
+  "accession": "Q86YC2",
+  "status": "resolved"
+ },
+ "PIK3R1": {
+  "accession": "P27986",
+  "status": "resolved"
+ },
+ "PMS2": {
+  "accession": "P54278",
+  "status": "resolved"
+ },
+ "POLE": {
+  "accession": "Q07864",
+  "status": "resolved"
+ },
+ "PPP2R1A": {
+  "accession": "P30153",
+  "status": "resolved"
+ },
+ "RAC1": {
+  "accession": "P63000",
+  "status": "resolved"
+ },
+ "RAD51": {
+  "accession": "Q06609",
+  "status": "resolved"
+ },
+ "RB1": {
+  "accession": "P06400",
+  "status": "resolved"
+ },
+ "RET": {
+  "accession": "P07949",
+  "status": "resolved"
+ },
+ "RHEB": {
+  "accession": "Q15382",
+  "status": "resolved"
+ },
+ "RHOA": {
+  "accession": "P61586",
+  "status": "resolved"
+ },
+ "RIT1": {
+  "accession": "Q9C0K0",
+  "status": "resolved"
+ },
+ "ROS1": {
+  "accession": "P08922",
+  "status": "resolved"
+ },
+ "RUNX1": {
+  "accession": "Q01196",
+  "status": "resolved"
+ },
+ "SETD2": {
+  "accession": "Q9BYW2",
+  "status": "resolved"
+ },
+ "SF3B1": {
+  "accession": "O75533",
+  "status": "resolved"
+ },
+ "SMAD4": {
+  "accession": "Q13485",
+  "status": "resolved"
+ },
+ "SMARCA4": {
+  "accession": "P51532",
+  "status": "resolved"
+ },
+ "SMO": {
+  "accession": "Q9NWM0",
+  "status": "resolved"
+ },
+ "SRC": {
+  "accession": "P12931",
+  "status": "resolved"
+ },
+ "STK11": {
+  "accession": "Q15831",
+  "status": "resolved"
+ },
+ "TERT": {
+  "accession": "O14746",
+  "status": "resolved"
+ },
+ "TGFBR2": {
+  "accession": "P37173",
+  "status": "resolved"
+ },
+ "TSC1": {
+  "accession": "Q92574",
+  "status": "resolved"
+ },
+ "TSC2": {
+  "accession": "P49815",
+  "status": "resolved"
+ },
+ "VHL": {
+  "accession": "P40337",
+  "status": "resolved"
+ },
+ "WT1": {
+  "accession": "P19544",
+  "status": "resolved"
+ },
+ "XPO1": {
+  "accession": "O14980",
+  "status": "resolved"
+ }
+}
