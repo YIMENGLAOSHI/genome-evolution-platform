@@ -124,14 +124,23 @@ def verify_release(root: Path, release_dir: Path, verify_only: bool = False) -> 
         if rel != "checksums.sha256" and rel not in listed:
             errors.append(f"文件未被 checksums 覆盖：{rel}")
 
-    # 2) 目录摘要（排除 checksums.sha256 与 pointer）
-    computed = schema_gate.dir_digest(
-        release_dir, exclude={"checksums.sha256", "RELEASE_POINTER.json"}
-    )
-    compat = release.get("compat") or {}
-    recorded = compat.get("canonical_digest") or compat.get("legacy_digest")
-    if recorded and recorded != computed:
-        errors.append(f"release 目录摘要漂移：{computed} != {recorded}")
+    # 2) 目录摘要：与 results/INDEX.json 登记值比对（INDEX 是目录摘要的唯一来源）
+    computed = schema_gate.dir_digest(release_dir, exclude={"checksums.sha256", "release.json"})
+    index_path = root / "results/INDEX.json"
+    if index_path.exists():
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        matched = [
+            entry
+            for entry in index.get("releases", [])
+            if entry.get("phase") == release.get("phase")
+            and entry.get("release_id") == release.get("release_id")
+        ]
+        if not matched:
+            errors.append(f"INDEX.json 未登记 release：{release.get('phase')}")
+        elif matched[0].get("digest") != computed:
+            errors.append(f"release 目录摘要漂移：{computed} != {matched[0].get('digest')}")
+    else:
+        errors.append("缺 results/INDEX.json")
 
     # 3) schema.digest 与仓内 schema 复算一致
     declared_schema_digest = (release.get("schema") or {}).get("digest")

@@ -66,8 +66,11 @@
       "type": "object",
       "properties": {
         "legacy_paths": {"type": "array", "items": {"type": "string"}},
-        "legacy_digest": {"type": "string"},
-        "pointer": {"type": "string"}
+        "legacy_digest": {"type": ["string", "null"]},
+        "canonical_digest": {"type": ["string", "null"]},
+        "content_match": {"type": ["boolean", "null"]},
+        "pointer": {"type": ["string", "null"]},
+        "layout": {"type": "string"}
       },
       "additionalProperties": true
     }

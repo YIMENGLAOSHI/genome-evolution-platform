@@ -1,0 +1,219 @@
+{
+  "release_id": "R-2026-12-17.1",
+  "phase": "phase2a_oma_anchors",
+  "data_date": "2026-12-17",
+  "published_at": "2026-12-18T00:00:00Z",
+  "status": "active",
+  "schema": {
+    "bundle_version": "1.0.1",
+    "locus_symbol_version": "2.0.0",
+    "json_schema_draft": "2020-12",
+    "id_prefix": "https://yimeng2026.github.io/genome-evolution-platform/schemas/",
+    "digest": "sha256:18b07eb94a6732a8998fc75455256eca5152a8031e59e1dd0c6406ed9a5a99d8",
+    "files": [
+      {
+        "name": "ancestral_gene_state.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/ancestral_gene_state.schema.json",
+        "sha256": "4b5ecd2c5909e2a4774efe5a6e6b7b63b460fe2433d3bd2d0b9fda97a7b3b5e5"
+      },
+      {
+        "name": "assembly.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/assembly.schema.json",
+        "sha256": "6585f391c79252de7c1786ada05919dcf3f27ca008872a20459bb11e54cabeba"
+      },
+      {
+        "name": "construct_provenance.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/construct_provenance.schema.json",
+        "sha256": "9865d6854b00424334ead157d9a956ceb7f5b510ef82b28e4441c5e295e76016"
+      },
+      {
+        "name": "copy_number_observation.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/copy_number_observation.schema.json",
+        "sha256": "ccdba22ef20cc06ab4a9a8f9902c1bc368b8ca80f5ac17ff6c832d0f105cef5c"
+      },
+      {
+        "name": "evidence_item.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/evidence_item.schema.json",
+        "sha256": "cfb5d26661e350594725fb507dd8517d9bdc9d73f2042b2ea16778fdb1f9e73d"
+      },
+      {
+        "name": "evolutionary_event.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/evolutionary_event.schema.json",
+        "sha256": "2638f733390a2787606e0a38b19c27e6e6f0fe4048fbe2c9697ea8fd504cda4f"
+      },
+      {
+        "name": "evolutionary_rate_observation.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/evolutionary_rate_observation.schema.json",
+        "sha256": "100e32c54464fbb87d2c92ffcd24b6a5ca6b6ec383a511b404694111b134d0b5"
+      },
+      {
+        "name": "gene_expression_observation.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/gene_expression_observation.schema.json",
+        "sha256": "8587cd689c1ec93175b177dcb53aad30f3b6ccd1bbba7bd6718981eb18d5dde4"
+      },
+      {
+        "name": "gene_family.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/gene_family.schema.json",
+        "sha256": "2f993a773d6575531ee2bc1e911ccce33876496acd1dbcb18bcf5a679c3779e9"
+      },
+      {
+        "name": "gene_instance.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/gene_instance.schema.json",
+        "sha256": "2597eacd33ce2fe144157451a39f00f6a57824004e66ef8f10c9b7191ba91b0d"
+      },
+      {
+        "name": "gene_metadata_observation.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/gene_metadata_observation.schema.json",
+        "sha256": "e51810cd31ec6426adb679a016790dc5dd2b60d8dd752e7984b021ad01b40501"
+      },
+      {
+        "name": "gene_regulatory_assertion.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/gene_regulatory_assertion.schema.json",
+        "sha256": "865b2858e8e78c4be696485b676b30cf677b8966ac0e0d0ba07d3e76bedc868e"
+      },
+      {
+        "name": "interaction_assertion.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/interaction_assertion.schema.json",
+        "sha256": "5b5d89749e943b048aa4fdd736508a60b1beb0b5138deb77cb63e8c4dd0d6a52"
+      },
+      {
+        "name": "locus_symbol.schema.json",
+        "version": "2.0.0",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/locus_symbol.schema.json",
+        "sha256": "32fb2c4efaa93462ab313e95f57a4df6f93a0ff0f7ed185598ea91fcf3db6152"
+      },
+      {
+        "name": "organism_sample.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/organism_sample.schema.json",
+        "sha256": "959cca850216301e30fc2fe09f97aa316a5b8bf002f8aa8ed72fd9c498e1d7a0"
+      },
+      {
+        "name": "orthology_assertion.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/orthology_assertion.schema.json",
+        "sha256": "d2034437c094f20a9d7614378734b1cfdb93b368bf963367b903191fa0ae3699"
+      },
+      {
+        "name": "pangenome_membership.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/pangenome_membership.schema.json",
+        "sha256": "a7377bcc5f95e514e0f78b0d82cc9ab036cb561053a7fc940acb9bd02aa082af"
+      },
+      {
+        "name": "phenotype_association.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/phenotype_association.schema.json",
+        "sha256": "d70e22ca68b9fe398a1696b27c73052d53df17a1353dede3ec3cb72d242f9c1d"
+      },
+      {
+        "name": "phenotype_observation.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/phenotype_observation.schema.json",
+        "sha256": "74e20d617b111d70d95b3a2caf7c05c1752304261f0867bd06bd5d49044354e7"
+      },
+      {
+        "name": "phylogeny.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/phylogeny.schema.json",
+        "sha256": "7e6197a08e26d8bc83370377b3a41a704d1f749ce0ba1608d1af96cf820d3b5d"
+      },
+      {
+        "name": "protein.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/protein.schema.json",
+        "sha256": "8495abd432969f7c70a82da77a67098da4582430f2d6f6e9dcb9c596f16b01a7"
+      },
+      {
+        "name": "protein_domain_observation.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/protein_domain_observation.schema.json",
+        "sha256": "0a79eef7cd9a3cf77934d98595385008a08b0a4807aa38f5ef765a341ac72d7b"
+      },
+      {
+        "name": "protein_metadata_observation.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/protein_metadata_observation.schema.json",
+        "sha256": "83a1146b7ac95e8cd8c42774eed8718f335b4833874d5038e7152b287afddd15"
+      },
+      {
+        "name": "provenance.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/provenance.schema.json",
+        "sha256": "9908f5d88b087f2d0164afaedaf2fa242c76562eafdf68c95a0c6c135e0fcee3"
+      },
+      {
+        "name": "release.schema.json",
+        "version": "1.0.0",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/release.schema.json",
+        "sha256": "1be04217d7c6c36d9043c7f692531bb27de5dc2cb8e14aeb14294c46d5ecc315"
+      },
+      {
+        "name": "reticulation_edge.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/reticulation_edge.schema.json",
+        "sha256": "4b0cd03c7a2f6cfa430a77c631d241085f57eaeb61bbe2439f96410cfa0dcf7d"
+      },
+      {
+        "name": "sequence_record.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/sequence_record.schema.json",
+        "sha256": "3c51a5da974754466d02be5dab2c0b2eed2bc83083e02884cfd4d5ba92c99fed"
+      },
+      {
+        "name": "taxon.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/taxon.schema.json",
+        "sha256": "737caa0d0f138dff17f57dbfa6ff4c13d481e14b17c8ee0fe48eba081fdc1572"
+      },
+      {
+        "name": "taxon_mapping_assertion.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/taxon_mapping_assertion.schema.json",
+        "sha256": "bd6f85dde591d8ffc643f28557f80d869f6e282a4a9be66372b82fe251cce37d"
+      },
+      {
+        "name": "transcript.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/transcript.schema.json",
+        "sha256": "40736d81ec0ef9b787fb33713606ca59e2d9d39a34576f775d830c2861291109"
+      },
+      {
+        "name": "variant_observation.schema.json",
+        "version": "1.0.1",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/variant_observation.schema.json",
+        "sha256": "260f9b25147e7c01631d0890efe06e93f831dcdf13a84b7ee95ff80ce0637255"
+      }
+    ]
+  },
+  "gates": [
+    {
+      "gate_id": "G1_schema",
+      "passed": true,
+      "command": "python scripts/schema_gate.py --strict --json"
+    }
+  ],
+  "compat": {
+    "legacy_paths": [
+      "data/p53_panel_2026-12-17_phase2a"
+    ],
+    "legacy_digest": "sha256:204e2348bbeb57ac6f9821a19b606cbf1372ea64c30117324939b3dbbe506392",
+    "canonical_digest": "sha256:204e2348bbeb57ac6f9821a19b606cbf1372ea64c30117324939b3dbbe506392",
+    "content_match": true,
+    "pointer": null,
+    "layout": "flat"
+  }
+}

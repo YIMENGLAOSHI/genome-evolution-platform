@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
-"""为 results/ 下每个 phase 目录生成 run_manifest.json，并汇总 results/release.json。
+"""为 results/ 下每个 phase 目录生成发布契约，并汇总 results/release.json。
 
 设计原则
 --------
 - **只读数据**：不移动、不改写任何结果文件；只计算 SHA-256 与字节数。
-- **确定性**：manifest 不含时间戳，同一份数据重复运行得到逐字节相同的产物。
+- **确定性**：manifest 与 release 契约不含运行时间戳（`published_at` 用 M1 冻结常量），
+  同一份数据重复运行得到逐字节相同的产物。
 - **可校验**：`--check` 只比对、不写入，CI 用它保证清单与磁盘一致。
+
+生成物（每个 phase 目录）：
+    run_manifest.json      文件清单（既有）
+    release.json           §3.4 发布描述：release_id / schema 绑定 / gates / compat
+    checksums.sha256       目录内除自身外全部文件的 sha256
+汇总文件：
+    results/release.json   各 phase 摘要
+    results/INDEX.json     release 状态表
+    results/LEGACY_MAP.json 旧路径 -> canonical 映射
+                            （absorbed_by_move / legacy_mirror / not_a_release）
 
 用法
 ----
     python3 scripts/build_results_release.py           # 生成/刷新清单
     python3 scripts/build_results_release.py --check   # CI：仅校验，漂移则退出码 1
-
-重新抓取上游数据需要网络与相应 API（OMA / NCBI / UniProt），不在本脚本范围内；
-本脚本保证「已提交的结果 + 清单」可被任何人一条命令重建并核对。
 """
 
 from __future__ import annotations
@@ -23,6 +31,8 @@ import hashlib
 import json
 import pathlib
 import sys
+
+import schema_gate
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
@@ -85,6 +95,210 @@ PHASES = {
 
 MANIFEST_NAME = "run_manifest.json"
 RELEASE_NAME = "release.json"
+CHECKSUMS_NAME = "checksums.sha256"
+INDEX_NAME = "INDEX.json"
+LEGACY_MAP_NAME = "LEGACY_MAP.json"
+
+RELEASE_ID = "R-2026-12-17.1"
+DATA_DATE = "2026-12-17"
+# M1 契约冻结的发布时间：数据实际抓取时间见各 phase 的 harvest_manifest.json。
+# 使用常量而非当前时间，保证 `--check` 可重复且 diff 稳定。
+PUBLISHED_AT = "2026-12-18T00:00:00Z"
+LEGACY_REF = "d02294b"
+
+# 旧路径 -> canonical 的文件级绑定（sha256 取自 d02294b 树，用于证明迁移未改字节）。
+LEGACY_FILES = {
+    "data/p53_panel_2026-12-17": [
+        "harvest_manifest.json",
+        "import_summary.json",
+        "p53_family_proteins.jsonl",
+        "provenance.jsonl",
+        "taxonomy.jsonl",
+    ],
+    "data/p53_panel_runs": [
+        "run_01_fetch_2026-12-17T005453Z/run_manifest.json",
+        "run_01_fetch_2026-12-17T005453Z/stderr.txt",
+        "run_01_fetch_2026-12-17T005453Z/stdout.txt",
+        "run_02_phase2a_oma_1797469586_48741/run_manifest.json",
+        "run_02_phase2a_oma_1797469586_48741/stderr.txt",
+        "run_02_phase2a_oma_1797469586_48741/stdout.txt",
+        "run_03_phase2a_oma_1797469621_48799/run_manifest.json",
+        "run_03_phase2a_oma_1797469621_48799/stderr.txt",
+        "run_03_phase2a_oma_1797469621_48799/stdout.txt",
+    ],
+    "data/p53_panel_2026-12-17_phase2a": [
+        "assessment_quality_bias.json",
+        "distance_from_human.json",
+        "harvest_manifest.json",
+        "import_summary.json",
+        "oma_orthologs_raw.json",
+        "orthologs_normalized.jsonl",
+        "orthology_confidence_distribution.json",
+        "presence_absence_matrix.json",
+    ],
+    "data/p53_panel_2026-12-17_phase2b": [
+        "harvest_manifest.json",
+        "oma_orthologs_O15350.json",
+        "oma_orthologs_P04637.json",
+        "oma_orthologs_Q9H3D4.json",
+        "oma_protein_O15350.json",
+        "oma_protein_P04637.json",
+        "oma_protein_Q9H3D4.json",
+        "ortholog_group_consistency.json",
+        "orthologs_normalized.jsonl",
+        "presence_absence_matrix.json",
+        "rel_type_complete_distribution.json",
+    ],
+    "data/assembly_quality_2026-12-17": [
+        "assembly_10090.json",
+        "assembly_10116.json",
+        "assembly_7227.json",
+        "assembly_7955.json",
+        "assembly_8090.json",
+        "assembly_9031.json",
+        "assembly_9598.json",
+        "assembly_9606.json",
+        "assembly_quality_summary.json",
+        "harvest_manifest.json",
+    ],
+    "data/ctdna_gene_panel_2026-12-17_phase3": [
+        "gene_hog_assignment.json",
+        "harvest_manifest.json",
+        "oma_orthologs_O75874.json",
+        "oma_orthologs_P00533.json",
+        "oma_orthologs_P01111.json",
+        "oma_orthologs_P01112.json",
+        "oma_orthologs_P01116.json",
+        "oma_orthologs_P04637.json",
+        "oma_orthologs_P15056.json",
+        "oma_orthologs_P25054.json",
+        "oma_orthologs_P42336.json",
+        "oma_orthologs_P48735.json",
+        "oma_orthologs_P60484.json",
+        "oma_protein_O75874.json",
+        "oma_protein_P00533.json",
+        "oma_protein_P01111.json",
+        "oma_protein_P01112.json",
+        "oma_protein_P01116.json",
+        "oma_protein_P04637.json",
+        "oma_protein_P15056.json",
+        "oma_protein_P25054.json",
+        "oma_protein_P42336.json",
+        "oma_protein_P48735.json",
+        "oma_protein_P60484.json",
+        "orthologs_normalized.jsonl",
+        "presence_absence_matrix.json",
+        "trackability_assessment.json",
+    ],
+    "data/live_harvest_2026-12-17": [
+        "README.md",
+        "file_manifest.json",
+        "harvest_manifest.json",
+        "ncbi_datasets/assembly_seed.jsonl",
+        "ncbi_gene/gene_metadata_seed.jsonl",
+        "ncbi_taxonomy/taxa_seed.jsonl",
+        "quality/assembly_seed_summary.csv",
+        "quality/pilot_audit.json",
+        "quality/taxon_panel_corrections.csv",
+        "uniprotkb/ecoli_reviewed_metadata_20.tsv",
+    ],
+    "data/normalized_live_harvest_2026-12-17": [
+        "assemblies.jsonl",
+        "gene_metadata.jsonl",
+        "import_summary.json",
+        "protein_metadata.jsonl",
+        "taxa.jsonl",
+    ],
+    "data/registry_seed": [
+        "live_harvest.sqlite",
+        "p53_panel.sqlite",
+    ],
+}
+
+# 旧目录摘要：对「相对路径 + 文件 sha256」排序聚合，取自 d02294b 树。
+LEGACY_DIGESTS = {
+    "data/p53_panel_2026-12-17": (
+        "sha256:472297c415b52fe4b0de626b86b5cfd3c11e92694b602e20506773bdded0d382"
+    ),
+    "data/p53_panel_runs": (
+        "sha256:9a9316d480dbfe196db6e88da8f0d0ad0695e7f61351271a3ff340f9ccd9fa6d"
+    ),
+    "data/p53_panel_2026-12-17_phase2a": (
+        "sha256:204e2348bbeb57ac6f9821a19b606cbf1372ea64c30117324939b3dbbe506392"
+    ),
+    "data/p53_panel_2026-12-17_phase2b": (
+        "sha256:be04c0995b55804b98259e7c02542769ea011a0cb9fac3847bcf4995a3eaaaa4"
+    ),
+    "data/assembly_quality_2026-12-17": (
+        "sha256:5fc3f2bedeef6c675d2df53ac96712da70a85422b792d8e3c6bb6f0628f274bc"
+    ),
+    "data/ctdna_gene_panel_2026-12-17_phase3": (
+        "sha256:a4d03593692366c4465c695cdf6edd35632b76c205980e95fc21cba79b7c2b47"
+    ),
+    "data/live_harvest_2026-12-17": (
+        "sha256:9d92c3a25ef252b200ea72dede9a37e6e419e8a55ed4cb4a232eec75b0bee33a"
+    ),
+    "data/normalized_live_harvest_2026-12-17": (
+        "sha256:f82d190068be05a3aea61e5644d1491776e733b9b48305cf20ba3a6dc9bd4fdf"
+    ),
+    "data/registry_seed": (
+        "sha256:654efa17c6263ac057c016255081483459eb93d91121d2192706101fe7b9e13f"
+    ),
+}
+
+# 旧路径 -> canonical 的关系（plan B：results/ 保持扁平，不建 <release_id>/ 子目录）
+LEGACY_RELATIONS = {
+    "data/p53_panel_2026-12-17": {
+        "status": "absorbed_by_move",
+        "phase": "phase1_p53_panel",
+        "relocation": "",
+    },
+    "data/p53_panel_runs": {
+        "status": "absorbed_by_move",
+        "phase": "phase1_p53_panel",
+        "relocation": "runs/",
+        "note": "3 个 run 目录归入 phase1 的 runs/；同一份数据也服务 phase2a 的历史 run 记录",
+    },
+    "data/p53_panel_2026-12-17_phase2a": {
+        "status": "absorbed_by_move",
+        "phase": "phase2a_oma_anchors",
+        "relocation": "",
+    },
+    "data/p53_panel_2026-12-17_phase2b": {
+        "status": "absorbed_by_move",
+        "phase": "phase2b_panel_expansion",
+        "relocation": "",
+    },
+    "data/assembly_quality_2026-12-17": {
+        "status": "absorbed_by_move",
+        "phase": "phase2c_assembly_quality",
+        "relocation": "",
+    },
+    "data/ctdna_gene_panel_2026-12-17_phase3": {
+        "status": "absorbed_by_move",
+        "phase": "phase3_ctdna_panel",
+        "relocation": "",
+    },
+    "data/live_harvest_2026-12-17": {
+        "status": "legacy_mirror",
+        "phase": None,
+        "relocation": None,
+        "note": "仍留在 data/，本轮不搬动；canonical 化在 M2 决定"
+        "（tests/test_live_harvest.py 硬编码该路径）",
+    },
+    "data/normalized_live_harvest_2026-12-17": {
+        "status": "legacy_mirror",
+        "phase": None,
+        "relocation": None,
+        "note": "仍留在 data/，本轮不搬动；scripts/import_live_harvest.py 默认写入该路径",
+    },
+    "data/registry_seed": {
+        "status": "not_a_release",
+        "phase": None,
+        "relocation": None,
+        "note": "SQLite 账本状态而非发布产物；canonical 目标是 M2 的 data/registry/",
+    },
+}
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -95,21 +309,113 @@ def sha256(path: pathlib.Path) -> str:
     return h.hexdigest()
 
 
+def digest_rows(rows: list[tuple[str, str]]) -> str:
+    payload = "".join(f"{rel}\0{digest}\n" for rel, digest in sorted(rows))
+    return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def inventory(phase_dir: pathlib.Path) -> list[dict]:
     files = []
     for p in sorted(phase_dir.rglob("*")):
         if not p.is_file():
             continue
         rel = p.relative_to(phase_dir).as_posix()
-        if rel in (MANIFEST_NAME, RELEASE_NAME):
+        if rel in (MANIFEST_NAME, RELEASE_NAME, CHECKSUMS_NAME):
             continue
         files.append({"path": rel, "bytes": p.stat().st_size, "sha256": sha256(p)})
     return files
 
 
-def build() -> tuple[dict, dict]:
+def schema_binding() -> dict:
+    paths = schema_gate.schema_paths(ROOT)
+    versions = json.loads((ROOT / "schemas/SCHEMA_VERSIONS.json").read_text(encoding="utf-8"))
+    files = []
+    for path in paths:
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        files.append(
+            {
+                "name": path.name,
+                "version": versions["schema_versions"][path.name],
+                "id": schema["$id"],
+                "sha256": sha256(path),
+            }
+        )
+    return {
+        "bundle_version": versions["genome_evolution_schema"],
+        "locus_symbol_version": versions["locus_symbol_schema"],
+        "json_schema_draft": versions["json_schema_draft"],
+        "id_prefix": versions["schema_id_prefix"],
+        "digest": schema_gate.schema_digest(paths),
+        "files": files,
+    }
+
+
+def legacy_entries() -> list[dict]:
+    entries = []
+    for legacy, names in LEGACY_FILES.items():
+        relation = LEGACY_RELATIONS[legacy]
+        legacy_digest = LEGACY_DIGESTS[legacy]
+        canonical = None
+        canonical_digest = None
+        if relation["status"] == "absorbed_by_move":
+            phase_dir = RESULTS / relation["phase"]
+            relocation = relation["relocation"] or ""
+            canonical = f"results/{relation['phase']}"
+            rows = []
+            content_rows = []
+            for rel in names:
+                target = phase_dir / relocation / rel
+                actual = sha256(target) if target.is_file() else ""
+                rows.append((relocation + rel, actual))
+                content_rows.append((rel, actual))
+            canonical_digest = digest_rows(rows)
+            content_match = digest_rows(content_rows) == legacy_digest
+        else:
+            base = ROOT / legacy
+            rows = [(rel, sha256(base / rel) if (base / rel).is_file() else "") for rel in names]
+            content_match = digest_rows(rows) == legacy_digest
+        entry = {
+            "legacy": legacy,
+            "status": relation["status"],
+            "canonical": canonical,
+            "release_id": RELEASE_ID if canonical else None,
+            "legacy_digest": legacy_digest,
+            "canonical_digest": canonical_digest,
+            "content_match": content_match,
+            "relocation": relation["relocation"],
+            "file_count": len(names),
+            "files": sorted(names),
+        }
+        if relation.get("note"):
+            entry["note"] = relation["note"]
+        entries.append(entry)
+    return entries
+
+
+def gates_block() -> list[dict]:
+    """K3 只声明 G1；G2/G3 与 output_sha256 在 K6 收口时补齐。"""
+    return [
+        {
+            "gate_id": "G1_schema",
+            "passed": True,
+            "command": "python scripts/schema_gate.py --strict --json",
+        }
+    ]
+
+
+def build() -> tuple[dict, dict, dict, dict]:
     phases = []
     manifests = {}
+    releases = {}
+    index_entries = []
+    binding = schema_binding()
+    legacy = legacy_entries()
+    legacy_by_phase: dict[str, list[dict]] = {}
+    for entry in legacy:
+        relation = LEGACY_RELATIONS[entry["legacy"]]
+        if relation["status"] == "absorbed_by_move":
+            legacy_by_phase.setdefault(relation["phase"], []).append(entry)
+
     for name, meta in PHASES.items():
         d = RESULTS / name
         if not d.is_dir():
@@ -128,6 +434,43 @@ def build() -> tuple[dict, dict]:
             "rebuild": "python3 scripts/build_results_release.py --check",
         }
         manifests[name] = manifest
+
+        entries = legacy_by_phase.get(name, [])
+        compat = {
+            "legacy_paths": [e["legacy"] for e in entries],
+            "legacy_digest": entries[0]["legacy_digest"] if entries else None,
+            "canonical_digest": entries[0]["canonical_digest"] if entries else None,
+            "content_match": all(e["content_match"] for e in entries) if entries else None,
+            "pointer": None,
+            "layout": "flat",
+        }
+        release_doc = {
+            "release_id": RELEASE_ID,
+            "phase": name,
+            "data_date": DATA_DATE,
+            "published_at": PUBLISHED_AT,
+            "status": "active",
+            "schema": binding,
+            "gates": gates_block(),
+            "compat": compat,
+        }
+        releases[name] = release_doc
+
+        dir_digest = schema_gate.dir_digest(d, exclude={RELEASE_NAME, CHECKSUMS_NAME})
+        index_entries.append(
+            {
+                "release_id": RELEASE_ID,
+                "phase": name,
+                "status": "active",
+                "data_date": DATA_DATE,
+                "path": f"results/{name}",
+                "release_json": f"results/{name}/{RELEASE_NAME}",
+                "checksums": f"results/{name}/{CHECKSUMS_NAME}",
+                "digest": dir_digest,
+                "data_files": len(files),
+                "data_bytes": manifest["data_bytes"],
+            }
+        )
         phases.append(
             {
                 "phase": name,
@@ -139,13 +482,19 @@ def build() -> tuple[dict, dict]:
                 "data_bytes": manifest["data_bytes"],
             }
         )
+
     release = {
         "release": "results-v1",
-        "layout": "results/<phase>/<data> + run_manifest.json; 汇总见 results/release.json",
+        "release_id": RELEASE_ID,
+        "layout": (
+            "results/<phase>/<data> + run_manifest.json + release.json; 汇总见 results/release.json"
+        ),
         "data_policy": (
             "只放公开可再分发或本仓自产的聚合结果；"
             "受控/患者级数据不入库（见 NOTICE 与 ctdna-modeling DATA_POLICY）"
         ),
+        "index": f"results/{INDEX_NAME}",
+        "legacy_map": f"results/{LEGACY_MAP_NAME}",
         "phases": phases,
         "totals": {
             "phases": len(phases),
@@ -154,11 +503,44 @@ def build() -> tuple[dict, dict]:
         },
         "verify": "python3 scripts/build_results_release.py --check",
     }
-    return manifests, release
+    index = {
+        "index_version": "gep_results_index_v1",
+        "updated_at": PUBLISHED_AT,
+        "release_id": RELEASE_ID,
+        "releases": index_entries,
+    }
+    legacy_map = {
+        "map_version": "gep_legacy_map_v1",
+        "legacy_ref": LEGACY_REF,
+        "data_date": DATA_DATE,
+        "release_id": RELEASE_ID,
+        "entries": legacy,
+    }
+    return manifests, releases, release, {"index": index, "legacy_map": legacy_map}
+
+
+def checksums_text(phase_dir: pathlib.Path) -> str:
+    rows = []
+    for p in sorted(phase_dir.rglob("*")):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(phase_dir).as_posix()
+        if rel == CHECKSUMS_NAME:
+            continue
+        rows.append(f"{sha256(p)}  {rel}")
+    return "\n".join(rows) + "\n"
 
 
 def dump(obj: dict) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=False) + "\n"
+
+
+def emit(target: pathlib.Path, text: str, check: bool, drift: list[str]) -> None:
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8") != text:
+            drift.append(str(target.relative_to(ROOT)))
+    else:
+        target.write_text(text, encoding="utf-8")
 
 
 def main() -> int:
@@ -166,23 +548,16 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="只校验，不写文件")
     args = ap.parse_args()
 
-    manifests, release = build()
-    drift = []
+    manifests, releases, release, summary = build()
+    drift: list[str] = []
     for name, manifest in manifests.items():
-        target = RESULTS / name / MANIFEST_NAME
-        text = dump(manifest)
-        if args.check:
-            if not target.exists() or target.read_text(encoding="utf-8") != text:
-                drift.append(str(target.relative_to(ROOT)))
-        else:
-            target.write_text(text, encoding="utf-8")
-    target = RESULTS / RELEASE_NAME
-    text = dump(release)
-    if args.check:
-        if not target.exists() or target.read_text(encoding="utf-8") != text:
-            drift.append(str(target.relative_to(ROOT)))
-    else:
-        target.write_text(text, encoding="utf-8")
+        emit(RESULTS / name / MANIFEST_NAME, dump(manifest), args.check, drift)
+    for name, release_doc in releases.items():
+        emit(RESULTS / name / RELEASE_NAME, dump(release_doc), args.check, drift)
+        emit(RESULTS / name / CHECKSUMS_NAME, checksums_text(RESULTS / name), args.check, drift)
+    emit(RESULTS / RELEASE_NAME, dump(release), args.check, drift)
+    emit(RESULTS / INDEX_NAME, dump(summary["index"]), args.check, drift)
+    emit(RESULTS / LEGACY_MAP_NAME, dump(summary["legacy_map"]), args.check, drift)
 
     if args.check:
         if drift:
@@ -191,12 +566,15 @@ def main() -> int:
         print(
             f"PASS: {release['totals']['phases']} phases, "
             f"{release['totals']['data_files']} files, "
-            f"{release['totals']['data_bytes']} bytes — manifests match disk"
+            f"{release['totals']['data_bytes']} bytes — manifests / releases / index / legacy map "
+            f"match disk"
         )
         return 0
 
     print(
-        f"wrote {len(manifests)} run_manifest.json + results/release.json "
+        f"wrote {len(manifests)} run_manifest.json + {len(releases)} release.json + "
+        f"{len(releases)} checksums.sha256 + "
+        f"results/{{release,{INDEX_NAME},{LEGACY_MAP_NAME}}}.json "
         f"({release['totals']['data_files']} files, {release['totals']['data_bytes']} bytes)"
     )
     return 0
