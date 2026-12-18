@@ -1,0 +1,48 @@
+{
+  "release": "results-v1",
+  "layout": "results/<phase>/<data> + run_manifest.json; 汇总见 results/release.json",
+  "data_policy": "只放公开可再分发或本仓自产的聚合结果；受控/患者级数据不入库（见 NOTICE 与 ctdna-modeling DATA_POLICY）",
+  "phases": [
+    {
+      "phase": "phase1_p53_panel",
+      "manifest": "phase1_p53_panel/run_manifest.json",
+      "manifest_sha256": "fda410fa83c5ca1a81869d44edd4a71a74b1facb2565e5fd9ad101901b11fe94",
+      "data_files": 14,
+      "data_bytes": 22551
+    },
+    {
+      "phase": "phase2a_oma_anchors",
+      "manifest": "phase2a_oma_anchors/run_manifest.json",
+      "manifest_sha256": "1d388a4cd20c8e7b6e40a2323c30eea33a0909d6a7a98b365ce1378701a7ab0f",
+      "data_files": 8,
+      "data_bytes": 317780
+    },
+    {
+      "phase": "phase2b_panel_expansion",
+      "manifest": "phase2b_panel_expansion/run_manifest.json",
+      "manifest_sha256": "b66dfe79408f348fad26f8f844d6928fadfcf1b808c10c015a558b88ffa7ccd3",
+      "data_files": 11,
+      "data_bytes": 938707
+    },
+    {
+      "phase": "phase2c_assembly_quality",
+      "manifest": "phase2c_assembly_quality/run_manifest.json",
+      "manifest_sha256": "7a40c2fd176358442c034edd4e58cd9092184a5b5d439a6eb5ecbc58b1ee01e2",
+      "data_files": 10,
+      "data_bytes": 50715
+    },
+    {
+      "phase": "phase3_ctdna_panel",
+      "manifest": "phase3_ctdna_panel/run_manifest.json",
+      "manifest_sha256": "d394e56fc89c72f5e15e9e66bc7423edce8f4cedf7018f91b987dfa98918aabc",
+      "data_files": 27,
+      "data_bytes": 11330771
+    }
+  ],
+  "totals": {
+    "phases": 5,
+    "data_files": 70,
+    "data_bytes": 12660524
+  },
+  "verify": "python3 scripts/build_results_release.py --check"
+}

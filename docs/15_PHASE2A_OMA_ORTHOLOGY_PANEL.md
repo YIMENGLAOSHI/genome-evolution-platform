@@ -2,7 +2,7 @@
 
 - **运行时间**：2026-12-17T01:07:02Z（UTC）
 - **脚本**：[fetch_oma_orthology.py](file:///workspace/genome-evolution-platform/scripts/fetch_oma_orthology.py) / [import_phase2a.py](file:///workspace/genome-evolution-platform/scripts/import_phase2a.py)
-- **Provenance run_manifest**：`data/p53_panel_runs/run_03_phase2a_oma_*/run_manifest.json`（run_id: `toolrun:e1f8569b37224aee8b32af3496335791`）
+- **Provenance run_manifest**：`results/phase1_p53_panel/runs/run_03_phase2a_oma_*/run_manifest.json`（run_id: `toolrun:e1f8569b37224aee8b32af3496335791`）
 - **SQLite registry**：`data/registry_seed/phase2a_oma.sqlite`（phase2a_oma_orthologs: 157 条；phase2a_presence_absence: 1 条）
 - **锚点**：人 TP53 UniProt P04637（canonicalid=P53_HUMAN, OMA group 1458663, HOG:F0782425.2c.7a）
 
@@ -130,7 +130,7 @@ python3 scripts/import_phase2a.py       # 幂等
 
 # provenance runner 可选
 python3 scripts/run_tool.py \
-  --run-dir data/p53_panel_runs/<new_dir> \
+  --run-dir results/phase1_p53_panel/runs/<new_dir> \
   --software-id precomputed_orthology_lookup \
   --software-version "OMA browser API 2027 + genome-evolution-platform:fetch_oma_orthology.py" \
   -- python3 scripts/fetch_oma_orthology.py --overwrite

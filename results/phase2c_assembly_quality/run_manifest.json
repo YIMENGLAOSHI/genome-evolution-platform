@@ -1,0 +1,69 @@
+{
+  "phase": "phase2c_assembly_quality",
+  "title": "Phase 2C · 装配质量过滤",
+  "status": "executed",
+  "source_docs": [
+    "docs/17_PHASE2C_ASSEMBLY_QUALITY.md"
+  ],
+  "producer_scripts": [
+    "scripts/fetch_assembly_quality.py"
+  ],
+  "data_files": 10,
+  "data_bytes": 50715,
+  "files": [
+    {
+      "path": "assembly_10090.json",
+      "bytes": 4867,
+      "sha256": "486a9a45299e635fff97ca1edb80c3d5f81fa5b85b9e42d955f9c31ec13fc52c"
+    },
+    {
+      "path": "assembly_10116.json",
+      "bytes": 5566,
+      "sha256": "d720ae8adc6093015773c1309cf36c808f149dea9381f691dab637bd0bb1d244"
+    },
+    {
+      "path": "assembly_7227.json",
+      "bytes": 4807,
+      "sha256": "c07b62135965b65b6a3bece54d9e70e89dc639833545acc40f4c20d6932a6445"
+    },
+    {
+      "path": "assembly_7955.json",
+      "bytes": 4947,
+      "sha256": "79d1bfa32b6977e2238b4695704b68f3907f923a42cb7fa2dc9da940f91336ea"
+    },
+    {
+      "path": "assembly_8090.json",
+      "bytes": 5934,
+      "sha256": "1576b75d58086c24aeb07d5e63402716a15a61ef65029169e352cc98e5beb31c"
+    },
+    {
+      "path": "assembly_9031.json",
+      "bytes": 4887,
+      "sha256": "49f067633ea80c848d7473465c893d046e8c582a47541170ac91f624824bd765"
+    },
+    {
+      "path": "assembly_9598.json",
+      "bytes": 5462,
+      "sha256": "77b91d7115dc0ad95135bd2f2db65c792f63d244040fb176ab49f4017cc60c4b"
+    },
+    {
+      "path": "assembly_9606.json",
+      "bytes": 5075,
+      "sha256": "5c0da85053166046dd6971e5349fd987e69538ad97f706633e1b962065466ffd"
+    },
+    {
+      "path": "assembly_quality_summary.json",
+      "bytes": 8160,
+      "sha256": "094f11ee777cfde600a65c007fc84d7dcd7dc575f24bb73403fd05998a84cf76"
+    },
+    {
+      "path": "harvest_manifest.json",
+      "bytes": 1010,
+      "sha256": "b6a326251408aa4f7eb37a4c1c04fc6032ecf5e677403f64adbce8998c982c07"
+    }
+  ],
+  "notes": [
+    "NCBI Datasets 元数据，公开可再分发"
+  ],
+  "rebuild": "python3 scripts/build_results_release.py --check"
+}

@@ -1,4 +1,4 @@
-.PHONY: test schemas lint validate catalog check demo compile manifest clean
+.PHONY: test schemas lint results results-check validate catalog check demo compile manifest clean
 
 test:
 	PYTHONPATH=src python -m pytest -q
@@ -13,11 +13,18 @@ schemas:
 # 兼容旧名：validate = schemas
 validate: schemas
 
+results:
+	python scripts/build_results_release.py
+
+# 只校验 results/ 清单与磁盘一致（CI 用）
+results-check:
+	python scripts/build_results_release.py --check
+
 catalog:
 	python scripts/validate_catalogs.py
 
 # 一条命令跑齐 CI 三项：lint + pytest + schema
-check: lint test schemas
+check: lint test schemas results-check
 
 demo:
 	PYTHONPATH=src python scripts/build_synthetic_registry.py

@@ -20,7 +20,7 @@
 输入：
   9 个 HUMAN UniProt accession
 输出：
-  data/ctdna_gene_panel_2026-12-17_phase3/
+  results/phase3_ctdna_panel/
     oma_orthologs_{GENEACC}.json       每个基因的 orthologs 原始 JSON
     oma_protein_{GENEACC}.json         每个基因的 protein 端点原始 JSON
     orthologs_normalized.jsonl          9 基因合并的契约层归一化记录

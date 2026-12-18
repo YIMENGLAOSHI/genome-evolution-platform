@@ -1,0 +1,60 @@
+{
+  "phase": "phase2a_oma_anchors",
+  "title": "Phase 2A · OMA 三锚点同源面板",
+  "status": "executed",
+  "source_docs": [
+    "docs/15_PHASE2A_OMA_ORTHOLOGY_PANEL.md"
+  ],
+  "producer_scripts": [
+    "scripts/fetch_oma_orthology.py",
+    "scripts/import_phase2a.py"
+  ],
+  "data_files": 8,
+  "data_bytes": 317780,
+  "files": [
+    {
+      "path": "assessment_quality_bias.json",
+      "bytes": 3428,
+      "sha256": "a033787b27452b506a79fb7dd9369d2a0cf9c6b060f179f44595f0c178b00f98"
+    },
+    {
+      "path": "distance_from_human.json",
+      "bytes": 49429,
+      "sha256": "32ea998ed5e2ec555c11c76b115d922046d150dcb57514615c75225f51bf9dff"
+    },
+    {
+      "path": "harvest_manifest.json",
+      "bytes": 1541,
+      "sha256": "fb52a663224a033e08fa0678c51d57b85672cf293394527dd79a1f3435aab229"
+    },
+    {
+      "path": "import_summary.json",
+      "bytes": 993,
+      "sha256": "a1a00bbc6d632d20978589310bfc65d79f93039f850e7b70892e77c01cb63084"
+    },
+    {
+      "path": "oma_orthologs_raw.json",
+      "bytes": 86455,
+      "sha256": "065b134dfc99ffce405ea5a84ec0122572a95914ba658673157b397cf03a5363"
+    },
+    {
+      "path": "orthologs_normalized.jsonl",
+      "bytes": 114757,
+      "sha256": "a8e4648c655af40d567ffb014253ae62cc801e344d4502cce2a263aa7c6c143f"
+    },
+    {
+      "path": "orthology_confidence_distribution.json",
+      "bytes": 48,
+      "sha256": "559f372e4cbddc8d481b3f3aa3894e9199fe272aba0ebcc24f2d90b902f8a94d"
+    },
+    {
+      "path": "presence_absence_matrix.json",
+      "bytes": 61129,
+      "sha256": "a6eea068f32cbf2285a661239fab434b4fc69fc7bf261ae8cecf1a86bf047756"
+    }
+  ],
+  "notes": [
+    "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发"
+  ],
+  "rebuild": "python3 scripts/build_results_release.py --check"
+}

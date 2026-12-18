@@ -18,7 +18,7 @@ Phase 2a 只用 TP53 (P04637) 单锚点；Phase 2b 加 TP63 (Q9H3D4) 和 TP73 (O
   TP63  Q9H3D4  HUMAN TP63  OMA group 1457195, HOG F0805998.2a
   TP73  O15350  HUMAN TP73  OMA group 1458661, HOG F0805998.2b
 输出：
-  data/p53_panel_2026-12-17_phase2b/
+  results/phase2b_panel_expansion/
     oma_orthologs_{ACC}.json              每个锚点的 OMA REST 原始 JSON
     oma_protein_{ACC}.json                每个锚点自身 protein 端点 JSON
     orthologs_normalized.jsonl            三锚点合并的契约层归一化记录
