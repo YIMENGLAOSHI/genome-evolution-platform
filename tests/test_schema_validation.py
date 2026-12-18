@@ -9,7 +9,8 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def test_all_schemas_are_valid_draft_2020_12():
     schemas=list((ROOT/"schemas").glob("*.schema.json"))
-    assert len(schemas) == 30
+    records=set(json.loads((ROOT/"schemas/SCHEMA_VERSIONS.json").read_text(encoding="utf-8"))["records"])
+    assert {path.name for path in schemas} == records
     for path in schemas:
         Draft202012Validator.check_schema(json.loads(path.read_text(encoding="utf-8")))
 

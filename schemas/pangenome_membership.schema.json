@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/genome-evolution/schemas/pangenome_membership.schema.json",
+  "$id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/pangenome_membership.schema.json",
   "title": "Pangenome graph path or gene-cluster membership",
   "type": "object",
   "additionalProperties": false,
