@@ -29,10 +29,9 @@ results/phase*/*
 !results/phase*/run_manifest.json
 !results/phase*/release.json
 !results/phase*/checksums.sha256
-# Phase 4 面板：紧凑同源记录与汇总需要入库（§2.2 嵌套布局，路径随 release_id 同步）
-!results/phase4_driver_trackability/
-!results/phase4_driver_trackability/R-2026-12-17.1/
-!results/phase4_driver_trackability/R-2026-12-17.1/**
+# §2.2 嵌套布局：所有相位的 <release_id>/ 与 artifacts/ 需要入库
+!results/phase*/R-2026-12-17.1/
+!results/phase*/R-2026-12-17.1/**
 .DS_Store
 Thumbs.db
 external/
