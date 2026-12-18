@@ -6,6 +6,9 @@ test:
 lint:
 	ruff check src tests scripts integration
 
+format-check:
+	ruff format --check src tests scripts integration
+
 schemas:
 	python scripts/validate_release.py
 	python scripts/validate_catalogs.py
@@ -30,8 +33,8 @@ panel-check:
 catalog:
 	python scripts/validate_catalogs.py
 
-# 一条命令跑齐 CI 三项：lint + pytest + schema
-check: lint test schemas results-check
+# 一条命令跑齐 CI 三项：lint + format + pytest + schema
+check: lint format-check test schemas results-check
 
 demo:
 	PYTHONPATH=src python scripts/build_synthetic_registry.py

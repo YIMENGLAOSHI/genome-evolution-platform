@@ -49,3 +49,6 @@ jobs:
 
       - name: G3 静态检查（ruff check）
         run: ruff check src tests scripts integration
+
+      - name: G3b 格式化门（ruff format --check）
+        run: ruff format --check src tests scripts integration
