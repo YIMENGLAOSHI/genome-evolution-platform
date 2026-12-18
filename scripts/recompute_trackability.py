@@ -9,6 +9,7 @@
     python3 scripts/recompute_trackability.py            # 复算并比对
     python3 scripts/recompute_trackability.py --check    # CI 用（同上，语义更明确）
 """
+
 from __future__ import annotations
 
 import argparse
@@ -60,11 +61,19 @@ def main() -> int:
             gene = row["gene"]
             mine = recomputed.get(gene)
             if not mine:
-                diffs.append({"gene": gene, "field": "missing_compact", "expected": "row", "got": None})
+                diffs.append(
+                    {"gene": gene, "field": "missing_compact", "expected": "row", "got": None}
+                )
                 continue
-            for field in ("uniprot", "n_ortholog_records", "n_species",
-                          "n_model_species_hit", "model_species_hits",
-                          "rel_type_counts", "trackable"):
+            for field in (
+                "uniprot",
+                "n_ortholog_records",
+                "n_species",
+                "n_model_species_hit",
+                "model_species_hits",
+                "rel_type_counts",
+                "trackable",
+            ):
                 expected = row[field]
                 got = str(mine[field])
                 if expected != got:
@@ -80,7 +89,9 @@ def main() -> int:
             expect = bool(mine and int(tid) in set(mine["taxa"]))
             if bool(value) != expect:
                 cell_diffs += 1
-                diffs.append({"gene": gene, "field": f"matrix[{tid}]", "csv": value, "recomputed": expect})
+                diffs.append(
+                    {"gene": gene, "field": f"matrix[{tid}]", "csv": value, "recomputed": expect}
+                )
 
     report = {
         "status": "match" if not diffs else "mismatch",
@@ -92,10 +103,13 @@ def main() -> int:
         "method": "从 oma_compact_*.json 原始记录独立重算（不复用抓取脚本代码）",
     }
     (OUT / "recompute_diff.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{report['status'].upper()}: genes={report['genes_compared']} "
-          f"fields={report['fields_compared']} matrix_cells={report['matrix_cells_compared']} "
-          f"diffs={len(diffs)}")
+        json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    print(
+        f"{report['status'].upper()}: genes={report['genes_compared']} "
+        f"fields={report['fields_compared']} matrix_cells={report['matrix_cells_compared']} "
+        f"diffs={len(diffs)}"
+    )
     return 0 if not diffs else 1
 
 

@@ -3,6 +3,7 @@
 锁定 `integration/ctdna_modeling/ctdna_bridge.add_locus_context` 的输出字段，
 避免下游（ctdna-modeling 的 locus_context_consumer）在字段层面被动破坏。
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -11,10 +12,22 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 CONTRACT_KEYS = (
-    "locus_id", "genome_build", "assembly_accession", "taxon_id", "mutation_class",
-    "sbs96", "cpg_context", "gc_fraction", "repeat_status", "mappability_score",
-    "platform", "library_chemistry", "umi_mode", "read_orientation",
-    "schema_version", "schema_fingerprint",
+    "locus_id",
+    "genome_build",
+    "assembly_accession",
+    "taxon_id",
+    "mutation_class",
+    "sbs96",
+    "cpg_context",
+    "gc_fraction",
+    "repeat_status",
+    "mappability_score",
+    "platform",
+    "library_chemistry",
+    "umi_mode",
+    "read_orientation",
+    "schema_version",
+    "schema_fingerprint",
 )
 
 

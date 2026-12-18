@@ -99,7 +99,9 @@ def verify_release(root: Path, release_dir: Path, verify_only: bool = False) -> 
         except ImportError as exc:
             raise RuntimeError("jsonschema 未安装：pip install -e '.[test,validation]'") from exc
         schema = json.loads((root / "schemas/release.schema.json").read_text(encoding="utf-8"))
-        for err in sorted(Draft202012Validator(schema).iter_errors(release), key=lambda e: list(e.path)):
+        for err in sorted(
+            Draft202012Validator(schema).iter_errors(release), key=lambda e: list(e.path)
+        ):
             errors.append(f"release.json 不符合 release.schema.json：{err.message}")
 
     # 1) checksums.sha256 全量比对
@@ -123,7 +125,9 @@ def verify_release(root: Path, release_dir: Path, verify_only: bool = False) -> 
             errors.append(f"文件未被 checksums 覆盖：{rel}")
 
     # 2) 目录摘要（排除 checksums.sha256 与 pointer）
-    computed = schema_gate.dir_digest(release_dir, exclude={"checksums.sha256", "RELEASE_POINTER.json"})
+    computed = schema_gate.dir_digest(
+        release_dir, exclude={"checksums.sha256", "RELEASE_POINTER.json"}
+    )
     compat = release.get("compat") or {}
     recorded = compat.get("canonical_digest") or compat.get("legacy_digest")
     if recorded and recorded != computed:
@@ -142,7 +146,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="仓级契约校验 / 单个 release 只读复算")
     parser.add_argument("--root", default=str(ROOT), help="仓库根目录（默认本仓）")
     parser.add_argument("--release", help="release 目录（如 results/phase3_ctdna_panel）")
-    parser.add_argument("--verify-only", action="store_true", help="只做只读复算（checksums + digest）")
+    parser.add_argument(
+        "--verify-only", action="store_true", help="只做只读复算（checksums + digest）"
+    )
     args = parser.parse_args(argv)
 
     root = Path(args.root).resolve()

@@ -2,18 +2,24 @@
 """Import Phase 2a OMA orthology panel into SQLite registry (幂等).
 
 输入: scripts/fetch_oma_orthology.py 的输出目录（默认 results/phase2a_oma_anchors/）
-后端: genome-evolution-platform SQLiteRegistryStore（与 import_live_harvest / import_p53_panel 相同）
+后端: genome-evolution-platform SQLiteRegistryStore（与 import_live_harvest / import_p53_panel
+相同）
 幂等策略: record_id 唯一；相同 record_id + 相同 payload → no-op；不同 payload → raise
 契约层: 内部标准名 = fetch_oma_orthology.py 里 REQUIRED_NORMALIZED 常量。
 """
+
 from __future__ import annotations
-import argparse, hashlib, json, sys
+
+import argparse
+import hashlib
+import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from genome_evolution.registry.sqlite_store import SQLiteRegistryStore
+from genome_evolution.registry.sqlite_store import SQLiteRegistryStore  # noqa: E402
 
 
 def sha256_file(p: Path) -> str:
@@ -40,14 +46,19 @@ def main() -> int:
         return 2
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    norm = [json.loads(l) for l in norm_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    norm = [
+        json.loads(line)
+        for line in norm_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
 
     store = SQLiteRegistryStore(db)
     inserted = 0
     for r in norm:
         inserted += int(store.append("phase2a_oma_orthologs", r))
 
-    # 另外把 presence-absence matrix 作为一个 collection 存进去（record_id = PANEL:{anchor_accession}）
+    # 另外把 presence-absence matrix 作为一个 collection 存进去
+    # （record_id = PANEL:{anchor_accession}）
     pa = json.loads((ph2a / "presence_absence_matrix.json").read_text(encoding="utf-8"))
     pa_record = {
         "record_id": f"PANEL:{manifest['anchor_accession']}",
@@ -89,7 +100,9 @@ def main() -> int:
             "concept for self); missing species marked NOT_FOUND (not constructed)."
         ),
     }
-    (ph2a / "import_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ph2a / "import_summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     print(json.dumps(summary, ensure_ascii=False))
     return 0
 

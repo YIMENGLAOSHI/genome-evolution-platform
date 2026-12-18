@@ -15,6 +15,7 @@
 重新抓取上游数据需要网络与相应 API（OMA / NCBI / UniProt），不在本脚本范围内；
 本脚本保证「已提交的结果 + 清单」可被任何人一条命令重建并核对。
 """
+
 from __future__ import annotations
 
 import argparse
@@ -30,8 +31,11 @@ PHASES = {
     "phase1_p53_panel": {
         "title": "Phase 1 · p53 家族 live metadata 面板",
         "docs": ["docs/14_PHASE1_LIVE_P53_PANEL.md"],
-        "producers": ["scripts/fetch_p53_panel.py", "scripts/import_p53_panel.py",
-                      "scripts/run_tool.py"],
+        "producers": [
+            "scripts/fetch_p53_panel.py",
+            "scripts/import_p53_panel.py",
+            "scripts/run_tool.py",
+        ],
         "status": "executed",
         "notes": ["provenance 运行目录在 runs/（run_manifest 由 run_tool.py 生成）"],
     },
@@ -61,17 +65,21 @@ PHASES = {
         "docs": ["docs/18_PHASE3_ctDNA_PANEL.md"],
         "producers": ["scripts/fetch_phase3_ctdna_panel.py"],
         "status": "executed",
-        "notes": ["8 物种 × 11 基因；KRAS/BRAF 在 OMA 无分组（NOT_TRACKABLE）",
-                  "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发"],
+        "notes": [
+            "8 物种 × 11 基因；KRAS/BRAF 在 OMA 无分组（NOT_TRACKABLE）",
+            "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发",
+        ],
     },
     "phase4_driver_trackability": {
         "title": "Phase 4 · ~100 驱动基因跨物种可追踪性面板",
         "docs": ["docs/19_PHASE4_DRIVER_PANEL.md"],
         "producers": ["scripts/fetch_driver_panel.py", "scripts/recompute_trackability.py"],
         "status": "executed",
-        "notes": ["OMA 预计算同源 + UniProt accession 解析；独立复算见 recompute_diff.json",
-                  "OMA 未建组的基因记 not_fetched，不代表不可跨物种研究",
-                  "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发"],
+        "notes": [
+            "OMA 预计算同源 + UniProt accession 解析；独立复算见 recompute_diff.json",
+            "OMA 未建组的基因记 not_fetched，不代表不可跨物种研究",
+            "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发",
+        ],
     },
 }
 
@@ -120,18 +128,24 @@ def build() -> tuple[dict, dict]:
             "rebuild": "python3 scripts/build_results_release.py --check",
         }
         manifests[name] = manifest
-        phases.append({
-            "phase": name,
-            "manifest": f"{name}/{MANIFEST_NAME}",
-            "manifest_sha256": hashlib.sha256(
-                json.dumps(manifest, ensure_ascii=False, indent=2).encode()).hexdigest(),
-            "data_files": len(files),
-            "data_bytes": manifest["data_bytes"],
-        })
+        phases.append(
+            {
+                "phase": name,
+                "manifest": f"{name}/{MANIFEST_NAME}",
+                "manifest_sha256": hashlib.sha256(
+                    json.dumps(manifest, ensure_ascii=False, indent=2).encode()
+                ).hexdigest(),
+                "data_files": len(files),
+                "data_bytes": manifest["data_bytes"],
+            }
+        )
     release = {
         "release": "results-v1",
         "layout": "results/<phase>/<data> + run_manifest.json; 汇总见 results/release.json",
-        "data_policy": "只放公开可再分发或本仓自产的聚合结果；受控/患者级数据不入库（见 NOTICE 与 ctdna-modeling DATA_POLICY）",
+        "data_policy": (
+            "只放公开可再分发或本仓自产的聚合结果；"
+            "受控/患者级数据不入库（见 NOTICE 与 ctdna-modeling DATA_POLICY）"
+        ),
         "phases": phases,
         "totals": {
             "phases": len(phases),
@@ -174,13 +188,17 @@ def main() -> int:
         if drift:
             print("DRIFT: " + ", ".join(drift))
             return 1
-        print(f"PASS: {release['totals']['phases']} phases, "
-              f"{release['totals']['data_files']} files, "
-              f"{release['totals']['data_bytes']} bytes — manifests match disk")
+        print(
+            f"PASS: {release['totals']['phases']} phases, "
+            f"{release['totals']['data_files']} files, "
+            f"{release['totals']['data_bytes']} bytes — manifests match disk"
+        )
         return 0
 
-    print(f"wrote {len(manifests)} run_manifest.json + results/release.json "
-          f"({release['totals']['data_files']} files, {release['totals']['data_bytes']} bytes)")
+    print(
+        f"wrote {len(manifests)} run_manifest.json + results/release.json "
+        f"({release['totals']['data_files']} files, {release['totals']['data_bytes']} bytes)"
+    )
     return 0
 
 

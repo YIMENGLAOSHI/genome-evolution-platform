@@ -137,7 +137,11 @@ def check_c3(ctx: dict) -> dict:
     for schema_id, names in sorted(by_id.items()):
         expected = f"schemas/{names[0]}"
         if entries.get(schema_id) != expected:
-            _fail(check, "ID_MAP_DRIFT", f"{schema_id} -> {entries.get(schema_id)!r}，应为 {expected!r}")
+            _fail(
+                check,
+                "ID_MAP_DRIFT",
+                f"{schema_id} -> {entries.get(schema_id)!r}，应为 {expected!r}",
+            )
     check["mapped"] = len(entries)
     return check
 
@@ -184,7 +188,8 @@ def check_c5(ctx: dict) -> dict:
         _fail(
             check,
             "VERSION_RANGE",
-            f"locus_symbol.schema.json={locus_file!r} 与 locus_symbol_schema={locus_bundle!r} 不一致",
+            f"locus_symbol.schema.json={locus_file!r} 与 "
+            f"locus_symbol_schema={locus_bundle!r} 不一致",
         )
     return check
 
@@ -226,7 +231,9 @@ def check_c7(ctx: dict) -> dict:
             continue
         declarations += 1
         if declared != digest:
-            _fail(check, "DIGEST_MISMATCH", f"{path.relative_to(ctx['root'])}: {declared} != {digest}")
+            _fail(
+                check, "DIGEST_MISMATCH", f"{path.relative_to(ctx['root'])}: {declared} != {digest}"
+            )
     check["release_declarations"] = declarations
     return check
 
@@ -234,14 +241,20 @@ def check_c7(ctx: dict) -> dict:
 def check_c8(ctx: dict) -> dict:
     check = _check("文档版本与 pyproject + SCHEMA_VERSIONS 一致（脚本注入）")
     docs = [ctx["root"] / "README.md", ctx["root"] / "docs/00_SCHEMA_V1.md"]
-    marked = [path for path in docs if path.exists() and VERSION_MARKER in path.read_text(encoding="utf-8")]
+    marked = [
+        path
+        for path in docs
+        if path.exists() and VERSION_MARKER in path.read_text(encoding="utf-8")
+    ]
     if not marked:
         check["status"] = "skip"
         check["skip_reason"] = f"文档尚未引入 {VERSION_MARKER} 标记（K5 落地后启用）"
         return check
     script = ctx["root"] / "scripts/sync_doc_versions.py"
     if not script.exists():
-        _fail(check, "DOC_VERSION_DRIFT", "文档已有 VERSION 标记，但缺 scripts/sync_doc_versions.py")
+        _fail(
+            check, "DOC_VERSION_DRIFT", "文档已有 VERSION 标记，但缺 scripts/sync_doc_versions.py"
+        )
         return check
     result = subprocess.run(
         [sys.executable, str(script), "--check"],
@@ -269,9 +282,7 @@ def _iter_refs(node):
 def check_c9(ctx: dict) -> dict:
     check = _check("无远程 $ref（只允许本地 #/... 或已登记 $id）")
     known = {
-        schema.get("$id")
-        for schema in ctx["loaded"].values()
-        if isinstance(schema.get("$id"), str)
+        schema.get("$id") for schema in ctx["loaded"].values() if isinstance(schema.get("$id"), str)
     }
     for name, schema in ctx["loaded"].items():
         for ref in _iter_refs(schema):
@@ -294,8 +305,8 @@ CHECKS = (
 )
 
 
-def run_gate(root: Path | str = REPO_ROOT, strict: bool = True) -> dict:
-    """执行 C1–C9；返回机器可读结果（不打印、不退出）。"""
+def build_context(root: Path | str = REPO_ROOT) -> dict:
+    """收集 C1–C9 所需的本地事实（磁盘文件、版本清单、已解析 schema）。"""
     root = Path(root)
     paths = schema_paths(root)
     versions_path = root / "schemas/SCHEMA_VERSIONS.json"
@@ -306,7 +317,14 @@ def run_gate(root: Path | str = REPO_ROOT, strict: bool = True) -> dict:
             loaded[path.name] = read_json(path)
         except Exception:  # noqa: BLE001 - 留给 C6 报 META_INVALID
             continue
-    ctx = {"root": root, "paths": paths, "versions": versions, "loaded": loaded}
+    return {"root": root, "paths": paths, "versions": versions, "loaded": loaded}
+
+
+def run_gate(root: Path | str = REPO_ROOT, strict: bool = True) -> dict:
+    """执行 C1–C9；返回机器可读结果（不打印、不退出）。"""
+    ctx = build_context(root)
+    paths = ctx["paths"]
+    versions = ctx["versions"]
 
     checks = {}
     for check_id, func in CHECKS:
