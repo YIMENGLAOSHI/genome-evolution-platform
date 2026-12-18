@@ -116,7 +116,9 @@ M2 第一组（发布管线）起按 §2.2 恢复嵌套布局，逐相位推进�
 - **phase1_p53_panel 已完成（M2-G2）**：`results/phase1_p53_panel/R-2026-12-17.1/{release.json, run_manifest.json,
   checksums.sha256, artifacts/}`；14 个数据文件（含 `runs/` 3 个 run 目录）`git mv` 迁入 `artifacts/`，
   `runs/` 保持相对结构，字节未变（`LEGACY_MAP.entries[0..1].content_match=true`）。
-- **其余 4 个相位暂留扁平**（phase2a / 2b / 2c / 4）：`release.json.compat.layout` 与
+- **phase2a_oma_anchors 已完成（M2-G3）**：8 个数据文件 `git mv` 迁入
+  `results/phase2a_oma_anchors/R-2026-12-17.1/artifacts/`，字节未变。
+- **其余 3 个相位暂留扁平**（phase2b / 2c / 4）：`release.json.compat.layout` 与
   `results/INDEX.json.releases[].layout` 逐条标注 `flat` / `release_id_subdir`，不伪装成已迁移。
 - **digest 口径**：嵌套相位的 `canonical_digest` 以 `artifacts/` 为根复算（`LEGACY_MAP.entries[].data_root`
   显式声明该后缀），因此与 legacy 目录的 `legacy_digest` 仍逐条相等。
