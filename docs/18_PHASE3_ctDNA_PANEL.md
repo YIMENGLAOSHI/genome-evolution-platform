@@ -141,12 +141,12 @@ Phase 2a/2b 的硬编码 `CONFIDENCE_MAP` 已升级为**函数式映射**，覆�
 | 产物 | 路径 |
 |---|---|
 | 抓取脚本 | [scripts/fetch_phase3_ctdna_panel.py](file:///workspace/genome-evolution-platform/scripts/fetch_phase3_ctdna_panel.py) |
-| OMA 原始 JSON（11 基因） | `results/phase3_ctdna_panel/oma_orthologs_*.json` + `oma_protein_*.json` |
-| 契约层归一化 | `results/phase3_ctdna_panel/orthologs_normalized.jsonl` (5632 条) |
-| presence-absence 矩阵 | `results/phase3_ctdna_panel/presence_absence_matrix.json` |
-| 基因 × HOG 归属 | `results/phase3_ctdna_panel/gene_hog_assignment.json` |
-| 可追踪性评估 | `results/phase3_ctdna_panel/trackability_assessment.json` |
-| harvest_manifest | `results/phase3_ctdna_panel/harvest_manifest.json` |
+| OMA 原始 JSON（11 基因） | `results/phase3_ctdna_panel/R-2026-12-17.1/artifacts/oma_orthologs_*.json` + `oma_protein_*.json` |
+| 契约层归一化 | `results/phase3_ctdna_panel/R-2026-12-17.1/artifacts/orthologs_normalized.jsonl` (5632 条) |
+| presence-absence 矩阵 | `results/phase3_ctdna_panel/R-2026-12-17.1/artifacts/presence_absence_matrix.json` |
+| 基因 × HOG 归属 | `results/phase3_ctdna_panel/R-2026-12-17.1/artifacts/gene_hog_assignment.json` |
+| 可追踪性评估 | `results/phase3_ctdna_panel/R-2026-12-17.1/artifacts/trackability_assessment.json` |
+| harvest_manifest | `results/phase3_ctdna_panel/R-2026-12-17.1/artifacts/harvest_manifest.json` |
 
 ## 12. 运行命令
 

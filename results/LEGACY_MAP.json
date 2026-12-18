@@ -20,7 +20,8 @@
         "p53_family_proteins.jsonl",
         "provenance.jsonl",
         "taxonomy.jsonl"
-      ]
+      ],
+      "data_root": ""
     },
     {
       "legacy": "data/p53_panel_runs",
@@ -43,6 +44,7 @@
         "run_03_phase2a_oma_1797469621_48799/stderr.txt",
         "run_03_phase2a_oma_1797469621_48799/stdout.txt"
       ],
+      "data_root": "",
       "note": "3 个 run 目录归入 phase1 的 runs/；同一份数据也服务 phase2a 的历史 run 记录"
     },
     {
@@ -64,7 +66,8 @@
         "orthologs_normalized.jsonl",
         "orthology_confidence_distribution.json",
         "presence_absence_matrix.json"
-      ]
+      ],
+      "data_root": ""
     },
     {
       "legacy": "data/p53_panel_2026-12-17_phase2b",
@@ -88,7 +91,8 @@
         "orthologs_normalized.jsonl",
         "presence_absence_matrix.json",
         "rel_type_complete_distribution.json"
-      ]
+      ],
+      "data_root": ""
     },
     {
       "legacy": "data/assembly_quality_2026-12-17",
@@ -111,12 +115,13 @@
         "assembly_9606.json",
         "assembly_quality_summary.json",
         "harvest_manifest.json"
-      ]
+      ],
+      "data_root": ""
     },
     {
       "legacy": "data/ctdna_gene_panel_2026-12-17_phase3",
       "status": "absorbed_by_move",
-      "canonical": "results/phase3_ctdna_panel",
+      "canonical": "results/phase3_ctdna_panel/R-2026-12-17.1",
       "release_id": "R-2026-12-17.1",
       "legacy_digest": "sha256:a4d03593692366c4465c695cdf6edd35632b76c205980e95fc21cba79b7c2b47",
       "canonical_digest": "sha256:a4d03593692366c4465c695cdf6edd35632b76c205980e95fc21cba79b7c2b47",
@@ -151,7 +156,8 @@
         "orthologs_normalized.jsonl",
         "presence_absence_matrix.json",
         "trackability_assessment.json"
-      ]
+      ],
+      "data_root": "artifacts"
     },
     {
       "legacy": "data/live_harvest_2026-12-17",
