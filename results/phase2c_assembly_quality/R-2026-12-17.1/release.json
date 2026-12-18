@@ -227,6 +227,6 @@
     "canonical_digest": "sha256:5fc3f2bedeef6c675d2df53ac96712da70a85422b792d8e3c6bb6f0628f274bc",
     "content_match": true,
     "pointer": null,
-    "layout": "flat"
+    "layout": "release_id_subdir"
   }
 }

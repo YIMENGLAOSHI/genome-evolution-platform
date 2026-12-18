@@ -76,6 +76,8 @@ PHASES = {
         "docs": ["docs/17_PHASE2C_ASSEMBLY_QUALITY.md"],
         "producers": ["scripts/fetch_assembly_quality.py"],
         "status": "executed",
+        # M2-G5：按 M1_SPEC §2.2 迁入 results/<phase>/<release_id>/artifacts/
+        "layout": "nested",
         "notes": ["NCBI Datasets 元数据，公开可再分发"],
     },
     "phase3_ctdna_panel": {
