@@ -9,7 +9,7 @@
     "locus_symbol_version": "2.0.0",
     "json_schema_draft": "2020-12",
     "id_prefix": "https://yimeng2026.github.io/genome-evolution-platform/schemas/",
-    "digest": "sha256:18b07eb94a6732a8998fc75455256eca5152a8031e59e1dd0c6406ed9a5a99d8",
+    "digest": "sha256:b8f45a161b4796806563f005343c0bbfe4b076ddaa3e14112b2011c5115c8ecf",
     "files": [
       {
         "name": "ancestral_gene_state.schema.json",
@@ -39,7 +39,7 @@
         "name": "evidence_item.schema.json",
         "version": "1.0.1",
         "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/evidence_item.schema.json",
-        "sha256": "cfb5d26661e350594725fb507dd8517d9bdc9d73f2042b2ea16778fdb1f9e73d"
+        "sha256": "e13cac3a48cb459e690c629b2cb8028b6aefaeaaaa072e2e8a2102bd1f97a06a"
       },
       {
         "name": "evolutionary_event.schema.json",

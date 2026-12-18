@@ -45,6 +45,57 @@
     },
     "notes": {
       "type": "string"
+    },
+    "provenance_origin": {
+      "enum": [
+        "upstream_provider",
+        "local_run"
+      ]
+    },
+    "verification_flags": {
+      "type": "object",
+      "properties": {
+        "gate_passed": {
+          "type": "boolean"
+        },
+        "numerically_reproduced": {
+          "type": "boolean"
+        },
+        "externally_validated": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "consumer_level_hint": {
+      "enum": [
+        "generated",
+        "executed",
+        "machine_checked",
+        "numerically_reproduced",
+        "externally_validated"
+      ],
+      "readOnly": true
+    },
+    "grade_cap": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "source_reported",
+        "computed",
+        "independently_reproduced",
+        "experimentally_validated",
+        "externally_validated",
+        null
+      ]
+    },
+    "flag_evidence_ref": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": true

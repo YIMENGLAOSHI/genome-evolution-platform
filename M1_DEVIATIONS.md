@@ -78,3 +78,19 @@
 - K2a 顺手修复 `scripts/fetch_phase2b_multi_anchor.py` 中 `per_label_entries` 引用未定义变量 `orths`
   （运行到该分支会 `NameError`），改为 `label/orths`，语义不变。
 - `FILE_MANIFEST.json` / `SHA256SUMS.txt` 在 K3 重生成一次，K6 收口时再生成最终版。
+
+## 9. K4 证据双轨的实现取舍
+
+- schema 除 spec §4.2 的 4 个字段外，**额外**加入 `flag_evidence_ref`（`FLAG_UNBACKED` 检查需要它），
+  并把 `verification_flags` 限定为三个已知键（`additionalProperties: false`）。
+  `evidence_status` 未写入 schema，但 `additionalProperties: true` 允许其出现。
+- spec §4.5 示例与 §4.3/§4.4 规则自相矛盾，fixture 以规则为准：
+  - 示例 1 用 `level=computed` + `numerically_reproduced=true`，但 §4.4 要求该 flag 的最小 level 是
+    `independently_reproduced`；fixture 04 改为 `level=independently_reproduced`。
+  - 示例 1 同时写 `grade_cap=computed` 与 `consumer_level_hint=numerically_reproduced`，
+    这会被自身的不变量判为 `HINT_OVER_CAP`；fixture 04 的 `grade_cap` 改为 `independently_reproduced`。
+- `FLAG_UNBACKED` 的口径取「任一 flag 为 true 时 `flag_evidence_ref` 必须非空」；
+  §4.3 的「每个 flag 出现在 ref 中」与 §4.5 用 run ID 举例冲突，按 §4.5 的可操作性执行。
+- `externally_validated` 当前无真实记录；fixture 05 显式标注为假想并用于验证导出必被拒。
+- K4 修改 `evidence_item.schema.json` 会改变 `schema.digest`，本 commit 已同步重生成 6 份
+  `release.json`、`checksums.sha256`、`INDEX.json` 与全仓清单。

@@ -1,0 +1,132 @@
+{
+  "mapping_version": "gep_ctdna_evidence_mapping_v1",
+  "status": "frozen_in_M1",
+  "source": {
+    "gep_schema": "schemas/evidence_item.schema.json",
+    "gep_module": "src/genome_evolution/evidence.py",
+    "gep_levels": [
+      "source_reported",
+      "computed",
+      "independently_reproduced",
+      "experimentally_validated",
+      "externally_validated"
+    ],
+    "consumer_levels": [
+      "generated",
+      "executed",
+      "machine_checked",
+      "numerically_reproduced",
+      "externally_validated"
+    ]
+  },
+  "axis_note": "GEP 量表的轴是「谁说的 + 复算到什么程度」；ctdna 量表的轴是「产物跑到什么程度 + 机器检查到什么程度」。两套不能合并，只能派生。",
+  "derivation": [
+    {
+      "order": 1,
+      "condition": "verification_flags.externally_validated == true",
+      "consumer_level": "externally_validated"
+    },
+    {
+      "order": 2,
+      "condition": "verification_flags.numerically_reproduced == true",
+      "consumer_level": "numerically_reproduced"
+    },
+    {
+      "order": 3,
+      "condition": "verification_flags.gate_passed == true",
+      "consumer_level": "machine_checked"
+    },
+    {
+      "order": 4,
+      "condition": "level == 'computed' or provenance_origin == 'local_run'",
+      "consumer_level": "executed"
+    },
+    {
+      "order": 5,
+      "condition": "otherwise",
+      "consumer_level": "generated"
+    }
+  ],
+  "level_floor": {
+    "gate_passed": "computed",
+    "numerically_reproduced": "independently_reproduced",
+    "externally_validated": "externally_validated"
+  },
+  "invariants": [
+    "LEVEL_BELOW_FLOOR: level >= max(level_floor(flags))",
+    "FLAG_UNBACKED: 任一 true 的 flag 必须提供 flag_evidence_ref",
+    "HINT_OVER_CAP: consumer_level_hint <= grade_cap（若 grade_cap 存在）",
+    "consumer_level_hint 为只读派生字段（schema 标 readOnly: true），不得手写或回改"
+  ],
+  "crosswalk": [
+    {
+      "consumer_level": "generated",
+      "condition": "流程产出、无任何校验、无 provider 出处",
+      "gep_level": "source_reported",
+      "verification_flags": {
+        "gate_passed": false,
+        "numerically_reproduced": false,
+        "externally_validated": false
+      },
+      "provenance_origin": "upstream_provider"
+    },
+    {
+      "consumer_level": "executed",
+      "condition": "实际跑过、留了日志/退出码",
+      "gep_level": "computed",
+      "verification_flags": {
+        "gate_passed": false,
+        "numerically_reproduced": false,
+        "externally_validated": false
+      },
+      "provenance_origin": "local_run"
+    },
+    {
+      "consumer_level": "machine_checked",
+      "condition": "程序化校验/聚合通过",
+      "gep_level": "computed 或 source_reported",
+      "verification_flags": {
+        "gate_passed": true,
+        "numerically_reproduced": false,
+        "externally_validated": false
+      },
+      "provenance_origin": "任一"
+    },
+    {
+      "consumer_level": "numerically_reproduced",
+      "condition": "独立复算得到同值",
+      "gep_level": "independently_reproduced",
+      "verification_flags": {
+        "gate_passed": true,
+        "numerically_reproduced": true,
+        "externally_validated": false
+      },
+      "provenance_origin": "任一"
+    },
+    {
+      "consumer_level": "externally_validated",
+      "condition": "外部独立验证",
+      "gep_level": "externally_validated",
+      "verification_flags": {
+        "gate_passed": true,
+        "numerically_reproduced": true,
+        "externally_validated": true
+      },
+      "provenance_origin": "任一"
+    }
+  ],
+  "forbidden": [
+    "直接用 ctdna 等级覆盖 GEP level",
+    "写 flag 但不给 flag_evidence_ref",
+    "手工填写或事后修改 consumer_level_hint",
+    "以 machine_checked 冒充 independently_reproduced",
+    "在 M1/M3 之前导出 externally_validated（无真实外部验证记录）"
+  ],
+  "fixtures": [
+    "tests/fixtures/evidence_mapping/01_generated.json",
+    "tests/fixtures/evidence_mapping/02_executed.json",
+    "tests/fixtures/evidence_mapping/03_machine_checked.json",
+    "tests/fixtures/evidence_mapping/04_numerically_reproduced.json",
+    "tests/fixtures/evidence_mapping/05_externally_validated.json"
+  ]
+}
