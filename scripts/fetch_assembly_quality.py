@@ -16,7 +16,7 @@
 
 输入：taxon_id 列表（Phase 1 六种 + 近缘代表 + 远缘代表）
 输出：
-  data/assembly_quality_2026-12-17/
+  results/phase2c_assembly_quality/
     assembly_{tid}.json            每个 taxon 的完整 assembly metadata
     assembly_quality_summary.json  汇总 + 分布统计 + 评估结论
     harvest_manifest.json         provenance

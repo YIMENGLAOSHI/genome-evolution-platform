@@ -4,7 +4,7 @@
 - **平台版本**：genome-evolution-platform 0.2.1（Schema Genome Evolution 1.0.0）
 - **抓取脚本**：`scripts/fetch_p53_panel.py`（新增）
 - **导入脚本**：`scripts/import_p53_panel.py`（新增）
-- **Provenance runner run_manifest**：`data/p53_panel_runs/run_01_fetch_2026-12-17T00:54:53Z/run_manifest.json`
+- **Provenance runner run_manifest**：`results/phase1_p53_panel/runs/run_01_fetch_2026-12-17T00:54:53Z/run_manifest.json`
 - **SQLite registry**：`data/registry_seed/p53_panel.sqlite`（16 条，幂等首插；复跑 0 新增）
 
 ---
@@ -64,7 +64,7 @@
   "status": "completed",
   "exit_code": 0,
   "duration_seconds": 21.962681,
-  "command_argv": ["python3","scripts/fetch_p53_panel.py","--out-dir","data/p53_panel_2026-12-17","--overwrite"],
+  "command_argv": ["python3","scripts/fetch_p53_panel.py","--out-dir","results/phase1_p53_panel","--overwrite"],
   "stdout_sha256": "5a34c3d2d75902ef285e0421cc500f6b00bed0bf1ac9ce82afdf25008a483316",
   "platform": "Linux-6.18.5-x86_64-with-glibc2.41",
   "python_version": "3.13.5",
@@ -93,14 +93,14 @@ pytest -q                         # 56 passed
 python scripts/validate_release.py  # 31 个 schema 文件（30 meta-validation + 索引）
 
 # L2 真实抓取（需外网）
-python scripts/fetch_p53_panel.py --out-dir data/p53_panel_2026-12-17 --overwrite
+python scripts/fetch_p53_panel.py --out-dir results/phase1_p53_panel --overwrite
 python scripts/import_p53_panel.py   # 幂等，SQLite registry
 
 # provenance runner 可选
-python scripts/run_tool.py --run-dir data/p53_panel_runs/<run_dir> \
+python scripts/run_tool.py --run-dir results/phase1_p53_panel/runs/<run_dir> \
   --software-id custom_python_script \
   --software-version genome-evolution-platform:fetch_p53_panel.py \
-  -- python3 scripts/fetch_p53_panel.py --out-dir data/p53_panel_2026-12-17
+  -- python3 scripts/fetch_p53_panel.py --out-dir results/phase1_p53_panel
 ```
 
 ## 访问类与许可

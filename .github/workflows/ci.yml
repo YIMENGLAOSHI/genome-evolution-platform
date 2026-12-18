@@ -35,7 +35,8 @@ jobs:
       - name: Pytest
         run: python -m pytest -q
 
-      - name: Schema validation (31 schema files) + catalogs
+      - name: Schema validation (31 schema files) + catalogs + results manifests
         run: |
           python scripts/validate_release.py
           python scripts/validate_catalogs.py
+          python scripts/build_results_release.py --check

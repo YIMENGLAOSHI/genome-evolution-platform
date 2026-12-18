@@ -190,8 +190,8 @@ python3 scripts/audit_live_harvest.py
 | 新增抓取脚本 | `scripts/fetch_p53_panel.py` |
 | 新增幂等导入脚本 | `scripts/import_p53_panel.py` |
 | 跨物种 TP53 结果文档 | `docs/14_PHASE1_LIVE_P53_PANEL.md` |
-| 抓取原始输出 | `data/p53_panel_2026-12-17/{taxonomy,p53_family_proteins,provenance}.jsonl` |
-| provenance runner run manifest | `data/p53_panel_runs/run_01_fetch_2026-12-17T00:54:53Z/run_manifest.json` |
+| 抓取原始输出 | `results/phase1_p53_panel/{taxonomy,p53_family_proteins,provenance}.jsonl` |
+| provenance runner run manifest | `results/phase1_p53_panel/runs/run_01_fetch_2026-12-17T00:54:53Z/run_manifest.json` |
 | SQLite registry | `data/registry_seed/p53_panel.sqlite`（16 条，幂等） |
 
 ### 10.3 抓取统计
@@ -313,7 +313,7 @@ python3 scripts/fetch_assembly_quality.py --overwrite
 
 # provenance runner 可选
 python3 scripts/run_tool.py \
-  --run-dir data/p53_panel_runs/run_phase2b_$(date +%s) \
+  --run-dir results/phase1_p53_panel/runs/run_phase2b_$(date +%s) \
   --software-id multi_anchor_orthology \
   --software-version "OMA browser API 2027 + phase2b multi-anchor" \
   -- python3 scripts/fetch_phase2b_multi_anchor.py --overwrite
@@ -354,7 +354,7 @@ Phase 3 回答 INITIATION §10.5 的具体问题：**这些基因在跨物种上
 
 **新脚本/产物**：
 - `scripts/fetch_phase3_ctdna_panel.py`（通用多基因抓取）
-- `data/ctdna_gene_panel_2026-12-17_phase3/`（6 JSON + 1 JSONL）
+- `results/phase3_ctdna_panel/`（6 JSON + 1 JSONL）
 - `docs/18_PHASE3_ctDNA_PANEL.md`
 
 ### 11.8 整体数据底座盘点（Phase 0→3 累积）

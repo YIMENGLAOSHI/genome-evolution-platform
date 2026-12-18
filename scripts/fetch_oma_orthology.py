@@ -9,7 +9,7 @@
 
 输入：人 TP53 UniProt accession P04637（作为锚点直系同源查询）
 输出：
-  data/p53_panel_2026-12-17_phase2a/
+  results/phase2a_oma_anchors/
     oma_orthologs_raw.json               OMA REST 原始 JSON（直接透传）
     orthologs_normalized.jsonl            契约层归一化后的逐条目
     presence_absence_matrix.json          矩阵 {taxon_id: {has_ortholog: bool, confidence: str, oma_score: float|null}}

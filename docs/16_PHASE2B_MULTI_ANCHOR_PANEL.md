@@ -111,10 +111,10 @@ Phase 2a 只覆盖 TP53 出现的 rel_type 值；Phase 2b 发现 TP63/TP73 中�
 
 | 产物 | 路径 |
 |---|---|
-| OMA 原始 JSON（三锚点） | `data/p53_panel_2026-12-17_phase2b/oma_orthologs_*.json` |
-| OMA 锚点自身 protein JSON | `data/p53_panel_2026-12-17_phase2b/oma_protein_*.json` |
-| 契约层归一化（555 条） | `data/p53_panel_2026-12-17_phase2b/orthologs_normalized.jsonl` |
-| 多锚点 presence-absence | `data/p53_panel_2026-12-17_phase2b/presence_absence_matrix.json` |
-| ortholog group 边界一致性 | `data/p53_panel_2026-12-17_phase2b/ortholog_group_consistency.json` |
-| rel_type 完整分布 | `data/p53_panel_2026-12-17_phase2b/rel_type_complete_distribution.json` |
-| harvest_manifest provenance | `data/p53_panel_2026-12-17_phase2b/harvest_manifest.json` |
+| OMA 原始 JSON（三锚点） | `results/phase2b_panel_expansion/oma_orthologs_*.json` |
+| OMA 锚点自身 protein JSON | `results/phase2b_panel_expansion/oma_protein_*.json` |
+| 契约层归一化（555 条） | `results/phase2b_panel_expansion/orthologs_normalized.jsonl` |
+| 多锚点 presence-absence | `results/phase2b_panel_expansion/presence_absence_matrix.json` |
+| ortholog group 边界一致性 | `results/phase2b_panel_expansion/ortholog_group_consistency.json` |
+| rel_type 完整分布 | `results/phase2b_panel_expansion/rel_type_complete_distribution.json` |
+| harvest_manifest provenance | `results/phase2b_panel_expansion/harvest_manifest.json` |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import Phase 2a OMA orthology panel into SQLite registry (幂等).
 
-输入: scripts/fetch_oma_orthology.py 的输出目录（默认 data/p53_panel_2026-12-17_phase2a/）
+输入: scripts/fetch_oma_orthology.py 的输出目录（默认 results/phase2a_oma_anchors/）
 后端: genome-evolution-platform SQLiteRegistryStore（与 import_live_harvest / import_p53_panel 相同）
 幂等策略: record_id 唯一；相同 record_id + 相同 payload → no-op；不同 payload → raise
 契约层: 内部标准名 = fetch_oma_orthology.py 里 REQUIRED_NORMALIZED 常量。
