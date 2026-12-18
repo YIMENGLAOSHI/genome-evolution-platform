@@ -43,3 +43,21 @@ def test_release_totals_are_consistent():
     release = json.loads((RESULTS / "release.json").read_text(encoding="utf-8"))
     assert release["totals"]["phases"] == len(release["phases"])
     assert release["totals"]["data_files"] == sum(p["data_files"] for p in release["phases"])
+
+
+def test_legacy_map_carries_release_pointer_semantics():
+    legacy_map = json.loads((RESULTS / "LEGACY_MAP.json").read_text(encoding="utf-8"))
+    assert legacy_map["map_version"] == "gep_legacy_map_v2"
+    pointers = [e["pointer"] for e in legacy_map["entries"] if "pointer" in e]
+    # spec §2.4 的 8 个 pointer 目标目录；registry_seed 是账本状态，不建指针。
+    assert len(pointers) == 8 == legacy_map["pointer_semantics"]["entry_count"]
+    for pointer in pointers:
+        assert pointer["pointer_version"] == "gep_release_pointer_v1"
+        assert pointer["legacy_digest"].startswith("sha256:")
+        if pointer["canonical"] is not None:
+            assert pointer["content_match"] is True
+            assert pointer["canonical_digest"].startswith("sha256:")
+        assert pointer["read_only_after"]
+        assert pointer["digest_recipe"].startswith("sha256 over sorted")
+    not_a_release = [e for e in legacy_map["entries"] if e["status"] == "not_a_release"]
+    assert all("pointer" not in e for e in not_a_release)

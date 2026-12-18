@@ -121,3 +121,28 @@ M2 第一组（发布管线）起按 §2.2 恢复嵌套布局，逐相位推进�
   工作树里没有可写 pointer 的位置；需先决定是否恢复 legacy 目录（或把 pointer 改放到 `results/LEGACY_MAP.json`）。
 - `scripts/migrate_phase_dirs.py` 仍**没有** `--write`：搬迁由 `build_results_release.py` 负责生成物，
   迁移脚本保持只读审计语义。
+
+## 12. §2.4 `RELEASE_POINTER.json` 改为并入 `LEGACY_MAP`（M2-G1b，用户决策）
+
+**偏离**：spec §2.3 M2 与 §2.4 要求在 8 个旧目录各写一个 `RELEASE_POINTER.json`；实际**不写任何指针文件**，
+指针语义并入 `results/LEGACY_MAP.json` 的 `entries[].pointer`，并升级 `map_version` 为 `gep_legacy_map_v2`。
+
+- **为什么不能照写**：旧相位目录（6 个 `data/<phase>` 与 `data/p53_panel_runs`）已在 PR #2 用 `git mv` 迁走，
+  工作树里没有目录可以承载指针文件；`data/live_harvest_2026-12-17` 与 `data/normalized_live_harvest_2026-12-17`
+  虽仍在，但按 §2.3 M5 本轮不切换 tests/scripts 的硬编码路径，写一个指向「尚不存在的 canonical」的指针是自相矛盾的。
+  唯一能落地指针的做法是**恢复已删除的 legacy 目录**（复制回旧文件），这与 §2.3 M1「只复制不移动」叠加后
+  会造成同一批数据两份实体并存、且旧目录重新进入 `FILE_MANIFEST`，反而扩大漂移面。
+- **取舍理由**：指针的唯一消费者是「想知道旧路径现在去哪了」的人/脚本。`LEGACY_MAP` 已经是全仓唯一的
+  路径映射真相，且搬运 `migrate_phase_dirs.py --verify` 与 CI 都从它复算；把指针字段挂到同一张表的条目上，
+  读者一次查询即得，不需要跨目录扫 8 个文件，也不引入「表里的指针与目录里的指针不一致」这类第二次真相。
+  代价是 §2.4 的「8 个目录各有一个文件」这一形式验收项（D3 的文件形态）不成立，此处如实记录为偏离。
+- **保留的字段**：`pointer` 对象逐字对齐 §2.4 —— `pointer_version`=`gep_release_pointer_v1`、`legacy_path`、
+  `status`=`legacy_mirror`、`canonical`、`release_id`、`phase`、`created_utc`、`legacy_digest`、`canonical_digest`、
+  `content_match`、`digest_recipe`、`read_only_after`、`note`；`p53_panel_runs` 按 §2.4 双目标写法额外带
+  `canonical_also = results/phase2a_oma_anchors`。
+- **覆盖面**：8 条（6 个相位目录 + `p53_panel_runs` + `normalized_live_harvest_2026-12-17`）；
+  `data/live_harvest_2026-12-17` 亦在 8 条内（`legacy_mirror`，`canonical` 记 `null` 并注明 M2 后再指）；
+  `data/registry_seed` 是账本状态而非发布产物，按 §2.4 不建指针。
+- **digest 口径不变**：仍取「相对路径 + 文件 sha256」排序聚合（§2.4 唯一口径），`RELEASE_POINTER.json` 不存在，
+  故排除项为空操作；`migrate_phase_dirs.py --dry-run/--verify` 行为与 M1 完全一致（未改一行）。
+- **回滚**：删掉 `entries[].pointer` 与 `pointer_semantics`、`map_version` 退回 `v1` 即可，不涉及任何数据文件。

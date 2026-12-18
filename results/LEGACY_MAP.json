@@ -1,8 +1,18 @@
 {
-  "map_version": "gep_legacy_map_v1",
+  "map_version": "gep_legacy_map_v2",
   "legacy_ref": "d02294b",
   "data_date": "2026-12-17",
   "release_id": "R-2026-12-17.1",
+  "pointer_semantics": {
+    "absorbed_from": "M1_SPEC §2.4 RELEASE_POINTER.json",
+    "pointer_version": "gep_release_pointer_v1",
+    "location": "results/LEGACY_MAP.json#/entries/*/pointer",
+    "entry_count": 8,
+    "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
+    "created_utc": "2026-12-18T00:00:00Z",
+    "read_only_after": "2026-12-18",
+    "note": "旧相位目录在 PR #2 已 git mv 移除，工作树里没有可落地指针文件的位置；指针语义改由本表承载，读 entries[].pointer 等价于读旧目录的 RELEASE_POINTER.json"
+  },
   "entries": [
     {
       "legacy": "data/p53_panel_2026-12-17",
@@ -21,7 +31,22 @@
         "provenance.jsonl",
         "taxonomy.jsonl"
       ],
-      "data_root": ""
+      "data_root": "",
+      "pointer": {
+        "pointer_version": "gep_release_pointer_v1",
+        "legacy_path": "data/p53_panel_2026-12-17",
+        "status": "legacy_mirror",
+        "canonical": "results/phase1_p53_panel",
+        "release_id": "R-2026-12-17.1",
+        "phase": "phase1_p53_panel",
+        "created_utc": "2026-12-18T00:00:00Z",
+        "legacy_digest": "sha256:472297c415b52fe4b0de626b86b5cfd3c11e92694b602e20506773bdded0d382",
+        "canonical_digest": "sha256:472297c415b52fe4b0de626b86b5cfd3c11e92694b602e20506773bdded0d382",
+        "content_match": true,
+        "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
+        "read_only_after": "2026-12-18",
+        "note": "此后新工作只写 canonical；本目录仅作历史镜像"
+      }
     },
     {
       "legacy": "data/p53_panel_runs",
@@ -45,7 +70,23 @@
         "run_03_phase2a_oma_1797469621_48799/stdout.txt"
       ],
       "data_root": "",
-      "note": "3 个 run 目录归入 phase1 的 runs/；同一份数据也服务 phase2a 的历史 run 记录"
+      "note": "3 个 run 目录归入 phase1 的 runs/；同一份数据也服务 phase2a 的历史 run 记录",
+      "pointer": {
+        "pointer_version": "gep_release_pointer_v1",
+        "legacy_path": "data/p53_panel_runs",
+        "status": "legacy_mirror",
+        "canonical": "results/phase1_p53_panel",
+        "release_id": "R-2026-12-17.1",
+        "phase": "phase1_p53_panel",
+        "created_utc": "2026-12-18T00:00:00Z",
+        "legacy_digest": "sha256:9a9316d480dbfe196db6e88da8f0d0ad0695e7f61351271a3ff340f9ccd9fa6d",
+        "canonical_digest": "sha256:e313beaec9f00d08db79a3a59d511dbf52fb85cf257a659a3bfa2efd0fc8074d",
+        "content_match": true,
+        "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
+        "read_only_after": "2026-12-18",
+        "note": "此后新工作只写 canonical；本目录仅作历史镜像；同一批 run 记录也服务 phase2a 的历史追溯",
+        "canonical_also": "results/phase2a_oma_anchors"
+      }
     },
     {
       "legacy": "data/p53_panel_2026-12-17_phase2a",
@@ -67,7 +108,22 @@
         "orthology_confidence_distribution.json",
         "presence_absence_matrix.json"
       ],
-      "data_root": ""
+      "data_root": "",
+      "pointer": {
+        "pointer_version": "gep_release_pointer_v1",
+        "legacy_path": "data/p53_panel_2026-12-17_phase2a",
+        "status": "legacy_mirror",
+        "canonical": "results/phase2a_oma_anchors",
+        "release_id": "R-2026-12-17.1",
+        "phase": "phase2a_oma_anchors",
+        "created_utc": "2026-12-18T00:00:00Z",
+        "legacy_digest": "sha256:204e2348bbeb57ac6f9821a19b606cbf1372ea64c30117324939b3dbbe506392",
+        "canonical_digest": "sha256:204e2348bbeb57ac6f9821a19b606cbf1372ea64c30117324939b3dbbe506392",
+        "content_match": true,
+        "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
+        "read_only_after": "2026-12-18",
+        "note": "此后新工作只写 canonical；本目录仅作历史镜像"
+      }
     },
     {
       "legacy": "data/p53_panel_2026-12-17_phase2b",
@@ -92,7 +148,22 @@
         "presence_absence_matrix.json",
         "rel_type_complete_distribution.json"
       ],
-      "data_root": ""
+      "data_root": "",
+      "pointer": {
+        "pointer_version": "gep_release_pointer_v1",
+        "legacy_path": "data/p53_panel_2026-12-17_phase2b",
+        "status": "legacy_mirror",
+        "canonical": "results/phase2b_panel_expansion",
+        "release_id": "R-2026-12-17.1",
+        "phase": "phase2b_panel_expansion",
+        "created_utc": "2026-12-18T00:00:00Z",
+        "legacy_digest": "sha256:be04c0995b55804b98259e7c02542769ea011a0cb9fac3847bcf4995a3eaaaa4",
+        "canonical_digest": "sha256:be04c0995b55804b98259e7c02542769ea011a0cb9fac3847bcf4995a3eaaaa4",
+        "content_match": true,
+        "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
+        "read_only_after": "2026-12-18",
+        "note": "此后新工作只写 canonical；本目录仅作历史镜像"
+      }
     },
     {
       "legacy": "data/assembly_quality_2026-12-17",
@@ -116,7 +187,22 @@
         "assembly_quality_summary.json",
         "harvest_manifest.json"
       ],
-      "data_root": ""
+      "data_root": "",
+      "pointer": {
+        "pointer_version": "gep_release_pointer_v1",
+        "legacy_path": "data/assembly_quality_2026-12-17",
+        "status": "legacy_mirror",
+        "canonical": "results/phase2c_assembly_quality",
+        "release_id": "R-2026-12-17.1",
+        "phase": "phase2c_assembly_quality",
+        "created_utc": "2026-12-18T00:00:00Z",
+        "legacy_digest": "sha256:5fc3f2bedeef6c675d2df53ac96712da70a85422b792d8e3c6bb6f0628f274bc",
+        "canonical_digest": "sha256:5fc3f2bedeef6c675d2df53ac96712da70a85422b792d8e3c6bb6f0628f274bc",
+        "content_match": true,
+        "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
+        "read_only_after": "2026-12-18",
+        "note": "此后新工作只写 canonical；本目录仅作历史镜像"
+      }
     },
     {
       "legacy": "data/ctdna_gene_panel_2026-12-17_phase3",
@@ -157,7 +243,22 @@
         "presence_absence_matrix.json",
         "trackability_assessment.json"
       ],
-      "data_root": "artifacts"
+      "data_root": "artifacts",
+      "pointer": {
+        "pointer_version": "gep_release_pointer_v1",
+        "legacy_path": "data/ctdna_gene_panel_2026-12-17_phase3",
+        "status": "legacy_mirror",
+        "canonical": "results/phase3_ctdna_panel/R-2026-12-17.1",
+        "release_id": "R-2026-12-17.1",
+        "phase": "phase3_ctdna_panel",
+        "created_utc": "2026-12-18T00:00:00Z",
+        "legacy_digest": "sha256:a4d03593692366c4465c695cdf6edd35632b76c205980e95fc21cba79b7c2b47",
+        "canonical_digest": "sha256:a4d03593692366c4465c695cdf6edd35632b76c205980e95fc21cba79b7c2b47",
+        "content_match": true,
+        "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
+        "read_only_after": "2026-12-18",
+        "note": "此后新工作只写 canonical；本目录仅作历史镜像"
+      }
     },
     {
       "legacy": "data/live_harvest_2026-12-17",
@@ -181,7 +282,22 @@
         "quality/taxon_panel_corrections.csv",
         "uniprotkb/ecoli_reviewed_metadata_20.tsv"
       ],
-      "note": "仍留在 data/，本轮不搬动；canonical 化在 M2 决定（tests/test_live_harvest.py 硬编码该路径）"
+      "note": "仍留在 data/，本轮不搬动；canonical 化在 M2 决定（tests/test_live_harvest.py 硬编码该路径）",
+      "pointer": {
+        "pointer_version": "gep_release_pointer_v1",
+        "legacy_path": "data/live_harvest_2026-12-17",
+        "status": "legacy_mirror",
+        "canonical": null,
+        "release_id": null,
+        "phase": null,
+        "created_utc": "2026-12-18T00:00:00Z",
+        "legacy_digest": "sha256:9d92c3a25ef252b200ea72dede9a37e6e419e8a55ed4cb4a232eec75b0bee33a",
+        "canonical_digest": null,
+        "content_match": true,
+        "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
+        "read_only_after": "2026-12-18",
+        "note": "未迁移：路径仍被 tests/scripts 引用（spec §2.3 M5），M2 切换后再指向 canonical"
+      }
     },
     {
       "legacy": "data/normalized_live_harvest_2026-12-17",
@@ -200,7 +316,22 @@
         "protein_metadata.jsonl",
         "taxa.jsonl"
       ],
-      "note": "仍留在 data/，本轮不搬动；scripts/import_live_harvest.py 默认写入该路径"
+      "note": "仍留在 data/，本轮不搬动；scripts/import_live_harvest.py 默认写入该路径",
+      "pointer": {
+        "pointer_version": "gep_release_pointer_v1",
+        "legacy_path": "data/normalized_live_harvest_2026-12-17",
+        "status": "legacy_mirror",
+        "canonical": null,
+        "release_id": null,
+        "phase": null,
+        "created_utc": "2026-12-18T00:00:00Z",
+        "legacy_digest": "sha256:f82d190068be05a3aea61e5644d1491776e733b9b48305cf20ba3a6dc9bd4fdf",
+        "canonical_digest": null,
+        "content_match": true,
+        "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
+        "read_only_after": "2026-12-18",
+        "note": "未迁移：路径仍被 tests/scripts 引用（spec §2.3 M5），M2 切换后再指向 canonical"
+      }
     },
     {
       "legacy": "data/registry_seed",
