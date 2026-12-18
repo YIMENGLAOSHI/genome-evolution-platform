@@ -49,7 +49,9 @@ PHASES = {
             "scripts/run_tool.py",
         ],
         "status": "executed",
-        "notes": ["provenance 运行目录在 runs/（run_manifest 由 run_tool.py 生成）"],
+        # M2-G2：按 M1_SPEC §2.2 迁入 results/<phase>/<release_id>/artifacts/
+        "layout": "nested",
+        "notes": ["provenance 运行目录在 artifacts/runs/（run_manifest 由 run_tool.py 生成）"],
     },
     "phase2a_oma_anchors": {
         "title": "Phase 2A · OMA 三锚点同源面板",

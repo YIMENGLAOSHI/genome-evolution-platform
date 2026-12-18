@@ -8,8 +8,8 @@
   "phases": [
     {
       "phase": "phase1_p53_panel",
-      "manifest": "phase1_p53_panel/run_manifest.json",
-      "manifest_sha256": "fda410fa83c5ca1a81869d44edd4a71a74b1facb2565e5fd9ad101901b11fe94",
+      "manifest": "phase1_p53_panel/R-2026-12-17.1/run_manifest.json",
+      "manifest_sha256": "bc9a9cbb1cb5b4979c4123a76bde57da1bcacc80df64301a107c35efc5f27b47",
       "data_files": 14,
       "data_bytes": 22551
     },

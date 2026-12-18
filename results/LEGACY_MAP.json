@@ -17,7 +17,7 @@
     {
       "legacy": "data/p53_panel_2026-12-17",
       "status": "absorbed_by_move",
-      "canonical": "results/phase1_p53_panel",
+      "canonical": "results/phase1_p53_panel/R-2026-12-17.1",
       "release_id": "R-2026-12-17.1",
       "legacy_digest": "sha256:472297c415b52fe4b0de626b86b5cfd3c11e92694b602e20506773bdded0d382",
       "canonical_digest": "sha256:472297c415b52fe4b0de626b86b5cfd3c11e92694b602e20506773bdded0d382",
@@ -31,12 +31,12 @@
         "provenance.jsonl",
         "taxonomy.jsonl"
       ],
-      "data_root": "",
+      "data_root": "artifacts",
       "pointer": {
         "pointer_version": "gep_release_pointer_v1",
         "legacy_path": "data/p53_panel_2026-12-17",
         "status": "legacy_mirror",
-        "canonical": "results/phase1_p53_panel",
+        "canonical": "results/phase1_p53_panel/R-2026-12-17.1",
         "release_id": "R-2026-12-17.1",
         "phase": "phase1_p53_panel",
         "created_utc": "2026-12-18T00:00:00Z",
@@ -51,7 +51,7 @@
     {
       "legacy": "data/p53_panel_runs",
       "status": "absorbed_by_move",
-      "canonical": "results/phase1_p53_panel",
+      "canonical": "results/phase1_p53_panel/R-2026-12-17.1",
       "release_id": "R-2026-12-17.1",
       "legacy_digest": "sha256:9a9316d480dbfe196db6e88da8f0d0ad0695e7f61351271a3ff340f9ccd9fa6d",
       "canonical_digest": "sha256:e313beaec9f00d08db79a3a59d511dbf52fb85cf257a659a3bfa2efd0fc8074d",
@@ -69,13 +69,13 @@
         "run_03_phase2a_oma_1797469621_48799/stderr.txt",
         "run_03_phase2a_oma_1797469621_48799/stdout.txt"
       ],
-      "data_root": "",
+      "data_root": "artifacts",
       "note": "3 个 run 目录归入 phase1 的 runs/；同一份数据也服务 phase2a 的历史 run 记录",
       "pointer": {
         "pointer_version": "gep_release_pointer_v1",
         "legacy_path": "data/p53_panel_runs",
         "status": "legacy_mirror",
-        "canonical": "results/phase1_p53_panel",
+        "canonical": "results/phase1_p53_panel/R-2026-12-17.1",
         "release_id": "R-2026-12-17.1",
         "phase": "phase1_p53_panel",
         "created_utc": "2026-12-18T00:00:00Z",
