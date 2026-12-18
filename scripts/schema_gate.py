@@ -320,9 +320,16 @@ def build_context(root: Path | str = REPO_ROOT) -> dict:
     return {"root": root, "paths": paths, "versions": versions, "loaded": loaded}
 
 
-def run_gate(root: Path | str = REPO_ROOT, strict: bool = True) -> dict:
-    """执行 C1–C9；返回机器可读结果（不打印、不退出）。"""
+def run_gate(
+    root: Path | str = REPO_ROOT, strict: bool = True, ignore_release_digest: bool = False
+) -> dict:
+    """执行 C1–C9；返回机器可读结果（不打印、不退出）。
+
+    `ignore_release_digest=True` 仅用于「正在重写各 release.json」的生成阶段：
+    此时 C7 仍计算 digest，但不把旧声明判为失败；生成完成后 CI 的普通 gate 会强制比对。
+    """
     ctx = build_context(root)
+    ctx["ignore_release_digest"] = ignore_release_digest
     paths = ctx["paths"]
     versions = ctx["versions"]
 

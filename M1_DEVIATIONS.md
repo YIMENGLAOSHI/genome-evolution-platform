@@ -94,3 +94,14 @@
 - `externally_validated` 当前无真实记录；fixture 05 显式标注为假想并用于验证导出必被拒。
 - K4 修改 `evidence_item.schema.json` 会改变 `schema.digest`，本 commit 已同步重生成 6 份
   `release.json`、`checksums.sha256`、`INDEX.json` 与全仓清单。
+
+## 10. K6 gates 的 output_sha256 口径
+
+- `output_sha256` 记录的是**门的契约指纹**，不是运行日志哈希（日志含耗时，无法复现）：
+  - `G1_schema` = gate JSON（`schema_gate.run_gate` 的规范化结果）；
+  - `G2_tests` = 排序后的 pytest 收集节点 + `tests/BASELINE_COUNT`；
+  - `G3_static` = ruff 版本 + `pyproject.toml` 里 `[tool.ruff]` / `[tool.ruff.lint]` 配置。
+- `G2/G3` 的 `passed=true` 是生成时的声明；真实执行由 CI 的 G2/G3 步骤强制
+  （`results-check` 会在同一 PR 里与生成物逐字节比对，声明不实会直接漂移报错）。
+- 生成 release 时 `G1` 以 `ignore_release_digest=True` 运行 C7：否则「schema 变了但 release 还没重写」
+  会让 C7 先失败，形成无法自举的死锁；生成完成后 CI 的普通 gate 会强制比对。

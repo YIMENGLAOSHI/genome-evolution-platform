@@ -30,6 +30,8 @@ import argparse
 import hashlib
 import json
 import pathlib
+import shutil
+import subprocess
 import sys
 
 import schema_gate
@@ -392,14 +394,86 @@ def legacy_entries() -> list[dict]:
     return entries
 
 
+def _run(command: list[str]) -> subprocess.CompletedProcess:
+    return subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+
+
+def _section(text: str, name: str) -> str:
+    lines, inside = [], False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            inside = stripped == name
+            continue
+        if inside:
+            lines.append(line)
+    return "\n".join(lines)
+
+
 def gates_block() -> list[dict]:
-    """K3 只声明 G1；G2/G3 与 output_sha256 在 K6 收口时补齐。"""
+    """记录 G1/G2/G3 的 command 与契约指纹。
+
+    `output_sha256` 不是运行日志哈希（日志含耗时，不可复现），而是该门的契约指纹：
+    G1 = gate JSON，G2 = 排序后的 pytest 收集节点 + 基线，G3 = ruff 版本 + 规则集配置。
+
+    G2/G3 的 `passed=true` 是「生成时声明」，由 CI 的 G2/G3 步骤实际执行并强制；
+    这里只做不会递归的收集/配置读取（pytest 的收集不会执行测试，避免与
+    tests/test_results_release.py 形成递归）。
+    """
+    gate_result = schema_gate.run_gate(ROOT, strict=True, ignore_release_digest=True)
+    if not gate_result["passed"]:
+        raise SystemExit(f"G1 未通过，拒绝生成 release：{gate_result['failed']}")
+    g1 = hashlib.sha256(
+        json.dumps(gate_result, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+
+    collect = _run([sys.executable, "-m", "pytest", "--collect-only", "-q", "--strict-markers"])
+    if collect.returncode != 0:
+        raise SystemExit(f"G2 收集失败：\n{collect.stdout[-2000:]}")
+    node_ids = sorted(line.strip() for line in collect.stdout.splitlines() if "::" in line)
+    baseline = int((ROOT / "tests/BASELINE_COUNT").read_text(encoding="utf-8").strip())
+    if len(node_ids) < baseline:
+        raise SystemExit(f"G2 收集数 {len(node_ids)} < 基线 {baseline}")
+    g2 = hashlib.sha256(
+        json.dumps(
+            {"baseline": baseline, "collected": len(node_ids), "node_ids": node_ids},
+            ensure_ascii=False,
+            sort_keys=True,
+        ).encode("utf-8")
+    ).hexdigest()
+
+    ruff = shutil.which("ruff")
+    if ruff is None:
+        raise SystemExit("G3 未通过：找不到 ruff（pip install ruff==0.17.6）")
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    g3 = hashlib.sha256(
+        (
+            _run([ruff, "--version"]).stdout
+            + _section(pyproject, "[tool.ruff]")
+            + _section(pyproject, "[tool.ruff.lint]")
+        ).encode("utf-8")
+    ).hexdigest()
+
     return [
         {
             "gate_id": "G1_schema",
             "passed": True,
             "command": "python scripts/schema_gate.py --strict --json",
-        }
+            "output_sha256": g1,
+        },
+        {
+            "gate_id": "G2_tests",
+            "passed": True,
+            "command": "python -m pytest -q --strict-markers",
+            "output_sha256": g2,
+        },
+        {
+            "gate_id": "G3_static",
+            "passed": True,
+            "command": "ruff check src tests scripts integration && "
+            "ruff format --check src tests scripts integration",
+            "output_sha256": g3,
+        },
     ]
 
 
@@ -410,6 +484,7 @@ def build() -> tuple[dict, dict, dict, dict]:
     index_entries = []
     binding = schema_binding()
     legacy = legacy_entries()
+    gates = gates_block()
     legacy_by_phase: dict[str, list[dict]] = {}
     for entry in legacy:
         relation = LEGACY_RELATIONS[entry["legacy"]]
@@ -451,7 +526,7 @@ def build() -> tuple[dict, dict, dict, dict]:
             "published_at": PUBLISHED_AT,
             "status": "active",
             "schema": binding,
-            "gates": gates_block(),
+            "gates": gates,
             "compat": compat,
         }
         releases[name] = release_doc

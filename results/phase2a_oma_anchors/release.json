@@ -203,7 +203,20 @@
     {
       "gate_id": "G1_schema",
       "passed": true,
-      "command": "python scripts/schema_gate.py --strict --json"
+      "command": "python scripts/schema_gate.py --strict --json",
+      "output_sha256": "69f83ca61924cbc0d5deb5f8ecf148e54c678a5738f3634dce46abcde7d6e679"
+    },
+    {
+      "gate_id": "G2_tests",
+      "passed": true,
+      "command": "python -m pytest -q --strict-markers",
+      "output_sha256": "a2f209de2ef47692b0f6c1a6dc96b784c1bebaa9f36b557be5ed6f939d49893a"
+    },
+    {
+      "gate_id": "G3_static",
+      "passed": true,
+      "command": "ruff check src tests scripts integration && ruff format --check src tests scripts integration",
+      "output_sha256": "81b89ccb17b02b1c35c7ba3e3207675acd1ab219b5ea0fe6ed80795bb525375a"
     }
   ],
   "compat": {

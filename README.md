@@ -33,10 +33,11 @@ python scripts/import_live_harvest.py
 python scripts/audit_live_harvest.py
 ```
 
-CI（GitHub Actions，`.github/workflows/ci.yml`）在 Python 3.10 / 3.13 上跑同一组检查：
-`ruff check src tests scripts integration` + `pytest` + `validate_release.py` + `validate_catalogs.py`。
-计数口径以 CI 输出为准：**31 个 schema 文件**（30 个 `*.schema.json` 通过 Draft 2020-12
-meta-validation + `SCHEMA_VERSIONS.json` 版本索引一致性校验）、**56 个 pytest 测试**。
+CI（GitHub Actions，`.github/workflows/ci.yml`）在 Python 3.10 / 3.13 上依次执行
+G0 环境 → G1 `schema_gate.py --strict`（C1–C9）→ G1b 清单 → G2 pytest（收集数 ≥ `tests/BASELINE_COUNT`）
+→ G3 `ruff check` + `ruff format --check`。
+计数口径以 CI 输出为准，不在文档里写死：schema 以 `SCHEMA_VERSIONS.records` 与目录的双向比对为准，
+测试数以下限文件 `tests/BASELINE_COUNT` 为准。
 
 不安装任何额外包也可以运行核心方法：
 
@@ -89,4 +90,4 @@ P1：Ensembl Compara、Bgee、Monarch、BioGRID、GWAS Catalog v2、Open Targets
 
 ## 项目状态
 
-本轮实现并测试了本地 31 个 schema 文件（30 个 JSON Schema 通过 Draft 2020-12 meta-validation，另有 `SCHEMA_VERSIONS.json` 版本索引与磁盘文件逐一比对）、JSONL/SQLite registry、事件证据门槛、SBS96、OrthoFinder 表格导入器、NCBI Taxonomy 元数据客户端、实际公开 metadata pilot（Taxonomy 24、Assemblies 10、UniProtKB 20、NCBI Gene metadata 5；SQLite 共 59 条）和合成登记 demo。没有在本机批量下载全球基因组、没有运行大规模 OrthoFinder/IQ-TREE/HGT 推断，也没有远端提交。详见 `validation/VALIDATION_REPORT.md`。当前自动测试以 `validation/VALIDATION_REPORT.md` 为准；并不代表上游全量计算或生物学发现已经验证。
+本轮实现并测试了 31 个 `*.schema.json`（全部通过 Draft 2020-12 meta-validation，另有 `SCHEMA_VERSIONS.json` 版本索引与磁盘文件逐一比对）、JSONL/SQLite registry、事件证据门槛、SBS96、OrthoFinder 表格导入器、NCBI Taxonomy 元数据客户端、实际公开 metadata pilot（Taxonomy 24、Assemblies 10、UniProtKB 20、NCBI Gene metadata 5；SQLite 共 59 条）和合成登记 demo。没有在本机批量下载全球基因组、没有运行大规模 OrthoFinder/IQ-TREE/HGT 推断，也没有远端提交。详见 `validation/VALIDATION_REPORT.md`。当前自动测试以 `validation/VALIDATION_REPORT.md` 为准；并不代表上游全量计算或生物学发现已经验证。
