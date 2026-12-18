@@ -4,7 +4,7 @@
 - **平台版本**：genome-evolution-platform 0.2.1（Schema Genome Evolution 1.0.0）
 - **抓取脚本**：`scripts/fetch_p53_panel.py`（新增）
 - **导入脚本**：`scripts/import_p53_panel.py`（新增）
-- **Provenance runner run_manifest**：`results/phase1_p53_panel/runs/run_01_fetch_2026-12-17T00:54:53Z/run_manifest.json`
+- **Provenance runner run_manifest**：`results/phase1_p53_panel/R-2026-12-17.1/artifacts/runs/run_01_fetch_2026-12-17T00:54:53Z/run_manifest.json`
 - **SQLite registry**：`data/registry_seed/p53_panel.sqlite`（16 条，幂等首插；复跑 0 新增）
 
 ---
@@ -92,15 +92,15 @@ pip install -e ".[test,validation]"
 pytest -q                         # 56 passed
 python scripts/validate_release.py  # 31 个 schema 文件（30 meta-validation + 索引）
 
-# L2 真实抓取（需外网）
-python scripts/fetch_p53_panel.py --out-dir results/phase1_p53_panel --overwrite
+# L2 真实抓取（需外网）；产物目录按 M1_SPEC §2.2 为 <release_id>/artifacts/
+python scripts/fetch_p53_panel.py --out-dir results/phase1_p53_panel/R-2026-12-17.1/artifacts --overwrite
 python scripts/import_p53_panel.py   # 幂等，SQLite registry
 
 # provenance runner 可选
-python scripts/run_tool.py --run-dir results/phase1_p53_panel/runs/<run_dir> \
+python scripts/run_tool.py --run-dir results/phase1_p53_panel/R-2026-12-17.1/artifacts/runs/<run_dir> \
   --software-id custom_python_script \
   --software-version genome-evolution-platform:fetch_p53_panel.py \
-  -- python3 scripts/fetch_p53_panel.py --out-dir results/phase1_p53_panel
+  -- python3 scripts/fetch_p53_panel.py --out-dir results/phase1_p53_panel/R-2026-12-17.1/artifacts
 ```
 
 ## 访问类与许可
