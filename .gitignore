@@ -17,8 +17,14 @@ data/controlled/
 data/private/
 external_tools/*/
 !external_tools/README.md
+# results/ 只提交数据与清单；本地产出的临时文件仍忽略
 results/*
 !results/.gitkeep
+!results/README.md
+!results/release.json
+!results/phase*/
+results/phase*/*
+!results/phase*/run_manifest.json
 .DS_Store
 Thumbs.db
 external/

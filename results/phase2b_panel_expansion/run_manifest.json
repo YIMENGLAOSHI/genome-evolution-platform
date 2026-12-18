@@ -1,0 +1,74 @@
+{
+  "phase": "phase2b_panel_expansion",
+  "title": "Phase 2B · 多锚点面板扩展",
+  "status": "executed",
+  "source_docs": [
+    "docs/16_PHASE2B_MULTI_ANCHOR_PANEL.md"
+  ],
+  "producer_scripts": [
+    "scripts/fetch_phase2b_multi_anchor.py"
+  ],
+  "data_files": 11,
+  "data_bytes": 938707,
+  "files": [
+    {
+      "path": "harvest_manifest.json",
+      "bytes": 1327,
+      "sha256": "a08acdc26a2f13fcb952c44e56476733850afbeda43fc18dfd2cdffbe15b4f23"
+    },
+    {
+      "path": "oma_orthologs_O15350.json",
+      "bytes": 104028,
+      "sha256": "21519e75cc18cfdafee3229b016c196b690e02ef0d5909277433ad243159cf70"
+    },
+    {
+      "path": "oma_orthologs_P04637.json",
+      "bytes": 86455,
+      "sha256": "065b134dfc99ffce405ea5a84ec0122572a95914ba658673157b397cf03a5363"
+    },
+    {
+      "path": "oma_orthologs_Q9H3D4.json",
+      "bytes": 116378,
+      "sha256": "4c8d7d14210bf12780bbe88b28a968726d304aac2b6f2526cb8ab4ee923df6fa"
+    },
+    {
+      "path": "oma_protein_O15350.json",
+      "bytes": 5145,
+      "sha256": "51c3f5ea2bae5536bdb93543faec86b0dcb761d1654b18195dc90b84eb39b572"
+    },
+    {
+      "path": "oma_protein_P04637.json",
+      "bytes": 4481,
+      "sha256": "54bfe69d3706730c6bb7b01f27b074ac669b0a69bc1cfaaeb1c82cc508d8a31d"
+    },
+    {
+      "path": "oma_protein_Q9H3D4.json",
+      "bytes": 5416,
+      "sha256": "91470eab5a562ca730e20914b3efbcb644647a2e3e4e84b16d45d9dc955df8f0"
+    },
+    {
+      "path": "ortholog_group_consistency.json",
+      "bytes": 3753,
+      "sha256": "1b330c5a8a77e166f773b64d1089e130bd95119764b03eb3f5305ed06b0c49e6"
+    },
+    {
+      "path": "orthologs_normalized.jsonl",
+      "bytes": 423205,
+      "sha256": "83b58ac744d84409c880704cdb080533eac9301bf3ee94304c31cc9617c0bc56"
+    },
+    {
+      "path": "presence_absence_matrix.json",
+      "bytes": 187487,
+      "sha256": "39a4eacd0806c9a65d90c92be4a7e416101e278beb6d8818b0b410a3a7268ff4"
+    },
+    {
+      "path": "rel_type_complete_distribution.json",
+      "bytes": 1032,
+      "sha256": "e5499d5692594902c3c93d090dcab804d348c33a242f214d758c467a0efd6b68"
+    }
+  ],
+  "notes": [
+    "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发"
+  ],
+  "rebuild": "python3 scripts/build_results_release.py --check"
+}
