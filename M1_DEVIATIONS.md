@@ -105,3 +105,19 @@
   （`results-check` 会在同一 PR 里与生成物逐字节比对，声明不实会直接漂移报错）。
 - 生成 release 时 `G1` 以 `ignore_release_digest=True` 运行 C7：否则「schema 变了但 release 还没重写」
   会让 C7 先失败，形成无法自举的死锁；生成完成后 CI 的普通 gate 会强制比对。
+
+## 11. §2.2 布局回归（M2-G1，PR 单独提交）
+
+§2 记录的「方案 B：results/ 保持扁平」是 M1 期间的临时决策，与本 spec §2.2 的目标目录不一致。
+M2 第一组（发布管线）起按 §2.2 恢复嵌套布局，逐相位推进：
+
+- **phase3_ctdna_panel 已完成**：`results/phase3_ctdna_panel/R-2026-12-17.1/{release.json, run_manifest.json, checksums.sha256, artifacts/}`；
+  27 个数据文件以 `git mv` 迁入 `artifacts/`，字节未变（`LEGACY_MAP.content_match=true`）。
+- **其余 5 个相位暂留扁平**：`release.json.compat.layout` 与 `results/INDEX.json.releases[].layout`
+  逐条标注 `flat` / `release_id_subdir`，不伪装成已迁移。
+- **digest 口径**：嵌套相位的 `canonical_digest` 以 `artifacts/` 为根复算（`LEGACY_MAP.entries[].data_root`
+  显式声明该后缀），因此与 legacy 目录的 `legacy_digest` 仍逐条相等。
+- **未做**：§2.4 的 8 个 `RELEASE_POINTER.json` 仍未落地 —— 旧相位目录在 PR #2 已 `git mv` 移除，
+  工作树里没有可写 pointer 的位置；需先决定是否恢复 legacy 目录（或把 pointer 改放到 `results/LEGACY_MAP.json`）。
+- `scripts/migrate_phase_dirs.py` 仍**没有** `--write`：搬迁由 `build_results_release.py` 负责生成物，
+  迁移脚本保持只读审计语义。
