@@ -1,0 +1,103 @@
+cross-species evidence infrastructure — module map
+文字版模块图 · v1 草案 · 2026-12-18 · 仅架构，不含实现
+图例：▼ 单向依赖 / 数据流        ✗ 禁止的依赖或回流
+
+┌──────────────────────────────────────────────────────────────────────┐
+│外部 provider（只读元数据快照）                                       │
+│NCBI Taxonomy / Datasets / Gene · UniProtKB · ENA                     │
+│OMA · GTDB · eggNOG · OrthoFinder 产物 · GO                           │
+└──────────────────────────────────────────────────────────────────────┘
+                                   │
+                                   ▼
+   fetch（分页、限速、逐次落盘 + sidecar manifest）
+┌──────────────────────────────────────────────────────────────────────┐
+│ADAPTER 层   src/genome_evolution/ingestion/*                         │
+│解析、坐标系与单位转换；缺值保留 unknown，不静默补默认值              │
+└──────────────────────────────────────────────────────────────────────┘
+                                   │
+                                   ▼
+   normalize（1-based closed；保留 assembly 与原始来源）
+┌──────────────────────────────────────────────────────────────────────┐
+│CORE 层   离线 · 无网络 · 不依赖 ctdna                                │
+├──────────────────────────────────────────────────────────────────────┤
+│[REGISTRY]  身份层                                                    │
+│collection: taxa / assemblies / sequence_records / organism_samples / │
+│genes / transcripts / proteins / gene_families / record_snapshots     │
+│回答：这个对象是什么、谁在哪个 release 说的、坐标绑在哪个组装         │
+│不变量：record_id 幂等；同 ID 不同内容即失败；symbol 不参与 join      │
+├──────────────────────────────────────────────────────────────────────┤
+│[LEDGER]  断言层                                                      │
+│orthology / taxon_mapping / events / phenotype / interaction /        │
+│regulatory / observations                                             │
+│状态机：candidate → supported → validated / rejected / uncertain      │
+│回答：这个主张有多少独立证据、到什么等级、排除了哪些替代解释          │
+├──────────────────────────────────────────────────────────────────────┤
+│[EVIDENCE POLICY]   evidence.py                                       │
+│5 级量表 + 强制 independence_group + provenance 许可门                │
+│候选不可自动升级；license/access 未知即 redistribution=false          │
+├──────────────────────────────────────────────────────────────────────┤
+│[BENCHMARK]   panels / truth / evaluators / scorecards / baselines    │
+│回答：方法在这个面板上表现如何（含拒答率），不产生物学断言            │
+│真值不得由被评测断言反推；分数不得作为事件升级证据                    │
+└──────────────────────────────────────────────────────────────────────┘
+                                   │
+                                   ▼
+   冻结：输入 / 代码 / 参数 / 计数 / gate 判定
+┌──────────────────────────────────────────────────────────────────────┐
+│RELEASE 层   results/<phase>/<release_id>/                            │
+│run_manifest.json  ← 怎么跑出来的（代码哈希、输入 SHA、counts）       │
+│release.json       ← 发布了什么、能声称什么（claims + grade_cap）     │
+│artifacts/ + exports/ + checksums.sha256 + logs/                      │
+│不可变：只新增 release_id；修正走 supersedes，不改写旧目录            │
+└──────────────────────────────────────────────────────────────────────┘
+                                   │
+                                   ▼
+   export bundle（只读、带 pin、逐文件 sha256）
+┌──────────────────────────────────────────────────────────────────────┐
+│INTERFACE 层   contract v1   integration/ctdna_modeling/              │
+│locus_context        序列/技术上下文（只填上下文，不填结论）          │
+│evidence_projection  6 列台账投影（与 ctdna 台账同构）                │
+│prior_bundle         同源/保守性/可追踪性，带强度与 not_valid_for     │
+└──────────────────────────────────────────────────────────────────────┘
+                                   │
+                                   ▼
+   单向：GEP → consumer（无回写）
+┌──────────────────────────────────────────────────────────────────────┐
+│ctdna-modeling   READ-ONLY CONSUMER（独立仓）                         │
+│自己拥有：变异调用与过滤 · 误差模型 · Stan 模型 · 可辨识性实验        │
+│          患者级数据与 DATA_POLICY · 临床边界 · 预注册与 gate         │
+│✗ 不向 GEP 写回数据或断言                                             │
+│✗ GEP 不复制其 results/phaseN 原始分片，只引用聚合结论与 SHA          │
+└──────────────────────────────────────────────────────────────────────┘
+
+同层关系与禁止的边
+────────────────────────────────────────────────────────────────────────
+REGISTRY  ──▶ LEDGER        ledger 的 subject/object 必须已注册
+LEDGER    ──▶ BENCHMARK     benchmark 只读账本做评测，不写回
+BENCHMARK ──▶ scorecard     只进 release，不得升级任何 event 状态
+*         ──▶ INTERFACE     仅经 RELEASE 对外，任何层不得直接导出
+✗ LEDGER    ──▶ REGISTRY    断言不得反向创建实体
+✗ 被评测断言 ──▶ BENCHMARK 真值（自证循环）
+✗ ctdna     ──▶ GEP         无共享可变 registry、无反哺 truth set
+
+记录生命周期（ledger）
+────────────────────────────────────────────────────────────────────────
+candidate ─(必需证据类型齐 + ≥2 个 independence_group)→ supported
+          ─(独立方法复算 / 实验 / 外部验证)→ validated
+          ─(被反证)→ rejected      ─(无法区分替代解释)→ uncertain
+停在 candidate 是正常终态；降级只能新增 supersedes，不覆写
+
+发布生命周期（release）
+────────────────────────────────────────────────────────────────────────
+run → run_manifest.json → release.json → tag + checksums
+    → INDEX.json 标 active / superseded / retracted（只增不改）
+
+七条层间硬规则
+────────────────────────────────────────────────────────────────────────
+1 ADAPTER 只搬运与规范化，不做判定；unknown 不得变 false/high_map
+2 REGISTRY 只答「是什么、谁说的」，不答「是否真实、是否有功能」
+3 LEDGER 只答「证据多少、什么等级」，不答「是否重要、是否临床可用」
+4 BENCHMARK 只答「方法表现如何」，不答任何生物学或临床结论
+5 RELEASE 只答「哪次运行、哪个 schema、哪些声明、发给了谁」
+6 INTERFACE 只搬运上下文与已分级断言，解释权留在 consumer
+7 ctdna 的分析链、患者数据、临床边界永不进入 GEP 目录树
