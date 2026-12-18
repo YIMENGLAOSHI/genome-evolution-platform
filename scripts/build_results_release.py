@@ -97,6 +97,8 @@ PHASES = {
         "docs": ["docs/19_PHASE4_DRIVER_PANEL.md"],
         "producers": ["scripts/fetch_driver_panel.py", "scripts/recompute_trackability.py"],
         "status": "executed",
+        # M2-G6：按 M1_SPEC §2.2 迁入 results/<phase>/<release_id>/artifacts/
+        "layout": "nested",
         "notes": [
             "OMA 预计算同源 + UniProt accession 解析；独立复算见 recompute_diff.json",
             "OMA 未建组的基因记 not_fetched，不代表不可跨物种研究",

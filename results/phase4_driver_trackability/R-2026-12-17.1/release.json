@@ -225,6 +225,6 @@
     "canonical_digest": null,
     "content_match": null,
     "pointer": null,
-    "layout": "flat"
+    "layout": "release_id_subdir"
   }
 }
