@@ -21,6 +21,8 @@
 | `BAD_PROVENANCE` | provenance 记录字段不合法 |
 | `REDISTRIBUTION_OVERCLAIM` | 未知许可却声明 `redistribution_allowed=true` |
 | `BAD_JSONL` / `MISSING_RECORD_ID` / `UNKNOWN_EVENT_TYPE` | 结构性问题 |
+| `MISSING_CHAIN` / `BAD_CHAIN` / `BROKEN_CHAIN` | 行级 hash 链缺失、内容摘要不符、前向指针断裂 |
+| `NV_INVALID` / `NV_UNREGISTERED` / `NV_UNREFERENCED` | NV 字段不全，或与 release.json 双向不一致 |
 
 用法
 ----
@@ -34,6 +36,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -46,9 +49,11 @@ from genome_evolution.ids import canonical_json  # noqa: E402
 from genome_evolution.models.events import EVENT_TYPES, assess_event  # noqa: E402
 
 PROVENANCE_COLLECTION = "provenance"
+NOT_VERIFIED_COLLECTION = "not_verified"
 # 断言类集合必须有 provenance_ref（registry 快照类不在此列，留给后续小组）。
 ASSERTION_COLLECTIONS = {"events", "assertions", "interactions", "observations"}
 EVENT_COLLECTIONS = {"events"}
+NV_REQUIRED_KEYS = ("id", "statement", "reason", "owner")
 
 STATUS_RANK = {"candidate": 0, "uncertain": 1, "rejected": 1, "supported": 2, "validated": 3}
 ALLOWED_TRANSITIONS = {
@@ -242,6 +247,83 @@ def check_provenance_refs(
     return problems
 
 
+def check_chain(collection: str, records: list[dict]) -> list[dict]:
+    """行级 hash 链：`content_sha256` 覆盖载荷，`prev_sha256` 指向前一行的内容摘要。"""
+    problems = []
+    previous = ""
+    for lineno, record in enumerate(records, start=1):
+        record_id = record.get("record_id")
+        if not record.get("chain_sha256") or record.get("prev_sha256") is None:
+            problems.append(
+                violation("MISSING_CHAIN", collection, record_id, f"第 {lineno} 行缺少链字段")
+            )
+        else:
+            if payload_sha256(record) != record["chain_sha256"]:
+                problems.append(
+                    violation(
+                        "BAD_CHAIN", collection, record_id, f"第 {lineno} 行 chain_sha256 不一致"
+                    )
+                )
+            if record["prev_sha256"] != previous:
+                problems.append(
+                    violation(
+                        "BROKEN_CHAIN", collection, record_id, f"第 {lineno} 行 prev_sha256 断裂"
+                    )
+                )
+        previous = record.get("chain_sha256", "")
+    return problems
+
+
+def payload_sha256(record: dict) -> str:
+    payload = {k: v for k, v in record.items() if k not in {"chain_sha256", "prev_sha256"}}
+    return hashlib.sha256(canonical_json(payload).encode("utf-8")).hexdigest()
+
+
+def check_not_verified(records: list[dict], root: Path) -> list[dict]:
+    """NV 登记册 ↔ 各 release.json 的 `not_verified` 双向校验。"""
+    problems = []
+    registered: set[str] = set()
+    for record in records:
+        missing = [key for key in NV_REQUIRED_KEYS if not record.get(key)]
+        if missing:
+            problems.append(
+                violation(
+                    "NV_INVALID",
+                    NOT_VERIFIED_COLLECTION,
+                    record.get("record_id"),
+                    f"缺少 {missing}",
+                )
+            )
+        if record.get("id"):
+            registered.add(record["id"])
+
+    referenced: set[str] = set()
+    for path in sorted((root / "results").glob("phase*/**/release.json")):
+        try:
+            release = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            problems.append(violation("BAD_JSONL", "release", None, f"{path}: {exc.msg}"))
+            continue
+        for item in release.get("not_verified") or []:
+            nv_id = item.get("id") if isinstance(item, dict) else item
+            if nv_id:
+                referenced.add(nv_id)
+
+    for nv_id in sorted(referenced - registered):
+        problems.append(
+            violation(
+                "NV_UNREGISTERED", NOT_VERIFIED_COLLECTION, nv_id, "release 引用了未登记的 NV"
+            )
+        )
+    for nv_id in sorted(registered - referenced):
+        problems.append(
+            violation(
+                "NV_UNREFERENCED", NOT_VERIFIED_COLLECTION, nv_id, "NV 已登记但没有 release 引用"
+            )
+        )
+    return problems
+
+
 def check_provenance_records(records: list[dict]) -> list[dict]:
     problems = []
     for record in records:
@@ -268,7 +350,8 @@ def check_provenance_records(records: list[dict]) -> list[dict]:
     return problems
 
 
-def run_gate(ledger_dir: Path) -> dict:
+def run_gate(ledger_dir: Path, root: Path | None = None, check_nv: bool = True) -> dict:
+    root = root or REPO_ROOT
     collections = (
         {path.stem: path for path in sorted(ledger_dir.glob("*.jsonl")) if path.is_file()}
         if ledger_dir.is_dir()
@@ -287,12 +370,16 @@ def run_gate(ledger_dir: Path) -> dict:
     for name, records in parsed.items():
         problems.extend(check_duplicates(name, records))
         problems.extend(check_supersedes(name, records))
+        problems.extend(check_chain(name, records))
         problems.extend(check_provenance_refs(records, name, provenance_ids))
         if name in EVENT_COLLECTIONS:
             for record in records:
                 problems.extend(check_event(record, name))
         if name == PROVENANCE_COLLECTION:
             problems.extend(check_provenance_records(records))
+    # NV 双向校验只在账本目录本身带 NV 集合时执行；局部 fixture 不扫仓库 release。
+    if check_nv and NOT_VERIFIED_COLLECTION in parsed:
+        problems.extend(check_not_verified(parsed[NOT_VERIFIED_COLLECTION], root))
 
     total = sum(len(records) for records in parsed.values())
     codes: dict[str, int] = {}
