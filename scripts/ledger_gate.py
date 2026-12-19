@@ -19,7 +19,6 @@
 | `MISSING_PROVENANCE` | 断言类记录缺 `provenance_ref` |
 | `DANGLING_PROVENANCE` | `provenance_ref` 指向不存在的 provenance |
 | `BAD_PROVENANCE` | provenance 记录字段不合法 |
-| `REDISTRIBUTION_OVERCLAIM` | 未知许可却声明 `redistribution_allowed=true` |
 | `BAD_JSONL` / `MISSING_RECORD_ID` / `UNKNOWN_EVENT_TYPE` | 结构性问题 |
 | `MISSING_CHAIN` / `BAD_CHAIN` / `BROKEN_CHAIN` | 行级 hash 链缺失、内容摘要不符、前向指针断裂 |
 | `NV_INVALID` / `NV_UNREGISTERED` / `NV_UNREFERENCED` | NV 字段不全，或与 release.json 双向不一致 |
@@ -333,20 +332,7 @@ def check_provenance_records(records: list[dict]) -> list[dict]:
         except ValueError as exc:
             problems.append(violation("BAD_PROVENANCE", PROVENANCE_COLLECTION, record_id, str(exc)))
             continue
-        unknown = record.get("license") == "unknown" or record.get("access_class") in {
-            "controlled",
-            "restricted",
-            "unknown",
-        }
-        if unknown and record.get("redistribution_allowed") is True:
-            problems.append(
-                violation(
-                    "REDISTRIBUTION_OVERCLAIM",
-                    PROVENANCE_COLLECTION,
-                    record_id,
-                    "许可/访问级别未知却声明 redistribution_allowed=true",
-                )
-            )
+        # REDISTRIBUTION_OVERCLAIM 已迁至 G7（data_policy_gate），按产物级判定。
     return problems
 
 

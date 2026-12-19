@@ -6,6 +6,15 @@
 
 本工程在现有 `ctdna-modeling` 癌症分支之外建立跨物种研究内核。目标不是声称“下载了全世界所有基因”，而是建立可扩展、来源可追溯、证据分级、可验证的生命遗传信息注册和演化事件研究体系。
 
+## 数据许可：仓库 public ≠ 数据可再分发
+
+本仓库代码与文档公开，但**数据不等于可再分发**：
+
+- 每个 release 声明 `release_scope: in_repo_only` —— 数据仅供本仓研究复现，不随 release 对外分发。
+- OMA 同源数据受 [NOTICE.md](NOTICE.md) 约束（research-use only，不得再分发）；本仓 `results/` 中的 OMA 派生聚合结果同样适用。
+- 判定由 `scripts/data_policy_gate.py`（G7）按 `schemas/license_matrix.json` 的三维矩阵执行：许可 × 访问级别 × 使用范围，**default deny**，`controlled`（患者级 / 受控访问）一律拒收。
+- 受控或患者级原始材料不得进入 `results/`；`archives/` 保持只读、不随发布产物公开（Pages 仍 BLOCKED）。
+
 ## 本轮交付范围
 
 - Taxon、Assembly、Gene Instance、Gene Family、Orthology Assertion 的身份规则和 JSON Schema。

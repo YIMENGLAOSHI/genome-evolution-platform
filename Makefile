@@ -24,8 +24,12 @@ schema-gate:
 ledger-gate:
 	python scripts/ledger_gate.py --strict
 
+# G7 数据与许可门：矩阵判定，default deny，controlled 拒收
+policy-gate:
+	python scripts/data_policy_gate.py --strict
+
 # 兼容旧名：validate = 完整验收链（G1 + G4 + 文档单源 + lint/format + 测试 + 清单 + release 复算）
-validate: schema-gate ledger-gate docs-check lint format-check test schemas results-check release-verify
+validate: schema-gate ledger-gate policy-gate docs-check lint format-check test schemas results-check release-verify
 
 release-verify:
 	@for f in results/phase*/release.json; do \

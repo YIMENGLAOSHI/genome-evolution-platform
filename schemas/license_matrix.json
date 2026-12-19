@@ -1,0 +1,111 @@
+{
+  "matrix_version": "gep_license_matrix_v1",
+  "use_scopes": ["in_repo_research", "public_release", "redistribution"],
+  "notes": [
+    "default deny：未命中任何规则、或许可/访问级别未知时三个 scope 全为 false。",
+    "controlled（患者级 / 受控访问）一律拒收，连仓内研究也不允许。",
+    "OMA 数据受 NOTICE.md 约束，仅 in_repo_research 可用，不得随 release 公开或再分发。"
+  ],
+  "license_aliases": {
+    "OMA research-use only (no redistribution)": "OMA-research-use",
+    "oma research-use only": "OMA-research-use",
+    "NCBI public domain (US Government work)": "NCBI-public-domain",
+    "NCBI public domain": "NCBI-public-domain",
+    "CC BY 4.0": "CC-BY-4.0",
+    "CC BY-SA 4.0": "CC-BY-SA-4.0",
+    "CC BY-NC 4.0": "CC-BY-NC-4.0",
+    "CC0 1.0": "CC0-1.0"
+  },
+  "rules": [
+    {
+      "license_ids": ["CC0-1.0", "public_domain", "NCBI-public-domain"],
+      "access_classes": ["open"],
+      "allow": {
+        "in_repo_research": true,
+        "public_release": true,
+        "redistribution": true
+      }
+    },
+    {
+      "license_ids": ["CC-BY-4.0"],
+      "access_classes": ["open"],
+      "allow": {
+        "in_repo_research": true,
+        "public_release": true,
+        "redistribution": true
+      },
+      "conditions": ["attribution"]
+    },
+    {
+      "license_ids": ["CC-BY-SA-4.0"],
+      "access_classes": ["open"],
+      "allow": {
+        "in_repo_research": true,
+        "public_release": true,
+        "redistribution": true
+      },
+      "conditions": ["attribution", "share_alike"]
+    },
+    {
+      "license_ids": ["CC-BY-NC-4.0"],
+      "access_classes": ["open"],
+      "allow": {
+        "in_repo_research": true,
+        "public_release": true,
+        "redistribution": false
+      },
+      "noncommercial_only": true,
+      "conditions": ["attribution", "noncommercial"]
+    },
+    {
+      "license_ids": ["OMA-research-use"],
+      "access_classes": ["restricted"],
+      "allow": {
+        "in_repo_research": true,
+        "public_release": false,
+        "redistribution": false
+      },
+      "conditions": ["research_only", "no_redistribution"]
+    },
+    {
+      "license_ids": ["*"],
+      "access_classes": ["controlled"],
+      "allow": {
+        "in_repo_research": false,
+        "public_release": false,
+        "redistribution": false
+      },
+      "reason": "controlled：患者级 / 受控访问数据不得入库"
+    },
+    {
+      "license_ids": ["*"],
+      "access_classes": ["unknown"],
+      "allow": {
+        "in_repo_research": false,
+        "public_release": false,
+        "redistribution": false
+      },
+      "reason": "access_class 未知：default deny"
+    },
+    {
+      "license_ids": ["unknown"],
+      "access_classes": ["*"],
+      "allow": {
+        "in_repo_research": false,
+        "public_release": false,
+        "redistribution": false
+      },
+      "reason": "许可未知：default deny"
+    }
+  ],
+  "forbidden_keys": [
+    "patient_id",
+    "diagnosis",
+    "ethnicity",
+    "pedigree",
+    "gisaid_epi_isl",
+    "phi",
+    "mrn",
+    "insurance_id"
+  ]
+}
