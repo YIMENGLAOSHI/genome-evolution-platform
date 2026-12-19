@@ -37,6 +37,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from jsonschema import Draft202012Validator  # noqa: E402
+
 from genome_evolution.ids import canonical_json  # noqa: E402
 
 LEDGER_DIR = REPO_ROOT / "data" / "registry"
@@ -53,6 +55,16 @@ REQUIRED_ENVELOPE = (
 # provenance 是信任链的根，不需要引用别的 provenance。
 PROVENANCE_EXEMPT = {"provenance"}
 
+# record_type -> schemas/<name>.schema.json（§2.6「schema 路由表」的最小落地）。
+SCHEMA_ROUTING = {
+    "events": "evolutionary_event",
+    "assertions": "phenotype_association",
+    "interactions": "interaction_assertion",
+    "provenance": "provenance",
+}
+# 登记册不是 registry 实体，字段集合由 ledger_gate 的 NV_REQUIRED_KEYS 校验。
+UNROUTED_COLLECTIONS = {"not_verified"}
+
 
 class Rejected(ValueError):
     """写入被拒（记录不合格或破坏追加式）。"""
@@ -64,6 +76,25 @@ def payload_of(record: dict) -> dict:
 
 def chain_digest(record: dict) -> str:
     return hashlib.sha256(canonical_json(payload_of(record)).encode("utf-8")).hexdigest()
+
+
+def schema_errors(record: dict, collection: str) -> list[str]:
+    """按 collection -> schema 路由做整车记录校验；未知 record_type 直接拒收。"""
+    if collection in UNROUTED_COLLECTIONS:
+        return []
+    name = SCHEMA_ROUTING.get(collection)
+    if name is None:
+        raise Rejected(f"no schema route for record_type={collection}")
+    path = REPO_ROOT / "schemas" / f"{name}.schema.json"
+    if not path.is_file():
+        raise Rejected(f"schema missing for {collection}: {path.name}")
+    schema = json.loads(path.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    problems = []
+    for error in sorted(validator.iter_errors(payload_of(record)), key=lambda e: list(e.path)):
+        location = "/".join(str(part) for part in error.path) or "<root>"
+        problems.append(f"{name}: {location}: {error.message}")
+    return problems
 
 
 def envelope_errors(record: dict, collection: str) -> list[str]:
@@ -143,6 +174,9 @@ def append(
     errors = envelope_errors(record, collection)
     if errors:
         raise Rejected("; ".join(errors))
+    schema_problems = schema_errors(record, collection)
+    if schema_problems:
+        raise Rejected("schema routing: " + "; ".join(schema_problems))
 
     path = ledger_dir / f"{collection}.jsonl"
     existing = read_lines(path)

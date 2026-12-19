@@ -403,6 +403,12 @@ def run_gate(ledger_dir: Path, root: Path | None = None, check_nv: bool = True) 
     }
 
 
+def fingerprint(result: dict) -> str:
+    """G4 契约指纹：生成器写进 release.json.gates，validate_release 复算比对。"""
+    payload = json.dumps(result, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ledger-dir", default=str(REPO_ROOT / "data" / "registry"))

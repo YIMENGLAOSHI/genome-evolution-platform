@@ -24,9 +24,16 @@ def record(**overrides) -> dict:
         "producer_run_id": "run:test",
         "created_utc": "2026-12-19T00:00:00Z",
         "status": "candidate",
-        "subject": "gene:test:1",
-        "predicate": "associated_with",
-        "object": "phenotype:test:1",
+        "assertion_id": "assertion:test:001",
+        "subject_id": "gene:test:1",
+        "predicate": "correlated_with",
+        "object_id": "phenotype:test:1",
+        "taxon_id": "taxon:9606",
+        "evidence": [{"evidence_id": "evidence:test:001", "evidence_type": "curated_literature"}],
+        "source_uri": "https://example.org/test",
+        "environment": "fixture",
+        "tissue": "fixture",
+        "developmental_stage": "adult",
     }
     base.update(overrides)
     return base
@@ -177,3 +184,27 @@ def test_repository_ledger_is_chain_and_index_consistent():
     for path in sorted(ledger_dir.glob("*.jsonl")):
         assert ledger_append.verify_chain(path) == []
     assert ledger_gate.run_gate(ledger_dir)["passed"] is True
+
+
+# 5) schema 路由：整车记录校验，未知 record_type 直接拒收
+def test_schema_routing_rejects_incomplete_record(tmp_path):
+    bad = record()
+    bad.pop("taxon_id")
+    with pytest.raises(ledger_append.Rejected, match="schema routing"):
+        ledger_append.append(tmp_path, "assertions", bad)
+    assert not (tmp_path / "assertions.jsonl").exists()
+
+
+def test_schema_routing_rejects_unknown_record_type(tmp_path):
+    with pytest.raises(ledger_append.Rejected, match="no schema route"):
+        ledger_append.append(
+            tmp_path, "mystery_collection", record(record_type="mystery_collection")
+        )
+
+
+def test_schema_routing_accepts_real_repository_records():
+    """仓内真实记录必须能过路由（回归：写入器与 schema 口径一致）。"""
+    ledger_dir = ROOT / "data" / "registry"
+    for path in sorted(ledger_dir.glob("*.jsonl")):
+        for record in ledger_append.read_lines(path):
+            assert ledger_append.schema_errors(record, path.stem) == []
