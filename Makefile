@@ -20,8 +20,12 @@ docs-check:
 schema-gate:
 	python scripts/schema_gate.py --strict
 
-# 兼容旧名：validate = 完整验收链（G1 + 文档单源 + lint/format + 测试 + 清单 + release 复算）
-validate: schema-gate docs-check lint format-check test schemas results-check release-verify
+# G4 账本门：追加式 / 状态迁移 / 独立性 / provenance（空账本记为 skip）
+ledger-gate:
+	python scripts/ledger_gate.py --strict
+
+# 兼容旧名：validate = 完整验收链（G1 + G4 + 文档单源 + lint/format + 测试 + 清单 + release 复算）
+validate: schema-gate ledger-gate docs-check lint format-check test schemas results-check release-verify
 
 release-verify:
 	@for f in results/phase*/release.json; do \

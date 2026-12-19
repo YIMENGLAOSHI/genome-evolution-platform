@@ -52,3 +52,6 @@ jobs:
 
       - name: G3b 格式化门（ruff format --check）
         run: ruff format --check src tests scripts integration
+
+      - name: G4 账本门（追加式 / 状态迁移 / 独立性 / provenance）
+        run: python scripts/ledger_gate.py --strict --json | tee /tmp/g4.json

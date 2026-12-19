@@ -1,0 +1,1 @@
+{"record_id":"assertion:synthetic:phenotype:001","assertion_id":"assertion:synthetic:phenotype:001","subject":"gene:synthetic:p53","predicate":"associated_with","object":"phenotype:synthetic:stress-response","status":"candidate","provenance_ref":"provenance:dataset-b:2026-12-17","species_context":"taxon:synthetic-A","alternative_explanations":["pleiotropy"]}
