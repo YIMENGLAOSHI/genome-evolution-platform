@@ -159,7 +159,47 @@ python scripts/ledger_append.py --verify     # JSONL 链 + SQLite 索引同源
 
 - G5 指纹写入 `release.json.gates[G5_recompute]`，`validate_release --verify-only` 复算比对。
 
-## 12. 仍未做（留给后续小组）
+## 12. G6 接口门与编号映射（M4）
+
+**编号映射**：架构 §5 的门表把「接口门」记为 **G5**、「数据与许可门」记为 **G7**；
+本仓 G5 已用于**复算门**（§11），故接口门改为 **`G6_interface`**
+（架构的 G6「发布门」由 `validate_release.py` 承担，从未占用 `gate_id`）。
+即：`G1_schema / G2_tests / G3_static / G4_ledger / G5_recompute / G6_interface / G7_data_policy`。
+
+### 12.1 五文件（`exports/ctdna_contract_v1/`）
+
+| 文件 | 记录数 | 说明 |
+|---|---|---|
+| `contract.json` | 1 | 契约版本、三版本号、`field_policy`、禁用键、结构指纹 |
+| `locus_context.jsonl` | 0 | 坐标由 consumer 传入，GEP 不产生；`status=empty_pending_consumer_input` |
+| `evidence_projection.csv` | 0 | 仅表头 `id,statement,level,anchor,scope,forbids`；账本尚无 events |
+| `prior_bundle.json` | 82 | 来自 phase4 可追踪性，每条带 `strength.method` 与 `not_valid_for` |
+| `manifest.json` | 1 | 逐文件 sha256 / records / `generated_run_id`（确定性常量） |
+
+字段名、类型、顺序由 `scripts/export_contract_v1.py` 的常量定义，门按同一份 `contract.json` 校验，
+**不临时加字段**。
+
+### 12.2 版本策略
+
+| 版本 | 载体 | 变更规则 |
+|---|---|---|
+| `pkg_version` | `pyproject.toml` | SemVer |
+| `schema_version` | `schemas/SCHEMA_VERSIONS.json` | 主/次/patch 语义 |
+| `release_id` | `results/release.json` | `R-YYYY-MM-DD.N`，单调不复用 |
+| `contract_version` | `contract.json` | **只随五文件结构性变化升**；纯数据刷新不升 |
+
+`contract.json` 同时记录前三者，任一与来源不符 → `VERSION_MISMATCH`；
+结构指纹（字段集合 + 类型 + 列名 + `field_policy` + 文件清单）登记在
+`scripts/contract_registry.json`，与登记值不符 → `CONTRACT_VERSION_STALE`（结构变了没升版本）。
+
+### 12.3 判定码
+
+`MISSING_FIELD` / `EXTRA_FIELD` / `TYPE_MISMATCH` / `FORBIDDEN_FIELD` / `FINGERPRINT_DRIFT` /
+`CONTRACT_VERSION_STALE` / `VERSION_MISMATCH` / `MANIFEST_MISMATCH` / `PRIOR_INCOMPLETE` / `GRADE_OVER_CAP`。
+
+接口门以退出码判定，`--json` 输出 `records`（各文件记录数）与 `counts`。
+
+## 13. 仍未做（留给后续小组）
 
 - 跨文件的总链（每个集合各自一条链，集合之间的先后不设全局顺序）。
 - 逐产物的许可变更留痕（目前按 provenance 记录的快照判定，不追踪上游许可更新）。

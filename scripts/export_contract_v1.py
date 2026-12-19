@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""导出 contract v1 五文件到 `exports/ctdna_contract_v1/`（只读源数据，不改 results/）。
+
+五文件（字段名/类型/顺序以本脚本常量为准）：
+    contract.json              契约版本、三版本号、字段白名单、禁用键、结构指纹
+    locus_context.jsonl        每 locus 一行（本轮 0 行：坐标由 consumer 传入）
+    evidence_projection.csv    6 列台账投影（本轮 0 行：账本尚无 events 记录）
+    prior_bundle.json          先验条目（本轮来自 phase4 可追踪性）
+    manifest.json              逐文件 sha256 / 记录数 / 生成 run_id
+
+确定性：所有版本号与 run_id 取常量或仓库现状，无时间戳；
+`--check` 与磁盘逐字节比对，供 CI 漂移检测。
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+EXPORT_DIR = ROOT / "exports" / "ctdna_contract_v1"
+
+CONTRACT_VERSION = "ctdna_contract_v1"
+GENERATED_RUN_ID = "run:contract:export-2026-12-19"
+MIN_CONSUMER_COMMIT = "0b8a3f2"
+
+LOCUS_FIELDS = [
+    "locus_id",
+    "taxon_id",
+    "assembly_accession",
+    "sequence_id",
+    "position_1based",
+    "ref",
+    "alt",
+    "mutation_class",
+    "sbs96",
+    "cpg_context",
+    "gc_fraction",
+    "repeat_status",
+    "mappability_score",
+    "schema_version",
+    "schema_fingerprint",
+]
+
+LOCUS_TYPES = {
+    "locus_id": "string",
+    "taxon_id": "string",
+    "assembly_accession": "string",
+    "sequence_id": "string",
+    "position_1based": "integer",
+    "ref": "string",
+    "alt": "string",
+    "mutation_class": "string",
+    "sbs96": "string",
+    "cpg_context": "string",
+    "gc_fraction": "number|null",
+    "repeat_status": "string",
+    "mappability_score": "number|null",
+    "schema_version": "string",
+    "schema_fingerprint": "string",
+}
+
+EVIDENCE_COLUMNS = ["id", "statement", "level", "anchor", "scope", "forbids"]
+
+PRIOR_FIELDS = [
+    "prior_id",
+    "prior_kind",
+    "subject",
+    "value",
+    "strength",
+    "grade",
+    "independence_group",
+    "applies_to",
+    "limitations",
+    "not_valid_for",
+    "provenance_ref",
+]
+
+FIELD_POLICY = [
+    {
+        "name": f,
+        "source": "symbolizer" if f != "taxon_id" else "registry.taxa",
+        "grade_cap": "computed",
+        "echoed": False,
+        "direction": "in",
+    }
+    for f in LOCUS_FIELDS
+]
+
+FORBIDDEN_KEYS = [
+    "clone",
+    "chip",
+    "clonality",
+    "copy_number",
+    "multiplicity",
+    "chromatin",
+    "alt_reads",
+    "depth",
+    "vaf",
+    "day",
+    "patient",
+    "patient_id",
+]
+
+FILES = [
+    "contract.json",
+    "locus_context.jsonl",
+    "evidence_projection.csv",
+    "prior_bundle.json",
+    "manifest.json",
+]
+
+
+def sha256_bytes(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()
+
+
+def pkg_version() -> str:
+    for line in (ROOT / "pyproject.toml").read_text(encoding="utf-8").splitlines():
+        if line.startswith("version"):
+            return line.split("=", 1)[1].strip().strip('"')
+    raise SystemExit("pyproject.toml 缺 version")
+
+
+def schema_version() -> str:
+    data = json.loads((ROOT / "schemas" / "SCHEMA_VERSIONS.json").read_text(encoding="utf-8"))
+    return data["genome_evolution_schema"]
+
+
+def release_id() -> str:
+    data = json.loads((ROOT / "results" / "release.json").read_text(encoding="utf-8"))
+    return data["release_id"]
+
+
+def schema_fingerprint() -> str:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import schema_gate
+
+    return schema_gate.schema_digest(schema_gate.schema_paths(ROOT))
+
+
+def structure_fingerprint() -> str:
+    payload = {
+        "locus_fields": LOCUS_FIELDS,
+        "locus_types": LOCUS_TYPES,
+        "evidence_columns": EVIDENCE_COLUMNS,
+        "prior_fields": PRIOR_FIELDS,
+        "field_policy": FIELD_POLICY,
+        "files": FILES,
+    }
+    return "sha256:" + sha256_bytes(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    )
+
+
+def build_priors() -> list[dict]:
+    """从 phase4 可追踪性产物生成先验；每条都必须带 not_valid_for 与 strength.method。"""
+    source = (
+        ROOT
+        / "results"
+        / "phase4_driver_trackability"
+        / "R-2026-12-17.1"
+        / "artifacts"
+        / "trackability.csv"
+    )
+    priors: list[dict] = []
+    with source.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            hits = int(row["n_model_species_hit"])
+            trackable = row["trackable"] == "yes"
+            priors.append(
+                {
+                    "prior_id": f"trackability:{row['gene']}",
+                    "prior_kind": "trackability",
+                    "subject": {
+                        "taxon_id": "ncbi:9606",
+                        "family_id": f"uniprot:{row['uniprot']}",
+                    },
+                    "value": {
+                        "categorical": "trackable" if trackable else "not_trackable",
+                        "quantitative": {
+                            "metric": "model_species_hit",
+                            "value": hits,
+                            "max": 9,
+                        },
+                    },
+                    "strength": {
+                        "value": int(row["n_species"]),
+                        "scale": "ortholog_species_count",
+                        "method": "oma_precomputed_orthology",
+                        "source_release": release_id(),
+                    },
+                    "grade": "computed",
+                    "independence_group": "oma",
+                    "applies_to": {"lineage": "eutheria", "taxon_scope": "model_species"},
+                    "limitations": [
+                        "仅反映 OMA 预计算同源分组的存在性",
+                        "未考虑组装质量与基因组注释差异",
+                    ],
+                    "not_valid_for": [
+                        "detection_performance",
+                        "patient_classification",
+                        "clinical_causality",
+                    ],
+                    "provenance_ref": "provenance:oma:phase3:2026-12-17",
+                }
+            )
+    return priors
+
+
+def build() -> dict[str, bytes]:
+    fingerprint = schema_fingerprint()
+    priors = build_priors()
+    contract = {
+        "contract_version": CONTRACT_VERSION,
+        "contract_structure_fingerprint": structure_fingerprint(),
+        "pkg_version": pkg_version(),
+        "schema_version": schema_version(),
+        "release_id": release_id(),
+        "generated_by": "scripts/export_contract_v1.py",
+        "generated_run_id": GENERATED_RUN_ID,
+        "min_consumer_commit": MIN_CONSUMER_COMMIT,
+        "schema_fingerprint": fingerprint,
+        "locus_fields": LOCUS_FIELDS,
+        "locus_types": LOCUS_TYPES,
+        "evidence_columns": EVIDENCE_COLUMNS,
+        "prior_fields": PRIOR_FIELDS,
+        "field_policy": FIELD_POLICY,
+        "forbidden_keys": FORBIDDEN_KEYS,
+        "files": FILES,
+        "status": {
+            "locus_context": "empty_pending_consumer_input",
+            "evidence_projection": "empty_pending_ledger_records",
+            "prior_bundle": "populated_from_phase4_trackability",
+        },
+        "licenses": {
+            "release_scope": "in_repo_only",
+            "prior_bundle": "OMA research-use only (no redistribution)",
+        },
+    }
+    contract_bytes = (json.dumps(contract, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+    locus_bytes = b""  # 0 行
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(EVIDENCE_COLUMNS)
+    evidence_bytes = buffer.getvalue().encode("utf-8")
+
+    prior_bytes = (
+        json.dumps(
+            {"contract_version": CONTRACT_VERSION, "priors": priors},
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n"
+    ).encode("utf-8")
+
+    manifest = {
+        "contract_version": CONTRACT_VERSION,
+        "generated_run_id": GENERATED_RUN_ID,
+        "files": [
+            {"path": "contract.json", "sha256": None, "records": 1},
+            {
+                "path": "locus_context.jsonl",
+                "sha256": sha256_bytes(locus_bytes),
+                "records": 0,
+            },
+            {
+                "path": "evidence_projection.csv",
+                "sha256": sha256_bytes(evidence_bytes),
+                "records": 0,
+            },
+            {
+                "path": "prior_bundle.json",
+                "sha256": sha256_bytes(prior_bytes),
+                "records": len(priors),
+            },
+            {"path": "manifest.json", "sha256": None, "records": 1},
+        ],
+    }
+    manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+    return {
+        "contract.json": contract_bytes,
+        "locus_context.jsonl": locus_bytes,
+        "evidence_projection.csv": evidence_bytes,
+        "prior_bundle.json": prior_bytes,
+        "manifest.json": manifest_bytes,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="导出 contract v1 五文件")
+    parser.add_argument("--check", action="store_true", help="只校验，不写文件")
+    args = parser.parse_args(argv)
+
+    payload = build()
+    drift = []
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    for name, content in payload.items():
+        target = EXPORT_DIR / name
+        if args.check:
+            if not target.is_file() or target.read_bytes() != content:
+                drift.append(name)
+        else:
+            target.write_bytes(content)
+    if args.check:
+        if drift:
+            print(f"FAIL: contract 导出漂移：{sorted(drift)}")
+            return 1
+        print(f"PASS: contract v1 五文件与生成结果一致（{EXPORT_DIR.relative_to(ROOT)}）")
+        return 0
+    print(f"WROTE: {len(payload)} files -> {EXPORT_DIR.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

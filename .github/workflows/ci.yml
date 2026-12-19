@@ -56,6 +56,11 @@ jobs:
       - name: G4 账本门（追加式 / 状态迁移 / 独立性 / provenance）
         run: python scripts/ledger_gate.py --strict --json | tee /tmp/g4.json
 
+      - name: G6 接口门（contract v1 五文件：字段 / 指纹 / manifest）
+        run: |
+          python scripts/export_contract_v1.py --check
+          python scripts/interface_gate.py --strict --json | tee /tmp/g6.json
+
       - name: G5 复算门（可复算相位 differences=0；其余显式 not_recomputable）
         run: python scripts/recompute_gate.py --strict --json | tee /tmp/g5.json
 

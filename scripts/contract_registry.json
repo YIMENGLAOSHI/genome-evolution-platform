@@ -1,0 +1,7 @@
+{
+  "registry_version": "1",
+  "note": "contract_version -> 结构指纹；结构变化必须升版本并在此登记",
+  "versions": {
+    "ctdna_contract_v1": "sha256:a57f9eccc2ff48e96235743d7609a6cbfa32b7af588a75b2d08322da34f6a1a4"
+  }
+}

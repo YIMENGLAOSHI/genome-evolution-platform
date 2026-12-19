@@ -1,0 +1,31 @@
+{
+  "contract_version": "ctdna_contract_v1",
+  "generated_run_id": "run:contract:export-2026-12-19",
+  "files": [
+    {
+      "path": "contract.json",
+      "sha256": null,
+      "records": 1
+    },
+    {
+      "path": "locus_context.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "records": 0
+    },
+    {
+      "path": "evidence_projection.csv",
+      "sha256": "8b3ff1cee343692bd407340a05f43846e765e359c00fd122b3fcd9446aa1ae52",
+      "records": 0
+    },
+    {
+      "path": "prior_bundle.json",
+      "sha256": "818de4b6af74393de165e7d95f12056a1964bd839c3fbca91f8030ddb40991c3",
+      "records": 82
+    },
+    {
+      "path": "manifest.json",
+      "sha256": null,
+      "records": 1
+    }
+  ]
+}
