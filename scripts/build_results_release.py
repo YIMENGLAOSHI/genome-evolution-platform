@@ -542,9 +542,7 @@ def gates_block() -> list[dict]:
     ledger = ledger_gate.run_gate(ROOT / "data" / "registry", check_nv=False)
     if not ledger["passed"]:
         raise SystemExit(f"G4 未通过，拒绝生成 release：{ledger['codes']}")
-    g4 = hashlib.sha256(
-        json.dumps(ledger, ensure_ascii=False, sort_keys=True).encode("utf-8")
-    ).hexdigest()
+    g4 = ledger_gate.fingerprint(ledger)
 
     return [
         {

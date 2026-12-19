@@ -18,7 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import schema_gate  # noqa: E402  (同目录模块，需先插入 sys.path)
+import ledger_gate  # noqa: E402  (同目录模块，需先插入 sys.path)
+import schema_gate  # noqa: E402
 
 CHECKSUM_LINE_RE = re.compile(r"^([0-9a-f]{64}) [ *](.+)$")
 
@@ -78,6 +79,23 @@ def _load_checksums(release_dir: Path) -> dict[str, str]:
     return entries
 
 
+def g4_errors(root: Path, release: dict) -> list[str]:
+    """G4/G6 联动：复算账本门指纹，与 release.json.gates 的声明逐字比对。"""
+    ledger_dir = root / "data" / "registry"
+    if not ledger_dir.is_dir():
+        return ["G4 复算失败：data/registry 不存在"]
+    result = ledger_gate.run_gate(ledger_dir, root=root, check_nv=False)
+    current = ledger_gate.fingerprint(result)
+    declared = {
+        gate.get("gate_id"): gate.get("output_sha256") for gate in release.get("gates") or []
+    }.get("G4_ledger")
+    if declared is None:
+        return ["gates 缺少 G4_ledger 条目"]
+    if declared != current:
+        return [f"G4 指纹漂移：声明 {declared[:12]}… 复算 {current[:12]}…"]
+    return []
+
+
 def verify_release(root: Path, release_dir: Path, verify_only: bool = False) -> list[str]:
     """单个 release 的校验；`verify_only=True` 时只做只读复算。"""
     errors: list[str] = []
@@ -111,6 +129,8 @@ def verify_release(root: Path, release_dir: Path, verify_only: bool = False) -> 
     for gate_id in ("G1_schema", "G2_tests", "G3_static", "G4_ledger"):
         if declared_gates.get(gate_id) is not True:
             errors.append(f"gates 缺少 {gate_id} 或未通过")
+
+    errors.extend(g4_errors(root, release))
 
     # 0b) not_verified 的 id 必须在 NV 登记册中（G4 双向校验的 release 侧）
     nv_path = root / "data" / "registry" / "not_verified.jsonl"
