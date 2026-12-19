@@ -1,0 +1,3121 @@
+{
+  "contract_version": "ctdna_contract_v1",
+  "priors": [
+    {
+      "prior_id": "trackability:AKT1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P31749"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 3,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 245,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:ALK",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q9UM73"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 161,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:APC",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P25054"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 205,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:AR",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P10275"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 3,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 90,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:ARID1A",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:O14497"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 318,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:ATR",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P20848"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 0,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 29,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:BCL2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P10415"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 162,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:BCL6",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P41182"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 198,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:CARD11",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q9BXL7"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 169,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:CBL",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P22681"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 175,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:CCND1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P24385"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 253,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:CDK4",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P11802"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 294,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:CDK6",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q00534"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 313,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:CDKN2A",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P42771"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 136,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:CHEK2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:O96017"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 354,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:CREBBP",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q92793"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 272,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:CTNNB1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P35222"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 345,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:DDR2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q16832"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 300,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:DNMT3A",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q9Y6K1"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 174,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:EGFR",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P00533"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 301,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:EP300",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q09472"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 265,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:ERBB2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P04626"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 250,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:ERBB3",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P21860"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 181,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:ERBB4",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q15303"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 295,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:FGFR3",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P22607"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 259,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:FLT3",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P36888"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 138,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:FOXL2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P58012"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 98,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:GNA11",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P29992"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 364,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:GNAQ",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P50148"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 608,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:HIF1A",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q16665"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 176,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:HRAS",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P01112"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 519,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:IDH1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:O75874"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 1085,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:IDH2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P48735"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 1006,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:JAK1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P23458"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 265,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:JAK2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:O60674"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 274,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:JAK3",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P52333"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 235,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:KIT",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P10721"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 181,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MAP2K1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q02750"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 7,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 604,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MAP2K2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P36507"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 512,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MDM2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q00987"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 198,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MED12",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q93074"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 327,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MET",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P08581"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 212,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MLH1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P40692"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 737,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MPL",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P40238"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 152,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MSH2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P43246"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 943,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MSH6",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P52701"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 816,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MTOR",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P42345"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 720,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:MYC",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P01106"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 184,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:NF1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P21359"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 402,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:NF2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P35240"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 319,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:NFE2L2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q16236"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 178,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:NOTCH1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P46531"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 293,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:NPM1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P06748"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 3,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 166,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:NRAS",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P01111"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 517,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:NTRK1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P04629"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 192,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:PALB2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q86YC2"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 3,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 113,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:PIK3CA",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P42336"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 262,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:PIK3R1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P27986"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 217,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:PMS2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P54278"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 765,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:POLE",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q07864"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 692,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:PPP2R1A",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P30153"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 7,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 715,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:PTEN",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P60484"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 284,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:RAD51",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q06609"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 879,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:RB1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P06400"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 243,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:RET",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P07949"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 168,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:RHEB",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q15382"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 560,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:RHOA",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P61586"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 446,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:RIT1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q9C0K0"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 213,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:SETD2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q9BYW2"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 141,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:SF3B1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:O75533"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 768,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:SMAD4",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q13485"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 253,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:SMARCA4",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P51532"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 530,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:SMO",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q9NWM0"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 6,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 532,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:SRC",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P12931"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 208,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:STK11",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q15831"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 385,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:TERT",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:O14746"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 240,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:TGFBR2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P37173"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 178,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:TP53",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P04637"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 143,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:TSC1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:Q92574"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 299,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:TSC2",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P49815"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 5,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 321,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:VHL",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:P40337"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 4,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 175,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    },
+    {
+      "prior_id": "trackability:XPO1",
+      "prior_kind": "trackability",
+      "subject": {
+        "taxon_id": "ncbi:9606",
+        "family_id": "uniprot:O14980"
+      },
+      "value": {
+        "categorical": "trackable",
+        "quantitative": {
+          "metric": "model_species_hit",
+          "value": 8,
+          "max": 9
+        }
+      },
+      "strength": {
+        "value": 791,
+        "scale": "ortholog_species_count",
+        "method": "oma_precomputed_orthology",
+        "source_release": "R-2026-12-17.1"
+      },
+      "grade": "computed",
+      "independence_group": "oma",
+      "applies_to": {
+        "lineage": "eutheria",
+        "taxon_scope": "model_species"
+      },
+      "limitations": [
+        "仅反映 OMA 预计算同源分组的存在性",
+        "未考虑组装质量与基因组注释差异"
+      ],
+      "not_valid_for": [
+        "detection_performance",
+        "patient_classification",
+        "clinical_causality"
+      ],
+      "provenance_ref": "provenance:oma:phase3:2026-12-17"
+    }
+  ]
+}

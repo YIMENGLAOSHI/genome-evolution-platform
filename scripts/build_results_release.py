@@ -35,6 +35,7 @@ import subprocess
 import sys
 
 import data_policy_gate
+import interface_gate
 import ledger_gate
 import recompute_gate
 import schema_gate
@@ -596,6 +597,12 @@ def gates_block() -> list[dict]:
         raise SystemExit(f"G5 未通过，拒绝生成 release：{recompute['counts']}")
     g5 = recompute_gate.fingerprint(recompute)
 
+    # G6 契约指纹：contract v1 五文件（字段 / 指纹 / manifest）。
+    interface = interface_gate.run_gate(ROOT)
+    if interface["status"] != "pass":
+        raise SystemExit(f"G6 未通过，拒绝生成 release：{interface['counts']}")
+    g6 = interface_gate.fingerprint(interface)
+
     return [
         {
             "gate_id": "G1_schema",
@@ -608,6 +615,12 @@ def gates_block() -> list[dict]:
             "passed": True,
             "command": "python -m pytest -q --strict-markers",
             "output_sha256": g2,
+        },
+        {
+            "gate_id": "G6_interface",
+            "passed": True,
+            "command": "python scripts/interface_gate.py --strict --json",
+            "output_sha256": g6,
         },
         {
             "gate_id": "G5_recompute",

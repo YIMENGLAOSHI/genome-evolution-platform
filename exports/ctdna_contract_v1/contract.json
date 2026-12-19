@@ -1,0 +1,203 @@
+{
+  "contract_version": "ctdna_contract_v1",
+  "contract_structure_fingerprint": "sha256:a57f9eccc2ff48e96235743d7609a6cbfa32b7af588a75b2d08322da34f6a1a4",
+  "pkg_version": "0.2.1",
+  "schema_version": "1.0.1",
+  "release_id": "R-2026-12-17.1",
+  "generated_by": "scripts/export_contract_v1.py",
+  "generated_run_id": "run:contract:export-2026-12-19",
+  "min_consumer_commit": "0b8a3f2",
+  "schema_fingerprint": "sha256:9f7e5a6ee3560eb05aea0560964c8b8991e9841cdd21e7e1f3bb604f90b5dff6",
+  "locus_fields": [
+    "locus_id",
+    "taxon_id",
+    "assembly_accession",
+    "sequence_id",
+    "position_1based",
+    "ref",
+    "alt",
+    "mutation_class",
+    "sbs96",
+    "cpg_context",
+    "gc_fraction",
+    "repeat_status",
+    "mappability_score",
+    "schema_version",
+    "schema_fingerprint"
+  ],
+  "locus_types": {
+    "locus_id": "string",
+    "taxon_id": "string",
+    "assembly_accession": "string",
+    "sequence_id": "string",
+    "position_1based": "integer",
+    "ref": "string",
+    "alt": "string",
+    "mutation_class": "string",
+    "sbs96": "string",
+    "cpg_context": "string",
+    "gc_fraction": "number|null",
+    "repeat_status": "string",
+    "mappability_score": "number|null",
+    "schema_version": "string",
+    "schema_fingerprint": "string"
+  },
+  "evidence_columns": [
+    "id",
+    "statement",
+    "level",
+    "anchor",
+    "scope",
+    "forbids"
+  ],
+  "prior_fields": [
+    "prior_id",
+    "prior_kind",
+    "subject",
+    "value",
+    "strength",
+    "grade",
+    "independence_group",
+    "applies_to",
+    "limitations",
+    "not_valid_for",
+    "provenance_ref"
+  ],
+  "field_policy": [
+    {
+      "name": "locus_id",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "taxon_id",
+      "source": "registry.taxa",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "assembly_accession",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "sequence_id",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "position_1based",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "ref",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "alt",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "mutation_class",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "sbs96",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "cpg_context",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "gc_fraction",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "repeat_status",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "mappability_score",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "schema_version",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    },
+    {
+      "name": "schema_fingerprint",
+      "source": "symbolizer",
+      "grade_cap": "computed",
+      "echoed": false,
+      "direction": "in"
+    }
+  ],
+  "forbidden_keys": [
+    "clone",
+    "chip",
+    "clonality",
+    "copy_number",
+    "multiplicity",
+    "chromatin",
+    "alt_reads",
+    "depth",
+    "vaf",
+    "day",
+    "patient",
+    "patient_id"
+  ],
+  "files": [
+    "contract.json",
+    "locus_context.jsonl",
+    "evidence_projection.csv",
+    "prior_bundle.json",
+    "manifest.json"
+  ],
+  "status": {
+    "locus_context": "empty_pending_consumer_input",
+    "evidence_projection": "empty_pending_ledger_records",
+    "prior_bundle": "populated_from_phase4_trackability"
+  },
+  "licenses": {
+    "release_scope": "in_repo_only",
+    "prior_bundle": "OMA research-use only (no redistribution)"
+  }
+}
