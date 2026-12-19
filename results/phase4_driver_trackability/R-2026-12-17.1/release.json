@@ -218,7 +218,7 @@
       "gate_id": "G2_tests",
       "passed": true,
       "command": "python -m pytest -q --strict-markers",
-      "output_sha256": "5ac0ba4d5389fc68825dfe1a93190e24fc826a0d1ede79350b265ce157b223e7"
+      "output_sha256": "9125dbcae3cd276271e3a1052f2322b6c296f053f936a30e07f4cf614e2606ce"
     },
     {
       "gate_id": "G3_static",

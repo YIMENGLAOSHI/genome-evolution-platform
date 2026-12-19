@@ -90,8 +90,29 @@ python scripts/ledger_append.py --verify     # JSONL 链 + SQLite 索引同源
 生成阶段调用门禁时 `check_nv=False`：此时 `release.json` 正在被重写，若同时校验 NV 引用会自锁
 （与 M1 的 C7 同一类问题）。跨文件引用由 CI 的独立 G4 步骤强制。
 
-## 7. 仍未做（留给后续小组）
+## 7. schema 路由（M3 第三组）
 
-- `record_type → schema` 的路由校验（目前只强制字段在场与集合名一致）。
+写入器在信封检查通过后，按集合做**整车记录校验**：
+
+| 集合 (`record_type`) | schema |
+|---|---|
+| `events` | `evolutionary_event.schema.json` |
+| `assertions` | `phenotype_association.schema.json` |
+| `interactions` | `interaction_assertion.schema.json` |
+| `provenance` | `provenance.schema.json` |
+| `not_verified` | 无 schema（登记册，字段由本门 `NV_REQUIRED_KEYS` 校验） |
+
+未知集合直接拒收（`no schema route`）；校验对象是去掉链字段后的载荷，报错带 `schema routing:` 前缀与
+`schema/字段路径`。这样「字段在场」与「字段合法」由同一道关卡住。
+
+## 8. G4 与 G6 联动（M3 第三组）
+
+- `ledger_gate.fingerprint(result)` 是唯一指纹函数：生成器写入 `release.json.gates[G4_ledger].output_sha256`，
+  `validate_release.py` 复算后逐字比对。
+- `--verify-only` 现在会重跑账本门（`check_nv=False`，与生成阶段同参），指纹不符报
+  `G4 指纹漂移：声明 … 复算 …`；缺 `G4_ledger` 条目报 `gates 缺少 G4_ledger 条目`。
+
+## 9. 仍未做（留给后续小组）
+
 - 跨文件的总链（每个集合各自一条链，集合之间的先后不设全局顺序）。
-- G7 数据与许可门；G4 与 G6 的自动化联动（`--verify-only` 目前只读比对，不重跑 G4）。
+- G7 数据与许可门（字段白名单 / 禁用键 / 许可矩阵），口径见下一批草案。
