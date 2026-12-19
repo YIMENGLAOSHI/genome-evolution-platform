@@ -1,0 +1,2 @@
+{"record_id":"assertion:synthetic:downgrade:001","assertion_id":"assertion:synthetic:downgrade:001","subject":"gene:synthetic:p53","predicate":"associated_with","object":"phenotype:synthetic:stress-response","status":"supported","provenance_ref":"provenance:dataset-a:2026-12-17"}
+{"record_id":"assertion:synthetic:downgrade:001","assertion_id":"assertion:synthetic:downgrade:001","subject":"gene:synthetic:p53","predicate":"associated_with","object":"phenotype:synthetic:stress-response","status":"candidate","provenance_ref":"provenance:dataset-a:2026-12-17"}
