@@ -112,7 +112,19 @@ python scripts/ledger_append.py --verify     # JSONL 链 + SQLite 索引同源
 - `--verify-only` 现在会重跑账本门（`check_nv=False`，与生成阶段同参），指纹不符报
   `G4 指纹漂移：声明 … 复算 …`；缺 `G4_ledger` 条目报 `gates 缺少 G4_ledger 条目`。
 
-## 9. 仍未做（留给后续小组）
+## 9. 产物级 provenance 关联（M3 第四组第一步）
+
+- `run_manifest.json.artifacts[]` 逐条给出 `path` / `sha256` / `provenance_ref`，与 `files[]` 一一对应；
+  `provenance_summary` 记录 `linked` / `total` / `unresolved`。
+- 关联规则在 `build_results_release.py::ARTIFACT_PROVENANCE`：每个相位一个默认来源 + 文件名覆盖；
+  派生产物（汇总 / 矩阵 / 差异）继承**更严格**的上游来源。
+- `validate_release.provenance_link_errors()` 只校验关联，**不做许可判定**：
+  缺引用报 `MISSING_PROVENANCE_REF`，指向不存在记录报 `DANGLING_PROVENANCE`，
+  `artifacts[]` 与 `files[]` 不一致直接失败。
+- 当前：6 个 release、158 个产物 **100% 关联**（14+8+11+10+27+88），`unresolved` 全为空。
+- 生成顺序修正：manifest 先落盘再算 `dir_digest`，否则单次生成会读到旧 manifest 造成 INDEX 漂移。
+
+## 10. 仍未做（留给后续小组）
 
 - 跨文件的总链（每个集合各自一条链，集合之间的先后不设全局顺序）。
 - G7 数据与许可门（字段白名单 / 禁用键 / 许可矩阵），口径见下一批草案。

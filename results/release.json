@@ -9,42 +9,42 @@
     {
       "phase": "phase1_p53_panel",
       "manifest": "phase1_p53_panel/R-2026-12-17.1/run_manifest.json",
-      "manifest_sha256": "bc9a9cbb1cb5b4979c4123a76bde57da1bcacc80df64301a107c35efc5f27b47",
+      "manifest_sha256": "055614ede89cef26fa57d70b6948bc6afb9d6ed34851aca071e67333686be43c",
       "data_files": 14,
       "data_bytes": 22551
     },
     {
       "phase": "phase2a_oma_anchors",
       "manifest": "phase2a_oma_anchors/R-2026-12-17.1/run_manifest.json",
-      "manifest_sha256": "1d388a4cd20c8e7b6e40a2323c30eea33a0909d6a7a98b365ce1378701a7ab0f",
+      "manifest_sha256": "dc71ff0aba1803498970ddb8bb4fd7e8d702f989098d02ad50a08b80a51054f3",
       "data_files": 8,
       "data_bytes": 317780
     },
     {
       "phase": "phase2b_panel_expansion",
       "manifest": "phase2b_panel_expansion/R-2026-12-17.1/run_manifest.json",
-      "manifest_sha256": "b66dfe79408f348fad26f8f844d6928fadfcf1b808c10c015a558b88ffa7ccd3",
+      "manifest_sha256": "d5e9d2c38185dc19551dba989dff6dd6cca1949e011dfd211e2ec4d9c508c7c5",
       "data_files": 11,
       "data_bytes": 938707
     },
     {
       "phase": "phase2c_assembly_quality",
       "manifest": "phase2c_assembly_quality/R-2026-12-17.1/run_manifest.json",
-      "manifest_sha256": "7a40c2fd176358442c034edd4e58cd9092184a5b5d439a6eb5ecbc58b1ee01e2",
+      "manifest_sha256": "070ad0850be83019f1e8a8c0fd8eac38057ae2c8fe5a3d456f073830d0da6016",
       "data_files": 10,
       "data_bytes": 50715
     },
     {
       "phase": "phase3_ctdna_panel",
       "manifest": "phase3_ctdna_panel/R-2026-12-17.1/run_manifest.json",
-      "manifest_sha256": "d394e56fc89c72f5e15e9e66bc7423edce8f4cedf7018f91b987dfa98918aabc",
+      "manifest_sha256": "e126ed9daa08220c1bed77c0e4917f314e81e9491e6ee1124065e241e2f2c19e",
       "data_files": 27,
       "data_bytes": 11330771
     },
     {
       "phase": "phase4_driver_trackability",
       "manifest": "phase4_driver_trackability/R-2026-12-17.1/run_manifest.json",
-      "manifest_sha256": "654487143a53ece1487c9e8b1debdd77dbf8f2655642c73d06293015aadeae6b",
+      "manifest_sha256": "ccc20bec4f7a4ab1517bca83e81559a0a6582e12a43eed8c287d7391611690ac",
       "data_files": 88,
       "data_bytes": 5264129
     }

@@ -96,6 +96,44 @@ def g4_errors(root: Path, release: dict) -> list[str]:
     return []
 
 
+def provenance_link_errors(root: Path, release_dir: Path) -> tuple[list[str], int, int]:
+    """产物级 provenance 关联校验（只看关联，不做许可判定）。
+
+    返回 (错误列表, 已关联数, 总数)。缺失记 MISSING_PROVENANCE_REF，
+    指向不存在的记录记 DANGLING_PROVENANCE。
+    """
+    manifest_path = release_dir / "run_manifest.json"
+    if not manifest_path.is_file():
+        return [f"缺少 {manifest_path.name}"], 0, 0
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    artifacts = manifest.get("artifacts")
+    if not isinstance(artifacts, list):
+        return ["run_manifest.json 缺少 artifacts[]"], 0, 0
+    known = set()
+    provenance_path = root / "data" / "registry" / "provenance.jsonl"
+    if provenance_path.is_file():
+        for line in provenance_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                known.add(json.loads(line)["record_id"])
+    errors: list[str] = []
+    listed = {a["path"] for a in artifacts}
+    on_disk = {f["path"] for f in manifest.get("files") or []}
+    if listed != on_disk:
+        extra = sorted(listed - on_disk)
+        absent = sorted(on_disk - listed)
+        errors.append(f"artifacts[] 与 files[] 不一致：多 {extra} 缺 {absent}")
+    linked = 0
+    for artifact in artifacts:
+        ref = artifact.get("provenance_ref")
+        if not ref:
+            errors.append(f"MISSING_PROVENANCE_REF: {artifact['path']}")
+        elif ref not in known:
+            errors.append(f"DANGLING_PROVENANCE: {artifact['path']} -> {ref}")
+        else:
+            linked += 1
+    return errors, linked, len(artifacts)
+
+
 def verify_release(root: Path, release_dir: Path, verify_only: bool = False) -> list[str]:
     """单个 release 的校验；`verify_only=True` 时只做只读复算。"""
     errors: list[str] = []
@@ -131,6 +169,10 @@ def verify_release(root: Path, release_dir: Path, verify_only: bool = False) -> 
             errors.append(f"gates 缺少 {gate_id} 或未通过")
 
     errors.extend(g4_errors(root, release))
+
+    # 0a) 产物级 provenance 关联（本组只做关联校验，许可判定留给 G7）
+    link_errors, linked, total = provenance_link_errors(root, release_dir)
+    errors.extend(link_errors)
 
     # 0b) not_verified 的 id 必须在 NV 登记册中（G4 双向校验的 release 侧）
     nv_path = root / "data" / "registry" / "not_verified.jsonl"
@@ -212,7 +254,11 @@ def main(argv: list[str] | None = None) -> int:
         if errors:
             print("FAIL\n" + "\n".join(errors))
             return 1
-        print(f"PASS: release {args.release} checksums 与 digest 复算一致")
+        _, linked, total = provenance_link_errors(root, root / args.release)
+        print(
+            f"PASS: release {args.release} checksums / digest / G4 指纹一致；"
+            f"provenance 关联 {linked}/{total}"
+        )
         return 0
 
     errors, gate = repo_errors(root)
