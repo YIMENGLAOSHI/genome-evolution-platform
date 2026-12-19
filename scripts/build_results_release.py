@@ -113,6 +113,40 @@ PHASES = {
 }
 
 MANIFEST_NAME = "run_manifest.json"
+
+# 产物级 provenance 关联（M3 第四组第一步）：每个 phase 一个默认来源 + 按文件名覆盖。
+# 派生文件（汇总 / 矩阵 / 差异）继承**更严格**的上游来源，宁严勿宽。
+PROVENANCE_OMA = "provenance:oma:phase3:2026-12-17"
+PROVENANCE_UNIPROT = "provenance:uniprot:phase4:2026-12-17"
+PROVENANCE_NCBI = "provenance:ncbi:datasets:2026-12-17"
+
+ARTIFACT_PROVENANCE = {
+    "phase1_p53_panel": {
+        "default": PROVENANCE_NCBI,
+        "overrides": [(("runs/run_02_*", "runs/run_03_*"), PROVENANCE_OMA)],
+    },
+    "phase2a_oma_anchors": {"default": PROVENANCE_OMA, "overrides": []},
+    "phase2b_panel_expansion": {"default": PROVENANCE_OMA, "overrides": []},
+    "phase2c_assembly_quality": {"default": PROVENANCE_NCBI, "overrides": []},
+    "phase3_ctdna_panel": {"default": PROVENANCE_OMA, "overrides": []},
+    "phase4_driver_trackability": {
+        "default": PROVENANCE_OMA,
+        "overrides": [(("uniprot_*",), PROVENANCE_UNIPROT)],
+    },
+}
+
+
+def artifact_provenance(phase: str, rel: str) -> str | None:
+    """按规则把产物映到 provenance 记录；无规则命中返回 None（由门禁报缺）。"""
+    rules = ARTIFACT_PROVENANCE.get(phase)
+    if rules is None:
+        return None
+    for patterns, ref in rules["overrides"]:
+        if any(pathlib.PurePath(rel).match(pattern) for pattern in patterns):
+            return ref
+    return rules["default"]
+
+
 RELEASE_NAME = "release.json"
 CHECKSUMS_NAME = "checksums.sha256"
 INDEX_NAME = "INDEX.json"
@@ -606,7 +640,7 @@ def not_verified_block(phase: str) -> list[dict]:
     return block
 
 
-def build() -> tuple[dict, dict, dict, dict]:
+def build(write: bool = False) -> tuple[dict, dict, dict, dict]:
     phases = []
     manifests = {}
     releases = {}
@@ -625,6 +659,15 @@ def build() -> tuple[dict, dict, dict, dict]:
         if not d.is_dir():
             raise SystemExit(f"missing results dir: {d}")
         files = inventory(d)
+        artifacts = [
+            {
+                "path": f["path"],
+                "sha256": f["sha256"],
+                "provenance_ref": artifact_provenance(name, f["path"]),
+            }
+            for f in files
+        ]
+        unresolved = [a["path"] for a in artifacts if not a["provenance_ref"]]
         manifest = {
             "phase": name,
             "title": meta["title"],
@@ -634,10 +677,19 @@ def build() -> tuple[dict, dict, dict, dict]:
             "data_files": len(files),
             "data_bytes": sum(f["bytes"] for f in files),
             "files": files,
+            "artifacts": artifacts,
+            "provenance_summary": {
+                "linked": len(artifacts) - len(unresolved),
+                "total": len(artifacts),
+                "unresolved": unresolved,
+            },
             "notes": meta["notes"],
             "rebuild": "python3 scripts/build_results_release.py --check",
         }
         manifests[name] = manifest
+        if write:
+            # 先落盘 manifest，再算目录摘要：否则 dir_digest 读到旧 manifest，单次生成即漂移。
+            (release_root(name) / MANIFEST_NAME).write_text(dump(manifest), encoding="utf-8")
 
         entries = legacy_by_phase.get(name, [])
         compat = {
@@ -770,7 +822,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="只校验，不写文件")
     args = ap.parse_args()
 
-    manifests, releases, release, summary = build()
+    manifests, releases, release, summary = build(write=not args.check)
     drift: list[str] = []
     for name, manifest in manifests.items():
         root = release_root(name)

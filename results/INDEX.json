@@ -12,7 +12,7 @@
       "path": "results/phase1_p53_panel/R-2026-12-17.1",
       "release_json": "results/phase1_p53_panel/R-2026-12-17.1/release.json",
       "checksums": "results/phase1_p53_panel/R-2026-12-17.1/checksums.sha256",
-      "digest": "sha256:049eeba410a4e682be87a3aaecdd9774ea4d203697edd0053c5dd4613ddef979",
+      "digest": "sha256:25c1917cf8dd03c7650a85499042b0e6af37127b2ada6ff8409df10b6eebe40d",
       "data_files": 14,
       "data_bytes": 22551
     },
@@ -25,7 +25,7 @@
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1",
       "release_json": "results/phase2a_oma_anchors/R-2026-12-17.1/release.json",
       "checksums": "results/phase2a_oma_anchors/R-2026-12-17.1/checksums.sha256",
-      "digest": "sha256:bdf755ac91202f66db5cda776051042104cdcccdad23ebbf67bec16be53ef832",
+      "digest": "sha256:5dccc61763a50b7efdaf37aef7fb7bb35f98bc0d77628b729761643e842292ac",
       "data_files": 8,
       "data_bytes": 317780
     },
@@ -38,7 +38,7 @@
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1",
       "release_json": "results/phase2b_panel_expansion/R-2026-12-17.1/release.json",
       "checksums": "results/phase2b_panel_expansion/R-2026-12-17.1/checksums.sha256",
-      "digest": "sha256:685a41d4987fd84c932f4509b2c4279447b1385ef81942928ce8eeaf52b99f55",
+      "digest": "sha256:4986299ad2552f68131c78ca7877a3ea9b0eff86692edc6a9c76c4f6525b21ed",
       "data_files": 11,
       "data_bytes": 938707
     },
@@ -51,7 +51,7 @@
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1",
       "release_json": "results/phase2c_assembly_quality/R-2026-12-17.1/release.json",
       "checksums": "results/phase2c_assembly_quality/R-2026-12-17.1/checksums.sha256",
-      "digest": "sha256:b673d8cb57dea58bf83213e84746b66cbc98f031438040c470dede2742a28d19",
+      "digest": "sha256:0ea379780662a6bdc4f3034512fe78d3f52b286a1e952f7516967f9d2bd57523",
       "data_files": 10,
       "data_bytes": 50715
     },
@@ -64,7 +64,7 @@
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1",
       "release_json": "results/phase3_ctdna_panel/R-2026-12-17.1/release.json",
       "checksums": "results/phase3_ctdna_panel/R-2026-12-17.1/checksums.sha256",
-      "digest": "sha256:3f5a2ee2d4d1bd9e1caf76d681dc5c13972907142304688307261c2bd8b49e7c",
+      "digest": "sha256:fee88a9c67219c8c312485e05a82c00561d980728ea86c9223b4a5f9ab63e3f9",
       "data_files": 27,
       "data_bytes": 11330771
     },
@@ -77,7 +77,7 @@
       "path": "results/phase4_driver_trackability/R-2026-12-17.1",
       "release_json": "results/phase4_driver_trackability/R-2026-12-17.1/release.json",
       "checksums": "results/phase4_driver_trackability/R-2026-12-17.1/checksums.sha256",
-      "digest": "sha256:9ba24ffc91f0cd03a7ddc5b24a205fc7266800ba276a93e974378072ac98114a",
+      "digest": "sha256:d6aa3f3f8dd0445cfcaf15f328b29c26f92ec087182ec0cf085ffe0f2369447a",
       "data_files": 88,
       "data_bytes": 5264129
     }

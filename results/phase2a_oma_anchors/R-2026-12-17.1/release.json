@@ -211,7 +211,7 @@
       "gate_id": "G2_tests",
       "passed": true,
       "command": "python -m pytest -q --strict-markers",
-      "output_sha256": "9125dbcae3cd276271e3a1052f2322b6c296f053f936a30e07f4cf614e2606ce"
+      "output_sha256": "9f3021f8ed4aef0c3df4855663b1e84cdbe733014142bee68b721264704c4a45"
     },
     {
       "gate_id": "G3_static",
@@ -223,7 +223,7 @@
       "gate_id": "G4_ledger",
       "passed": true,
       "command": "python scripts/ledger_gate.py --strict --json",
-      "output_sha256": "85c8bef58fb9f82e31fd1380b914d406647f384031145c2e81e54a14a6d84683"
+      "output_sha256": "93bd38c6fac47b3e5997a75eedfe3130e09b4f93667ef2570eba45ba858f8c67"
     }
   ],
   "compat": {
