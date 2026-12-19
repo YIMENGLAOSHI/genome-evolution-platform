@@ -104,6 +104,28 @@ def verify_release(root: Path, release_dir: Path, verify_only: bool = False) -> 
         ):
             errors.append(f"release.json 不符合 release.schema.json：{err.message}")
 
+    # 0) gates 必须包含 G1–G4 且全部 passed（G4 由 ledger_gate 产出）
+    declared_gates = {
+        gate.get("gate_id"): gate.get("passed") for gate in release.get("gates") or []
+    }
+    for gate_id in ("G1_schema", "G2_tests", "G3_static", "G4_ledger"):
+        if declared_gates.get(gate_id) is not True:
+            errors.append(f"gates 缺少 {gate_id} 或未通过")
+
+    # 0b) not_verified 的 id 必须在 NV 登记册中（G4 双向校验的 release 侧）
+    nv_path = root / "data" / "registry" / "not_verified.jsonl"
+    registered = set()
+    if nv_path.exists():
+        for line in nv_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                record = json.loads(line)
+                if record.get("id"):
+                    registered.add(record["id"])
+    for item in release.get("not_verified") or []:
+        nv_id = item.get("id") if isinstance(item, dict) else item
+        if nv_id and nv_id not in registered:
+            errors.append(f"not_verified 引用了未登记的 NV：{nv_id}")
+
     # 1) checksums.sha256 全量比对
     try:
         declared = _load_checksums(release_dir)
