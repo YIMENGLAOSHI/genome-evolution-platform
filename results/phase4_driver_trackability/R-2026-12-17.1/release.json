@@ -4,12 +4,20 @@
   "data_date": "2026-12-17",
   "published_at": "2026-12-18T00:00:00Z",
   "status": "active",
+  "not_verified": [
+    {
+      "id": "NV-2026-12-17-002",
+      "statement": "phase4 面板把 OMA 未建组的基因记 not_fetched",
+      "reason": "not_fetched 只说明该次 UniProt reviewed 查询/OMA 预计算没有返回结果，不代表基因不存在或不可研究",
+      "owner": "phase4_driver_trackability"
+    }
+  ],
   "schema": {
     "bundle_version": "1.0.1",
     "locus_symbol_version": "2.0.0",
     "json_schema_draft": "2020-12",
     "id_prefix": "https://yimeng2026.github.io/genome-evolution-platform/schemas/",
-    "digest": "sha256:b8f45a161b4796806563f005343c0bbfe4b076ddaa3e14112b2011c5115c8ecf",
+    "digest": "sha256:9f7e5a6ee3560eb05aea0560964c8b8991e9841cdd21e7e1f3bb604f90b5dff6",
     "files": [
       {
         "name": "ancestral_gene_state.schema.json",
@@ -159,7 +167,7 @@
         "name": "release.schema.json",
         "version": "1.0.0",
         "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/release.schema.json",
-        "sha256": "1be04217d7c6c36d9043c7f692531bb27de5dc2cb8e14aeb14294c46d5ecc315"
+        "sha256": "2fdbe26acbc1d1c2238524c8b805dc95f68b53560201dcf769f6f1bb13ff8d2a"
       },
       {
         "name": "reticulation_edge.schema.json",
@@ -204,19 +212,25 @@
       "gate_id": "G1_schema",
       "passed": true,
       "command": "python scripts/schema_gate.py --strict --json",
-      "output_sha256": "69f83ca61924cbc0d5deb5f8ecf148e54c678a5738f3634dce46abcde7d6e679"
+      "output_sha256": "b8f9f5c095ecd6bf20977d9b0ffced267e44db81c0b064af3c66efc62b971a92"
     },
     {
       "gate_id": "G2_tests",
       "passed": true,
       "command": "python -m pytest -q --strict-markers",
-      "output_sha256": "b7f383d4d8c3b92e85505cfea0f1d73961da1ab78ec4c5d0be4dccc89670a809"
+      "output_sha256": "5ac0ba4d5389fc68825dfe1a93190e24fc826a0d1ede79350b265ce157b223e7"
     },
     {
       "gate_id": "G3_static",
       "passed": true,
       "command": "ruff check src tests scripts integration && ruff format --check src tests scripts integration",
       "output_sha256": "81b89ccb17b02b1c35c7ba3e3207675acd1ab219b5ea0fe6ed80795bb525375a"
+    },
+    {
+      "gate_id": "G4_ledger",
+      "passed": true,
+      "command": "python scripts/ledger_gate.py --strict --json",
+      "output_sha256": "85c8bef58fb9f82e31fd1380b914d406647f384031145c2e81e54a14a6d84683"
     }
   ],
   "compat": {

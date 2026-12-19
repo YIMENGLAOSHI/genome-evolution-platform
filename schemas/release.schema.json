@@ -4,17 +4,41 @@
   "title": "Results release descriptor",
   "description": "results/<phase>/release.json 的结构；发布门 G6 用它校验每个 release。",
   "type": "object",
-  "required": ["release_id", "phase", "data_date", "published_at", "schema", "gates", "compat"],
+  "required": [
+    "release_id",
+    "phase",
+    "data_date",
+    "published_at",
+    "schema",
+    "gates",
+    "compat"
+  ],
   "properties": {
     "release_id": {
       "type": "string",
       "pattern": "^R-[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[0-9]+$",
       "description": "R-<数据日>.<序号>；日期用数据日而非发布日。"
     },
-    "phase": {"type": "string", "minLength": 1},
-    "data_date": {"type": "string", "format": "date"},
-    "published_at": {"type": "string", "format": "date-time"},
-    "status": {"enum": ["active", "superseded", "retracted", "legacy"]},
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "superseded",
+        "retracted",
+        "legacy"
+      ]
+    },
     "schema": {
       "type": "object",
       "required": [
@@ -26,21 +50,52 @@
         "files"
       ],
       "properties": {
-        "bundle_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
-        "locus_symbol_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
-        "json_schema_draft": {"type": "string"},
-        "id_prefix": {"type": "string", "format": "uri"},
-        "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "bundle_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "locus_symbol_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "json_schema_draft": {
+          "type": "string"
+        },
+        "id_prefix": {
+          "type": "string",
+          "format": "uri"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
         "files": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["name", "version", "id", "sha256"],
+            "required": [
+              "name",
+              "version",
+              "id",
+              "sha256"
+            ],
             "properties": {
-              "name": {"type": "string", "pattern": "^[a-z0-9_]+\\.schema\\.json$"},
-              "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
-              "id": {"type": "string", "format": "uri"},
-              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+\\.schema\\.json$"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              },
+              "id": {
+                "type": "string",
+                "format": "uri"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
             },
             "additionalProperties": true
           }
@@ -52,12 +107,25 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["gate_id", "passed", "command"],
+        "required": [
+          "gate_id",
+          "passed",
+          "command"
+        ],
         "properties": {
-          "gate_id": {"type": "string"},
-          "passed": {"type": "boolean"},
-          "command": {"type": "string"},
-          "output_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          "gate_id": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "command": {
+            "type": "string"
+          },
+          "output_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
         },
         "additionalProperties": true
       }
@@ -65,14 +133,71 @@
     "compat": {
       "type": "object",
       "properties": {
-        "legacy_paths": {"type": "array", "items": {"type": "string"}},
-        "legacy_digest": {"type": ["string", "null"]},
-        "canonical_digest": {"type": ["string", "null"]},
-        "content_match": {"type": ["boolean", "null"]},
-        "pointer": {"type": ["string", "null"]},
-        "layout": {"type": "string"}
+        "legacy_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "legacy_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "canonical_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_match": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "pointer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "layout": {
+          "type": "string"
+        }
       },
       "additionalProperties": true
+    },
+    "not_verified": {
+      "type": "array",
+      "description": "本 release 明确未验证的条目；id 必须存在于 data/registry/not_verified.jsonl（G4 双向校验）。",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
     }
   },
   "additionalProperties": true

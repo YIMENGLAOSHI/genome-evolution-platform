@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 
+import ledger_gate
 import schema_gate
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -79,6 +80,8 @@ PHASES = {
         # M2-G5：按 M1_SPEC §2.2 迁入 results/<phase>/<release_id>/artifacts/
         "layout": "nested",
         "notes": ["NCBI Datasets 元数据，公开可再分发"],
+        # NV 登记册 id（data/registry/not_verified.jsonl），G4 双向校验的另一半。
+        "not_verified": ["NV-2026-12-17-003"],
     },
     "phase3_ctdna_panel": {
         "title": "Phase 3 · ctDNA 基因面板跨物种可追踪性",
@@ -91,6 +94,7 @@ PHASES = {
             "8 物种 × 11 基因；KRAS/BRAF 在 OMA 无分组（NOT_TRACKABLE）",
             "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发",
         ],
+        "not_verified": ["NV-2026-12-17-001"],
     },
     "phase4_driver_trackability": {
         "title": "Phase 4 · ~100 驱动基因跨物种可追踪性面板",
@@ -104,6 +108,7 @@ PHASES = {
             "OMA 未建组的基因记 not_fetched，不代表不可跨物种研究",
             "OMA 数据按 NOTICE 仅限本仓研究使用，不得再分发",
         ],
+        "not_verified": ["NV-2026-12-17-002"],
     },
 }
 
@@ -531,6 +536,16 @@ def gates_block() -> list[dict]:
         ).encode("utf-8")
     ).hexdigest()
 
+    # G4 契约指纹：账本内部检查（追加式/链/状态机/独立性/provenance）。
+    # NV 与 release 的双向引用由 CI 的独立 G4 步骤强制 —— 生成时 release.json 正在被重写，
+    # 这里若也校验会自锁（与 M1 的 C7 同一类问题），故生成侧 check_nv=False。
+    ledger = ledger_gate.run_gate(ROOT / "data" / "registry", check_nv=False)
+    if not ledger["passed"]:
+        raise SystemExit(f"G4 未通过，拒绝生成 release：{ledger['codes']}")
+    g4 = hashlib.sha256(
+        json.dumps(ledger, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+
     return [
         {
             "gate_id": "G1_schema",
@@ -551,7 +566,46 @@ def gates_block() -> list[dict]:
             "ruff format --check src tests scripts integration",
             "output_sha256": g3,
         },
+        {
+            "gate_id": "G4_ledger",
+            "passed": True,
+            "command": "python scripts/ledger_gate.py --strict --json",
+            "output_sha256": g4,
+        },
     ]
+
+
+def not_verified_block(phase: str) -> list[dict]:
+    """按 PHASES 声明从 NV 登记册取条目；release.json 不重复写正文（单一真相在账本）。"""
+    ids = PHASES[phase].get("not_verified") or []
+    if not ids:
+        return []
+    path = ROOT / "data" / "registry" / "not_verified.jsonl"
+    if not path.exists():
+        raise SystemExit(f"NV 登记册缺失：{path.relative_to(ROOT)}")
+    registry = {
+        record["id"]: record
+        for record in (
+            json.loads(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        )
+        if record.get("id")
+    }
+    block = []
+    for nv_id in ids:
+        record = registry.get(nv_id)
+        if record is None:
+            raise SystemExit(f"{phase} 引用了未登记的 NV：{nv_id}")
+        block.append(
+            {
+                "id": record["id"],
+                "statement": record["statement"],
+                "reason": record["reason"],
+                "owner": record.get("owner"),
+            }
+        )
+    return block
 
 
 def build() -> tuple[dict, dict, dict, dict]:
@@ -602,6 +656,7 @@ def build() -> tuple[dict, dict, dict, dict]:
             "data_date": DATA_DATE,
             "published_at": PUBLISHED_AT,
             "status": "active",
+            "not_verified": not_verified_block(name),
             "schema": binding,
             "gates": gates,
             "compat": compat,

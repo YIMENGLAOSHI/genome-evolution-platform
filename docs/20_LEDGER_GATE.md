@@ -4,11 +4,14 @@
 - Locus Symbolizer：locus_symbol_schema 2.0.0
 <!-- /VERSION:auto -->
 
-# G4 账本门（M3 第一组）
+# G4 账本门与写入器（M3 第一、二组）
 
-对应 `ARCHITECTURE_cross_species_evidence_infra.md` §5.1 的 G4 行与 §6.1 的 M3 交付物之一：
-把「证据模型」从文档里的约定变成**机器判定**。本组只做「同一批 JSONL 内部就能判死」的检查，
-写入器、NV 双向校验、行 hash 链留给后续小组。
+对应 `ARCHITECTURE_cross_species_evidence_infra.md` §5.1 的 G4 行与 §6.1 的 M3 交付物：
+把「证据模型」从文档里的约定变成**机器判定**。
+
+- **M3 第一组**：`scripts/ledger_gate.py`，只做同一批 JSONL 内部就能判死的检查。
+- **M3 第二组**：`scripts/ledger_append.py`（唯一写入口 + 信封强制 + 行级 hash 链 + SQLite 同源索引）、
+  NV 登记册与 `release.json.not_verified` 双向校验、`release.json.gates` 记录 G4。
 
 ## 1. 输入与用法
 
@@ -20,7 +23,7 @@ python scripts/ledger_gate.py --ledger-dir tests/fixtures/ledger_gate/valid
 
 - 集合名 = 文件名（`events.jsonl`、`assertions.jsonl`、`interactions.jsonl`、`observations.jsonl`、`provenance.jsonl`）。
 - 退出码：`0` 通过（含空账本的 `skip`）；`1` 有违规；`2` 账本目录不存在。
-- **空账本报 `skip` 而不是 `pass`**：`data/registry/` 目前还没有写入器，不伪装成已验证。
+- **空账本报 `skip` 而不是 `pass`**：不把「没数据」伪装成「已验证」。
 
 ## 2. 违规 code 与判据
 
@@ -52,9 +55,43 @@ python scripts/ledger_gate.py --ledger-dir tests/fixtures/ledger_gate/valid
 
 `tests/test_ledger_gate.py` 对这 5 类逐条断言「注入即拦」，并断言合法样本 `codes == {}`。
 
-## 4. 本组不做（留给 M3 后续小组）
+## 4. 写入器：唯一写入口
 
-- NV 登记册 ↔ `release.json.not_verified` 双向校验。
-- 记录级 `record_type` / `schema_version` / `producer_run_id` 必填与 schema 路由（registry 不变量，属写入器）。
-- 行级 hash 链（防止中间行被删）。
-- 把 G4 接进发布门（G6）与 `release.json.gates`。
+```bash
+python scripts/ledger_append.py --collection provenance --producer-run-id run:xxx \
+    --record-json '{...}'
+python scripts/ledger_append.py --verify     # JSONL 链 + SQLite 索引同源
+```
+
+- **强制信封**：`record_id` / `record_type` / `schema_version` / `provenance_ref` /
+  `producer_run_id` / `created_utc` 缺一即拒（`provenance` 集合自身不需要 `provenance_ref`，
+  它是信任链的根）；`record_type` 必须等于集合名。
+- **追加式**：同 `record_id` 内容相同 → `unchanged`（幂等）；内容不同 → 拒收，不做改写。
+- **行级 hash 链**：`chain_sha256` = 载荷（去掉 `chain_sha256`/`prev_sha256` 后）的规范化 sha256；
+  `prev_sha256` = 上一行的 `chain_sha256`，首行为空串。改写中间行触发 `BAD_CHAIN`，删除首行触发
+  `BROKEN_CHAIN`。
+- **同源索引**：同一份记录同时写 `data/registry/<collection>.jsonl`（权威、入库）与
+  `data/registry/registry.sqlite`（查询索引、`.gitignore` 忽略）。`--verify` 比对两者逐条一致。
+
+## 5. NV 登记册与 release 双向校验
+
+- 登记册：`data/registry/not_verified.jsonl`，每条 `{id, statement, reason, owner}` +
+  信封字段；只能经写入器追加。
+- 双向：`release.json.not_verified[].id` 必须在登记册中（否则 `NV_UNREGISTERED`）；
+  登记册中的 id 必须至少被一个 release 引用（否则 `NV_UNREFERENCED`）。
+- `release.json.not_verified` 的正文由生成器从登记册取，不手写副本；`validate_release.py`
+  在单 release 校验时也会核对 id 是否在册。
+
+## 6. G4 进入 `release.json.gates`
+
+生成器为每份 `release.json` 增加 `G4_ledger` 条目（command + `output_sha256`），
+`validate_release.py` 要求 `G1_schema`/`G2_tests`/`G3_static`/`G4_ledger` 四项全部 `passed=true`。
+
+生成阶段调用门禁时 `check_nv=False`：此时 `release.json` 正在被重写，若同时校验 NV 引用会自锁
+（与 M1 的 C7 同一类问题）。跨文件引用由 CI 的独立 G4 步骤强制。
+
+## 7. 仍未做（留给后续小组）
+
+- `record_type → schema` 的路由校验（目前只强制字段在场与集合名一致）。
+- 跨文件的总链（每个集合各自一条链，集合之间的先后不设全局顺序）。
+- G7 数据与许可门；G4 与 G6 的自动化联动（`--verify-only` 目前只读比对，不重跑 G4）。

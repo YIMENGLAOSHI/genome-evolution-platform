@@ -230,7 +230,7 @@ def check_c7(ctx: dict) -> dict:
         if not declared:
             continue
         declarations += 1
-        if declared != digest:
+        if declared != digest and not ctx.get("ignore_release_digest"):
             _fail(
                 check, "DIGEST_MISMATCH", f"{path.relative_to(ctx['root'])}: {declared} != {digest}"
             )
