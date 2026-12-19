@@ -36,6 +36,7 @@ import sys
 
 import data_policy_gate
 import ledger_gate
+import recompute_gate
 import schema_gate
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -589,6 +590,12 @@ def gates_block() -> list[dict]:
         raise SystemExit(f"G7 未通过，拒绝生成 release：{policy['counts']}")
     g7 = data_policy_gate.fingerprint(policy)
 
+    # G5 契约指纹：复算门（可复算相位必须 differences=0，其余显式 not_recomputable）。
+    recompute = recompute_gate.run_gate(ROOT)
+    if recompute["status"] != "pass":
+        raise SystemExit(f"G5 未通过，拒绝生成 release：{recompute['counts']}")
+    g5 = recompute_gate.fingerprint(recompute)
+
     return [
         {
             "gate_id": "G1_schema",
@@ -601,6 +608,12 @@ def gates_block() -> list[dict]:
             "passed": True,
             "command": "python -m pytest -q --strict-markers",
             "output_sha256": g2,
+        },
+        {
+            "gate_id": "G5_recompute",
+            "passed": True,
+            "command": "python scripts/recompute_gate.py --strict --json",
+            "output_sha256": g5,
         },
         {
             "gate_id": "G7_data_policy",
