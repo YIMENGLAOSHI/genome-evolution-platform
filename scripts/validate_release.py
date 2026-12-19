@@ -18,7 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import ledger_gate  # noqa: E402  (同目录模块，需先插入 sys.path)
+import data_policy_gate  # noqa: E402  (同目录模块，需先插入 sys.path)
+import ledger_gate  # noqa: E402
 import schema_gate  # noqa: E402
 
 CHECKSUM_LINE_RE = re.compile(r"^([0-9a-f]{64}) [ *](.+)$")
@@ -96,6 +97,22 @@ def g4_errors(root: Path, release: dict) -> list[str]:
     return []
 
 
+def g7_errors(root: Path, release: dict) -> list[str]:
+    """G7/G6 联动：复算许可门指纹，并强制 release 声明 release_scope。"""
+    if release.get("release_scope") not in ("in_repo_only", "public"):
+        return [f"release_scope 缺失或非法：{release.get('release_scope')!r}"]
+    result = data_policy_gate.run_gate(root)
+    current = data_policy_gate.fingerprint(result)
+    declared = {
+        gate.get("gate_id"): gate.get("output_sha256") for gate in release.get("gates") or []
+    }.get("G7_data_policy")
+    if declared is None:
+        return ["gates 缺少 G7_data_policy 条目"]
+    if declared != current:
+        return [f"G7 指纹漂移：声明 {declared[:12]}… 复算 {current[:12]}…"]
+    return []
+
+
 def provenance_link_errors(root: Path, release_dir: Path) -> tuple[list[str], int, int]:
     """产物级 provenance 关联校验（只看关联，不做许可判定）。
 
@@ -169,6 +186,7 @@ def verify_release(root: Path, release_dir: Path, verify_only: bool = False) -> 
             errors.append(f"gates 缺少 {gate_id} 或未通过")
 
     errors.extend(g4_errors(root, release))
+    errors.extend(g7_errors(root, release))
 
     # 0a) 产物级 provenance 关联（本组只做关联校验，许可判定留给 G7）
     link_errors, linked, total = provenance_link_errors(root, release_dir)
@@ -256,7 +274,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         _, linked, total = provenance_link_errors(root, root / args.release)
         print(
-            f"PASS: release {args.release} checksums / digest / G4 指纹一致；"
+            f"PASS: release {args.release} checksums / digest / G4+G7 指纹一致；"
             f"provenance 关联 {linked}/{total}"
         )
         return 0

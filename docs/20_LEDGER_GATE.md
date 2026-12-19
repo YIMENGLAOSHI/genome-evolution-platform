@@ -124,7 +124,23 @@ python scripts/ledger_append.py --verify     # JSONL 链 + SQLite 索引同源
 - 当前：6 个 release、158 个产物 **100% 关联**（14+8+11+10+27+88），`unresolved` 全为空。
 - 生成顺序修正：manifest 先落盘再算 `dir_digest`，否则单次生成会读到旧 manifest 造成 INDEX 漂移。
 
-## 10. 仍未做（留给后续小组）
+## 10. G7 数据与许可门（M3 第四组第二步）
+
+- 矩阵：`schemas/license_matrix.json`（`license × access_class × use_scope`），单一真相；
+  `data_policy_gate.py` 只读矩阵，不改写数据。
+- **default deny**：许可或访问级别未命中规则 → 三个 scope 全 false；`controlled` 连 `in_repo_research` 都拒绝。
+- **OMA**：`OMA-research-use` 仅 `in_repo_research` 可用；release 若声明 `release_scope: public`，
+  其 OMA 产物判 `PRODUCT_LICENSE_BLOCKED`。
+- **`release_scope`**：6 个 release 全部为 `in_repo_only`（仓库 public ≠ 数据可再分发）。
+- **`redistribution_allowed` 为派生值**：由矩阵按 `redistribution` scope 复算；
+  声明与矩阵不符时判 `REDISTRIBUTION_OVERCLAIM`（已从 G4 的记录级迁到本门的产物级）。
+- 判定码：`PRODUCT_LICENSE_BLOCKED` / `MISSING_PROVENANCE_REF` / `FORBIDDEN_KEY` /
+  `UNKNOWN_LICENSE` / `NONCOMMERCIAL_ONLY_VIOLATION` / `REDISTRIBUTION_OVERCLAIM` /
+  `MISSING_RELEASE_SCOPE`。
+- G7 指纹写入 `release.json.gates[G7_data_policy]`，`validate_release --verify-only` 复算比对；
+  生成时显式传 `release_scope`，避免与磁盘旧值自锁（同 G4 的 `check_nv=False`）。
+
+## 11. 仍未做（留给后续小组）
 
 - 跨文件的总链（每个集合各自一条链，集合之间的先后不设全局顺序）。
-- G7 数据与许可门（字段白名单 / 禁用键 / 许可矩阵），口径见下一批草案。
+- 逐产物的许可变更留痕（目前按 provenance 记录的快照判定，不追踪上游许可更新）。

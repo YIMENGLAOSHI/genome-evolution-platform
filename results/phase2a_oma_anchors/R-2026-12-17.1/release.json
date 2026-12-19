@@ -1,5 +1,6 @@
 {
   "release_id": "R-2026-12-17.1",
+  "release_scope": "in_repo_only",
   "phase": "phase2a_oma_anchors",
   "data_date": "2026-12-17",
   "published_at": "2026-12-18T00:00:00Z",
@@ -211,7 +212,13 @@
       "gate_id": "G2_tests",
       "passed": true,
       "command": "python -m pytest -q --strict-markers",
-      "output_sha256": "9f3021f8ed4aef0c3df4855663b1e84cdbe733014142bee68b721264704c4a45"
+      "output_sha256": "500d2ad938050c374880a895b81d7218604fabc1e684814deb3ac8d6b0a41ab9"
+    },
+    {
+      "gate_id": "G7_data_policy",
+      "passed": true,
+      "command": "python scripts/data_policy_gate.py --strict --json",
+      "output_sha256": "d5c69f73159f733244b0b342e64f9afdc013b7c6e1cefd90c9c37c38ea980cd7"
     },
     {
       "gate_id": "G3_static",

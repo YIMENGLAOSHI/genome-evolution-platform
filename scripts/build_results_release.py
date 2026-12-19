@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 
+import data_policy_gate
 import ledger_gate
 import schema_gate
 
@@ -158,6 +159,9 @@ DATA_DATE = "2026-12-17"
 # M1 契约冻结的发布时间：数据实际抓取时间见各 phase 的 harvest_manifest.json。
 # 使用常量而非当前时间，保证 `--check` 可重复且 diff 稳定。
 PUBLISHED_AT = "2026-12-18T00:00:00Z"
+
+# 仓库 public ≠ 数据可再分发：数据仅仓内研究用（OMA 受 NOTICE.md 约束）。
+RELEASE_SCOPE = "in_repo_only"
 LEGACY_REF = "d02294b"
 
 # M1_SPEC §2.4 的 RELEASE_POINTER.json 语义并入 LEGACY_MAP（取舍见 M1_DEVIATIONS §12）。
@@ -578,6 +582,13 @@ def gates_block() -> list[dict]:
         raise SystemExit(f"G4 未通过，拒绝生成 release：{ledger['codes']}")
     g4 = ledger_gate.fingerprint(ledger)
 
+    # G7 契约指纹：产物级许可判定。生成时 release.json 的 release_scope 尚未落盘，
+    # 显式传 scope，避免「磁盘旧值 / 新值」互相自锁（与 G4 的 check_nv=False 同类）。
+    policy = data_policy_gate.run_gate(ROOT, scope_override=RELEASE_SCOPE)
+    if policy["status"] == "fail":
+        raise SystemExit(f"G7 未通过，拒绝生成 release：{policy['counts']}")
+    g7 = data_policy_gate.fingerprint(policy)
+
     return [
         {
             "gate_id": "G1_schema",
@@ -590,6 +601,12 @@ def gates_block() -> list[dict]:
             "passed": True,
             "command": "python -m pytest -q --strict-markers",
             "output_sha256": g2,
+        },
+        {
+            "gate_id": "G7_data_policy",
+            "passed": True,
+            "command": "python scripts/data_policy_gate.py --strict --json",
+            "output_sha256": g7,
         },
         {
             "gate_id": "G3_static",
@@ -647,7 +664,6 @@ def build(write: bool = False) -> tuple[dict, dict, dict, dict]:
     index_entries = []
     binding = schema_binding()
     legacy = legacy_entries()
-    gates = gates_block()
     legacy_by_phase: dict[str, list[dict]] = {}
     for entry in legacy:
         relation = LEGACY_RELATIONS[entry["legacy"]]
@@ -702,13 +718,14 @@ def build(write: bool = False) -> tuple[dict, dict, dict, dict]:
         }
         release_doc = {
             "release_id": RELEASE_ID,
+            "release_scope": RELEASE_SCOPE,
             "phase": name,
             "data_date": DATA_DATE,
             "published_at": PUBLISHED_AT,
             "status": "active",
             "not_verified": not_verified_block(name),
             "schema": binding,
-            "gates": gates,
+            "gates": None,
             "compat": compat,
         }
         releases[name] = release_doc
@@ -790,6 +807,10 @@ def build(write: bool = False) -> tuple[dict, dict, dict, dict]:
         },
         "entries": legacy,
     }
+    # gates 依赖 manifest 落盘后的产物清单，故在循环之后统一计算并注入。
+    gates = gates_block()
+    for doc in releases.values():
+        doc["gates"] = gates
     return manifests, releases, release, {"index": index, "legacy_map": legacy_map}
 
 
