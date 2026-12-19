@@ -140,7 +140,26 @@ python scripts/ledger_append.py --verify     # JSONL 链 + SQLite 索引同源
 - G7 指纹写入 `release.json.gates[G7_data_policy]`，`validate_release --verify-only` 复算比对；
   生成时显式传 `release_scope`，避免与磁盘旧值自锁（同 G4 的 `check_nv=False`）。
 
-## 11. 仍未做（留给后续小组）
+## 11. G5 复算门（M3 第五组）
+
+- 每个相位必须显式归类，**不留空当通过**：未归类 → `UNCLASSIFIED_PHASE`；归类表里有、磁盘上没有 →
+  `UNKNOWN_PHASE`；`not_recomputable` 缺原因 → `MISSING_REASON`。
+- 可复算相位执行独立实现脚本并读 `recompute_diff.json`：`differences != 0` 或退出码非 0 →
+  `RECOMPUTE_MISMATCH`，门直接 fail。
+- 当前状态：
+
+| 相位 | 分类 | 说明 |
+|---|---|---|
+| phase4_driver_trackability | `recomputable` | `recompute_trackability.py --check`，diffs=0 |
+| phase1_p53_panel | `not_recomputable` | 复算等价于重抓 live API，结果随上游快照变化 |
+| phase2a_oma_anchors | `not_recomputable` | OMA 快照汇总无独立实现 |
+| phase2b_panel_expansion | `not_recomputable` | 同上（多锚点扩展） |
+| phase2c_assembly_quality | `not_recomputable` | 质量阈值判定未抽出独立实现 |
+| phase3_ctdna_panel | `not_recomputable` | `trackability_assessment.json` 单次生成，待补第二套实现 |
+
+- G5 指纹写入 `release.json.gates[G5_recompute]`，`validate_release --verify-only` 复算比对。
+
+## 12. 仍未做（留给后续小组）
 
 - 跨文件的总链（每个集合各自一条链，集合之间的先后不设全局顺序）。
 - 逐产物的许可变更留痕（目前按 provenance 记录的快照判定，不追踪上游许可更新）。

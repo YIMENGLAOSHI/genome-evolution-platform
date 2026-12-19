@@ -219,7 +219,13 @@
       "gate_id": "G2_tests",
       "passed": true,
       "command": "python -m pytest -q --strict-markers",
-      "output_sha256": "500d2ad938050c374880a895b81d7218604fabc1e684814deb3ac8d6b0a41ab9"
+      "output_sha256": "0f6bd8c8698513ce93a72630b04ba111191ab2a8b6edd85015d4430e1d1965ba"
+    },
+    {
+      "gate_id": "G5_recompute",
+      "passed": true,
+      "command": "python scripts/recompute_gate.py --strict --json",
+      "output_sha256": "866cace91fdeed91b859e6ed216624879832979a341d27445a60b9c9788f28ca"
     },
     {
       "gate_id": "G7_data_policy",

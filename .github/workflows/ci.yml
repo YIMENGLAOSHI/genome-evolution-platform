@@ -56,5 +56,8 @@ jobs:
       - name: G4 账本门（追加式 / 状态迁移 / 独立性 / provenance）
         run: python scripts/ledger_gate.py --strict --json | tee /tmp/g4.json
 
+      - name: G5 复算门（可复算相位 differences=0；其余显式 not_recomputable）
+        run: python scripts/recompute_gate.py --strict --json | tee /tmp/g5.json
+
       - name: G7 数据与许可门（license × access_class × use_scope，default deny）
         run: python scripts/data_policy_gate.py --strict --json | tee /tmp/g7.json
