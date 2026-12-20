@@ -1,0 +1,14 @@
+{
+  "registry_version": "1",
+  "note": "consumer_id -> (仓库, 期望 SHA, 说明)。contract.json.min_consumer_commit 来自这里；真正比对 consumer 仓库 HEAD 由 interface_gate.py 执行。",
+  "consumers": {
+    "ctdna-modeling": {
+      "repo": "YIMENGLAOSHI/ctdna-modeling",
+      "branch": "main",
+      "expected_head": "43db80343f6d1a7e9c2b4a5f0813261554e138a72",
+      "expected_head_short": "43db80343f6d",
+      "note": "接 contract v1 的 locus_context consumer（PR #2, 2026-12-18）",
+      "sha_semantics": "expected_head 是 contract v1 适配提交的 HEAD；consumer 必须 >= 此 SHA"
+    }
+  }
+}
