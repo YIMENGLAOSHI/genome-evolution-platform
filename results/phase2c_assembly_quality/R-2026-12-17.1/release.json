@@ -225,7 +225,7 @@
       "gate_id": "G6_interface",
       "passed": true,
       "command": "python scripts/interface_gate.py --strict --json",
-      "output_sha256": "6303b0353c4e09e460d264fa8c7c1549f1bc55dfba19c5653a7c9e5b1cd16043"
+      "output_sha256": "3e6cd3e64b89b6e4a4e2678fe66f9b7e1f692c6670c1a335b65a80d5ad7f5bcf"
     },
     {
       "gate_id": "G5_recompute",
@@ -249,7 +249,7 @@
       "gate_id": "G4_ledger",
       "passed": true,
       "command": "python scripts/ledger_gate.py --strict --json",
-      "output_sha256": "93bd38c6fac47b3e5997a75eedfe3130e09b4f93667ef2570eba45ba858f8c67"
+      "output_sha256": "2e7c7769d855aa33b74aa4c10d5b02d71fa9130fa14621dd07fad6166f3dfc3e"
     }
   ],
   "compat": {
