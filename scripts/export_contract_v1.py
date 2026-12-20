@@ -173,8 +173,59 @@ def structure_fingerprint() -> str:
     )
 
 
+def _load_event_independence_groups() -> dict[str, set[str]]:
+    """从 events.jsonl 聚合 {gene_symbol → set[independence_group]}。
+
+    排除测试记录（record_id/event_id 含 TEST），不破坏哈希链。
+    返回空 dict 如果 events.jsonl 不存在或全为测试记录。
+    """
+    events_path = ROOT / "data" / "registry" / "events.jsonl"
+    if not events_path.is_file():
+        return {}
+    groups: dict[str, set[str]] = {}
+    for line in events_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            evt = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        eid = evt.get("event_id", "")
+        if "TEST" in eid.upper():
+            continue
+        # gene symbol: event:trackability:ensembl:{SYM} 或 event:trackability:{SYM}
+        parts = eid.split(":")
+        sym = parts[-1] if parts else ""
+        if not sym:
+            continue
+        for ev in evt.get("evidence", []):
+            ig = ev.get("independence_group", "")
+            if ig:
+                groups.setdefault(sym, set()).add(ig)
+    return groups
+
+
+def _grade_for_groups(groups: set[str]) -> str:
+    """先验等级判定：
+
+    规则（仓库审计门限 A）：
+    - independence_group 去重后 ≥ 2 组 → supported
+    - 只有 1 组 → computed
+    - 0 组 → computed（保底）
+
+    阈值出处：论文 §2.2 审计框架、§4.1 三组审计门限。
+    externally_validated 需要独立实验/临床数据，当前全部先验均未达到，本函数不输出。
+    """
+    return "supported" if len(groups) >= 2 else "computed"
+
+
 def build_priors() -> list[dict]:
-    """从 phase4 可追踪性产物生成先验；每条都必须带 not_valid_for 与 strength.method。"""
+    """从 phase4 可追踪性产物 + events.jsonl 独立证据聚合生成先验。
+
+    grade 与 independence_group 按账本 events 记录动态重算（不再硬写 computed + oma）。
+    重算规则见 _grade_for_groups()。
+    """
+    event_groups = _load_event_independence_groups()
     source = (
         ROOT
         / "results"
@@ -186,11 +237,17 @@ def build_priors() -> list[dict]:
     priors: list[dict] = []
     with source.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
+            gene = row["gene"]
             hits = int(row["n_model_species_hit"])
             trackable = row["trackable"] == "yes"
+
+            groups = event_groups.get(gene, set())
+            grade = _grade_for_groups(groups)
+            ig_field = "+".join(sorted(groups)) if groups else "oma"
+
             priors.append(
                 {
-                    "prior_id": f"trackability:{row['gene']}",
+                    "prior_id": f"trackability:{gene}",
                     "prior_kind": "trackability",
                     "subject": {
                         "taxon_id": "ncbi:9606",
@@ -210,8 +267,8 @@ def build_priors() -> list[dict]:
                         "method": "oma_precomputed_orthology",
                         "source_release": release_id(),
                     },
-                    "grade": "computed",
-                    "independence_group": "oma",
+                    "grade": grade,
+                    "independence_group": ig_field,
                     "applies_to": {"lineage": "eutheria", "taxon_scope": "model_species"},
                     "limitations": [
                         "仅反映 OMA 预计算同源分组的存在性",

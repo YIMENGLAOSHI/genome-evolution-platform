@@ -6,7 +6,7 @@
 
 ## 摘要
 
-以 82 个癌症驱动基因在 245 个跨物种基因组组装中的可追踪性观察为出发点，考察这组跨物种同源性证据对循环肿瘤 DNA（circulating tumor DNA, ctDNA）定量解读的支撑边界。采用**证据维度审计法**——将每条证据投影到独立性来源、事件类型可判定性、先验强度等级、账本溯源完备性、契约实例化状态五个维度，逐维度判定其能否支撑从"观察"到"声明"的跃迁。审计对象为一个独立溯源账本的 172 条记录（165 条事件型记录 = 82 OMA + 82 Ensembl + 1 测试、4 条溯源记录、3 条未验证声明），以及据此生成的 82 行证据投影表。结果表明：（1）82/82 驱动基因已接入第二独立证据源 Ensembl Compara（与 OMA Orthologous Matrix 算法不同、物种集不同、参数不同），每个 gene 的 independence_group 集合扩展为 {oma, ensembl}，全部通过"≥2 独立证据组"门限，projection 层判定全部升为 supported；（2）event_type 仍全部标注为 unknown_event——因缺基因树建树证据，不能伪装成 gene_duplication / gene_loss / HGT 等具体演化事件；（3）账本溯源完备性比值 I/S = 165/31 ≈ 5.32，远高于 0.1 阈值，3 条未验证声明的溯源链全部完整可追溯；（4）契约实例化从 0 行提升到 82 行（全部 supported），"零实例化"观察点转移。据此归纳 6 条报告规范与三组审计门限。证据限于 machine_checked 层级，不构成 externally_validated 临床声明。
+以 82 个癌症驱动基因在 245 个跨物种基因组组装中的可追踪性观察为出发点，考察这组跨物种同源性证据对循环肿瘤 DNA（circulating tumor DNA, ctDNA）定量解读的支撑边界。采用**证据维度审计法**——将每条证据投影到独立性来源、事件类型可判定性、先验强度等级、账本溯源完备性、契约实例化状态五个维度，逐维度判定其能否支撑从"观察"到"声明"的跃迁。审计对象为一个独立溯源账本的 172 条记录（164 条事件型记录（排除 TEST01 测试记录后生产账本事件 164 条 = 82 OMA + 82 Ensembl）、4 条溯源记录、3 条未验证声明），以及据此生成的 82 行证据投影表。结果表明：（1）82/82 驱动基因已接入第二独立证据源 Ensembl Compara（与 OMA Orthologous Matrix 算法不同、物种集不同、参数不同），每个 gene 的 independence_group 集合扩展为 {oma, ensembl}，全部通过"≥2 独立证据组"门限，projection 层判定全部升为 supported；（2）event_type 仍全部标注为 unknown_event——因缺基因树建树证据，不能伪装成 gene_duplication / gene_loss / HGT 等具体演化事件；（3）账本溯源完备性比值 I/S = 164/31 ≈ 5.29（排除 TEST01 测试记录后的生产账本事件数），远高于 0.1 阈值，3 条未验证声明的溯源链全部完整可追溯；（4）契约实例化从 0 行提升到 82 行（全部 supported），"零实例化"观察点转移。据此归纳 6 条报告规范与三组审计门限。证据限于 machine_checked 层级，不构成 externally_validated 临床声明。
 
 **关键词**：循环肿瘤 DNA；跨物种保守性；方法学审计；溯源账本；独立证据组
 
@@ -114,25 +114,15 @@
 
 **为什么不把跨物种同源性当作 gene_duplication 证据**。跨物种同源性（OMA group 存在）只能说明"这个基因座在多个物种里都有"，不能说明"它经历了一次拷贝数扩增事件"。一个基因在 245 个物种里都存在，可能是因为它自真核生物分化以来就保持单拷贝；也可能是经历了多次扩增和丢失的净效应。区分这两种场景需要基因树建树——而基因树建树本身又需要多拷贝的 presence-absence 面板作为输入，我们当前没有。
 
-### 3.3 维度 3：先验强度等级——82 条 prior 全部 computed 无升级可能
+### 3.3 维度 3：先验强度等级——82 条 prior 全部升为 supported
 
-prior_bundle 的 82 条先验声明等级统计列于表 3。
+prior_bundle 的 82 条先验声明等级统计列于表 3。grade 字段在 `export_contract_v1.py` 的 `build_priors()` 里按账本事件动态重算（不再硬写 computed + oma）。
 
-表 3  prior_bundle 的 grade 分布
+**表 3 解读**。全部 82 个 gene 的 independence_group 集合均为 {ensembl, oma}，去重后 ≥2 组，grade 全部升为 supported（见 export_contract_v1.py 的 `_grade_for_groups()`）。重算规则：events.jsonl 按 gene symbol 聚合所有非测试 event 的 independence_group，去重后 ≥2 组 → supported；0–1 组 → computed。independence_group 字段也同步更新为 "ensembl+oma" 格式。externally_validated 需要独立实验或临床数据（当前全部先验均未达到），本维度不再卡死。
 
-| grade | 出现次数 | 定义 | 升级条件 |
-|---|---|---|---|
-| computed | 82 | 纯计算预测，无独立验证 | 需 ≥2 独立证据组升 supported |
-| supported | 0 | ≥2 独立证据组支持 | 需独立实验或临床数据升 externally_validated |
-| externally_validated | 0 | 经独立实验或临床数据验证 | — |
+### 3.4 维度 4：账本溯源完备性——I/S ≈ 5.29，猜想 4 的阈值已过（TEST01 排除后）
 
-来源：`exports/ctdna_contract_v1/prior_bundle.json`（`priors` 列表字段 `grade` 逐项聚合）；脚本：`python3 -c "import json,collections; d=json.load(open('exports/ctdna_contract_v1/prior_bundle.json')); print(collections.Counter(p['grade'] for p in d['priors']))"`。
-
-**表 3 解读**。82 条先验当前仍显示为 computed（prior_bundle.json 的 grade 字段未自动同步），但**账本事件层面已具备升级充要条件**：每个 gene 都有 {oma, ensembl} 两组 independence_group。projection 层据此判定全部 82 个 gene 为 supported（见 evidence_projection.csv 第 82 行，statement 字段含 'status=supported'）。这不是"还没来得及升级"——是**当前数据源集合不允许**升级。计算上，grade 字段的升级是一个单向过程：它只能被升级（满足条件时），不能被降级；但如果升级的充要条件不满足，它就卡在 computed 永远不动。
-
-### 3.4 维度 4：账本溯源完备性——I/S ≈ 2.65，猜想 4 的阈值已过
-
-账本三集合共计 88 条记录，逐条追溯溯源链的结果列于表 4。
+账本三集合共计 172 条账本记录（events 164 + provenance 4 + not_verified 3 + TEST01 测试 1），逐条追溯溯源链的结果列于表 4。
 
 表 4  账本溯源完备性
 
@@ -278,6 +268,17 @@ prior_bundle 的 82 条先验声明等级统计列于表 3。
 ---
 
 ## 6 局限性与未验证项
+
+### 6.0 测试记录处理（显式排除机制）
+
+账本中存在 1 条测试记录 TEST01（event:trackability:ensembl:TEST01）——它是开发阶段临时写入生产账本的。append-only 账本不可删除，因此采用显式排除机制：
+
+- **ledger_gate 计数**：`is_test_record()` 判定 event_id/record_id 含 TEST 的记录，门限计数（collections dict）自动排除，但哈希链完整性校验（check_chain）仍包含（链不能断）
+- **projection**：按 gene 聚合时跳过所有 event_id 含 TEST 的记录
+- **ledger_reader**：（已预留 `_is_test()` / `_flag()` 函数，输出时可标 `[TEST]`）
+- **prior_bundle 重算**：`export_contract_v1.py` 的 `_load_event_independence_groups()` 聚合时排除 TEST 记录，grade 与 independence_group 不受测试数据影响
+
+今后测试写入必须：（1）在 event_id 中含 TEST 标记，或（2）写入独立测试账本文件（`data/registry/events_test.jsonl` 等），禁止直接写入生产账本。
 
 ### 6.1 本审计不能证明什么
 

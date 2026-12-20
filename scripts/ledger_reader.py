@@ -24,6 +24,15 @@ import argparse
 import hashlib
 import json
 import sys
+
+
+def _is_test(r: dict) -> bool:
+    rid = r.get("record_id", "") or r.get("event_id", "")
+    return "TEST" in rid.upper()
+
+
+def _flag(r: dict) -> str:
+    return " [TEST]" if _is_test(r) else ""
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

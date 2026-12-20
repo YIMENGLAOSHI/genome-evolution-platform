@@ -22,8 +22,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -60,8 +60,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -98,8 +98,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -136,8 +136,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -174,8 +174,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -212,8 +212,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -250,8 +250,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -288,8 +288,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -326,8 +326,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -364,8 +364,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -402,8 +402,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -440,8 +440,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -478,8 +478,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -516,8 +516,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -554,8 +554,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -592,8 +592,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -630,8 +630,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -668,8 +668,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -706,8 +706,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -744,8 +744,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -782,8 +782,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -820,8 +820,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -858,8 +858,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -896,8 +896,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -934,8 +934,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -972,8 +972,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1010,8 +1010,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1048,8 +1048,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1086,8 +1086,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1124,8 +1124,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1162,8 +1162,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1200,8 +1200,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1238,8 +1238,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1276,8 +1276,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1314,8 +1314,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1352,8 +1352,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1390,8 +1390,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1428,8 +1428,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1466,8 +1466,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1504,8 +1504,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1542,8 +1542,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1580,8 +1580,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1618,8 +1618,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1656,8 +1656,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1694,8 +1694,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1732,8 +1732,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1770,8 +1770,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1808,8 +1808,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1846,8 +1846,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1884,8 +1884,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1922,8 +1922,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1960,8 +1960,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -1998,8 +1998,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2036,8 +2036,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2074,8 +2074,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2112,8 +2112,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2150,8 +2150,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2188,8 +2188,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2226,8 +2226,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2264,8 +2264,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2302,8 +2302,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2340,8 +2340,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2378,8 +2378,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2416,8 +2416,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2454,8 +2454,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2492,8 +2492,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2530,8 +2530,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2568,8 +2568,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2606,8 +2606,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2644,8 +2644,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2682,8 +2682,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2720,8 +2720,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2758,8 +2758,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2796,8 +2796,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2834,8 +2834,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2872,8 +2872,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2910,8 +2910,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2948,8 +2948,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -2986,8 +2986,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -3024,8 +3024,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -3062,8 +3062,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
@@ -3100,8 +3100,8 @@
         "method": "oma_precomputed_orthology",
         "source_release": "R-2026-12-17.1"
       },
-      "grade": "computed",
-      "independence_group": "oma",
+      "grade": "supported",
+      "independence_group": "ensembl+oma",
       "applies_to": {
         "lineage": "eutheria",
         "taxon_scope": "model_species"
