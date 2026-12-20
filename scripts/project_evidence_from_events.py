@@ -95,9 +95,9 @@ def _forbids_from_prior(prior: dict | None) -> str:
 
 def iterate_projections() -> list[dict]:
     if not EVENTS_JSONL.is_file():
-        raise SystemExit(f"events.jsonl 不存在，先跑 scripts/generate_events_from_trackability.py")
+        raise SystemExit("events.jsonl 不存在，先跑 scripts/generate_events_from_trackability.py")
     if not PRIOR_BUNDLE.is_file():
-        raise SystemExit(f"prior_bundle.json 不存在，先跑 scripts/export_contract_v1.py")
+        raise SystemExit("prior_bundle.json 不存在，先跑 scripts/export_contract_v1.py")
 
     prior_idx = _prior_index()
     projections: list[dict] = []
@@ -105,7 +105,7 @@ def iterate_projections() -> list[dict]:
     skipped_no_evidence = 0
     skipped_status_not_candidate = 0
 
-    for lineno, line in enumerate(EVENTS_JSONL.read_text(encoding="utf-8").splitlines(), start=1):
+    for _lineno, line in enumerate(EVENTS_JSONL.read_text(encoding="utf-8").splitlines(), start=1):
         if not line.strip():
             continue
         event = json.loads(line)

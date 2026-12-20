@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import csv
 import json
 import os
@@ -130,12 +131,12 @@ def append_one(record: dict, dry_run: bool = False) -> tuple[int, str]:
             text=True,
             cwd=str(ROOT),
         )
-        return proc.returncode, proc.stdout.strip() + (" " + proc.stderr.strip() if proc.stderr.strip() else "")
+        return proc.returncode, proc.stdout.strip() + (
+            " " + proc.stderr.strip() if proc.stderr.strip() else ""
+        )
     finally:
-        try:
+        with contextlib.suppress(OSError):
             os.unlink(tmp_path)
-        except OSError:
-            pass
 
 
 def load_trackable_rows() -> list[dict]:
