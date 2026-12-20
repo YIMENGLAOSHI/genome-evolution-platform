@@ -13,6 +13,10 @@
 - `MANIFEST_MISMATCH`：逐文件 sha256 或记录数与内容不符，或缺文件。
 - `PRIOR_INCOMPLETE` / `GRADE_OVER_CAP`：先验缺 `not_valid_for` / `strength.method`，
   或等级超字段上限。
+- 架构 §3.6 第 6 条 consumer pin 只警告不阻断：
+  `CONSUMER_PIN_UNKNOWN`（缺 token / 404 / 网络 → HEAD 不可解析）
+  `CONSUMER_PIN_STALE`（consumer 实际 HEAD != min_consumer_commit）
+  `CONSUMER_PIN_MISSING`（contract.json 缺 min_consumer_id / min_consumer_commit）
 
 编号映射：架构 §5 把接口门记为 G5；本仓 G5 已是复算门，故接口门用 `G6_interface`
 （架构的 G6「发布门」由 `validate_release.py` 承担，未占 `gate_id`）。
@@ -25,8 +29,10 @@ import csv
 import hashlib
 import io
 import json
+import os
 import pathlib
 import sys
+import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GATE_ID = "G6_interface"
@@ -46,6 +52,32 @@ ARCH_FORBIDDEN = [
     "day",
     "patient",
 ]
+
+
+def resolve_consumer_head(repo: str, branch: str = "main") -> str | None:
+    """向 GitHub API 询问 consumer 仓库 HEAD（短 SHA 12 位）。
+
+    缺 token / 404 / 网络异常统一返回 None——上层据此产出 CONSUMER_PIN_UNKNOWN 警告，
+    按架构 §3.6 第 6 条不阻断 gate pass。
+    """
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        return None
+    url = f"https://api.github.com/repos/{repo}/commits/{branch}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    sha = (data.get("sha") or "")[:12]
+    return sha or None
 
 
 def fingerprint(result: dict) -> str:
@@ -230,9 +262,47 @@ def check_manifest(files: dict[str, bytes], counts: dict[str, int], problems: li
             )
 
 
+def consumer_pin_warnings(contract: dict) -> list[str]:
+    """根据 contract.json + consumer_pins.json 比对 consumer 仓库 HEAD，产出 warnings。
+
+    架构 §3.6 第 6 条只警告不阻断，所以调用方不把 warnings 计入 fail 判定。
+    """
+    warnings: list[str] = []
+    consumer_id = contract.get("min_consumer_id")
+    min_commit = contract.get("min_consumer_commit")
+    if not consumer_id or not min_commit:
+        warnings.append(
+            "CONSUMER_PIN_MISSING: contract.json 缺 min_consumer_id/min_consumer_commit"
+        )
+        return warnings
+    pins_path = ROOT / "scripts" / "consumer_pins.json"
+    if not pins_path.is_file():
+        warnings.append(f"CONSUMER_PIN_MISSING: consumer_pins.json 不存在，无法比对 {consumer_id}")
+        return warnings
+    pins = json.loads(pins_path.read_text(encoding="utf-8"))
+    pin = pins.get("consumers", {}).get(consumer_id, {})
+    repo = pin.get("repo", "")
+    branch = pin.get("branch", "main")
+    if not repo:
+        warnings.append(f"CONSUMER_PIN_MISSING: consumer_pins.json 缺 {consumer_id!r} 的 repo 字段")
+        return warnings
+    actual = resolve_consumer_head(repo, branch)
+    if actual is None:
+        warnings.append(
+            f"CONSUMER_PIN_UNKNOWN: {consumer_id} HEAD 不可解析（缺 token / 网络 / 404）；"
+            f"期望 >= {min_commit}"
+        )
+    elif actual != min_commit:
+        warnings.append(
+            f"CONSUMER_PIN_STALE: {consumer_id} HEAD {actual} != min_consumer_commit {min_commit}"
+        )
+    return warnings
+
+
 def run_gate(root: pathlib.Path = ROOT) -> dict:
     contract_dir = root / "exports" / "ctdna_contract_v1"
     problems: list[str] = []
+    warnings: list[str] = []
     files: dict[str, bytes] = {}
     names = [
         "contract.json",
@@ -252,12 +322,15 @@ def run_gate(root: pathlib.Path = ROOT) -> dict:
             "gate_id": GATE_ID,
             "status": "fail",
             "counts": {"MANIFEST_MISMATCH": len(problems)},
+            "warnings": warnings,
             "records": {},
             "problems": problems,
         }
 
     contract = json.loads(files["contract.json"].decode("utf-8"))
     check_contract(contract, problems)
+    warnings = consumer_pin_warnings(contract)
+
     counts = {
         "locus_context.jsonl": check_locus(files["locus_context.jsonl"], contract, problems),
         "evidence_projection.csv": check_evidence(
@@ -276,6 +349,7 @@ def run_gate(root: pathlib.Path = ROOT) -> dict:
         "status": "pass" if not problems else "fail",
         "contract_version": contract.get("contract_version"),
         "counts": dict(sorted(codes.items())),
+        "warnings": warnings,
         "records": {
             "contract.json": 1,
             "locus_context.jsonl": counts["locus_context.jsonl"],
@@ -299,7 +373,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
     else:
         records = ", ".join(f"{k}={v}" for k, v in result["records"].items())
-        print(f"{result['status'].upper()}: {GATE_ID} {records} codes={result['counts']}")
+        warning_text = (
+            f" warnings={len(result.get('warnings') or [])}" if result.get("warnings") else ""
+        )
+        head = f"{result['status'].upper()}: {GATE_ID} {records}"
+        tail = f"{warning_text} codes={result['counts']}"
+        print(f"{head}{tail}")
     if args.strict and result["status"] == "fail":
         return 1
     return 0

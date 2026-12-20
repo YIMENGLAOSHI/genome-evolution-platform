@@ -6,7 +6,9 @@
   "release_id": "R-2026-12-17.1",
   "generated_by": "scripts/export_contract_v1.py",
   "generated_run_id": "run:contract:export-2026-12-19",
-  "min_consumer_commit": "0b8a3f2",
+  "min_consumer_id": "ctdna-modeling",
+  "min_consumer_commit": "43db80343f6d",
+  "consumer_pins_commit": "43db80343f6d",
   "schema_fingerprint": "sha256:9f7e5a6ee3560eb05aea0560964c8b8991e9841cdd21e7e1f3bb604f90b5dff6",
   "locus_fields": [
     "locus_id",

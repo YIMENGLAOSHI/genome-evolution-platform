@@ -27,7 +27,22 @@ EXPORT_DIR = ROOT / "exports" / "ctdna_contract_v1"
 
 CONTRACT_VERSION = "ctdna_contract_v1"
 GENERATED_RUN_ID = "run:contract:export-2026-12-19"
-MIN_CONSUMER_COMMIT = "0b8a3f2"
+PINS_PATH = ROOT / "scripts" / "consumer_pins.json"
+
+
+def load_consumer_pins() -> dict:
+    return json.loads(PINS_PATH.read_text(encoding="utf-8"))
+
+
+def consumer_expected_head(consumer_id: str = "ctdna-modeling") -> str:
+    pins = load_consumer_pins()
+    pin = pins["consumers"].get(consumer_id)
+    if pin is None:
+        raise SystemExit(f"consumer_pins.json 缺 consumer_id={consumer_id!r}")
+    return pin["expected_head_short"]
+
+
+MIN_CONSUMER_COMMIT = consumer_expected_head()
 
 LOCUS_FIELDS = [
     "locus_id",
@@ -213,7 +228,7 @@ def build_priors() -> list[dict]:
     return priors
 
 
-def build() -> dict[str, bytes]:
+def build(consumer_head_override: str | None = None) -> dict[str, bytes]:
     fingerprint = schema_fingerprint()
     priors = build_priors()
     contract = {
@@ -224,7 +239,9 @@ def build() -> dict[str, bytes]:
         "release_id": release_id(),
         "generated_by": "scripts/export_contract_v1.py",
         "generated_run_id": GENERATED_RUN_ID,
-        "min_consumer_commit": MIN_CONSUMER_COMMIT,
+        "min_consumer_id": "ctdna-modeling",
+        "min_consumer_commit": consumer_head_override or MIN_CONSUMER_COMMIT,
+        "consumer_pins_commit": MIN_CONSUMER_COMMIT,
         "schema_fingerprint": fingerprint,
         "locus_fields": LOCUS_FIELDS,
         "locus_types": LOCUS_TYPES,
@@ -297,9 +314,13 @@ def build() -> dict[str, bytes]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="导出 contract v1 五文件")
     parser.add_argument("--check", action="store_true", help="只校验，不写文件")
+    parser.add_argument(
+        "--consumer-head",
+        help="覆盖 min_consumer_commit（用于重放历史 pin 或临时固定）",
+    )
     args = parser.parse_args(argv)
 
-    payload = build()
+    payload = build(getattr(args, "consumer_head", None))
     drift = []
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
     for name, content in payload.items():
