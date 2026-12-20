@@ -120,6 +120,8 @@ prior_bundle 的 82 条先验声明等级统计列于表 3。grade 字段在 `ex
 
 **表 3 解读**。全部 82 个 gene 的 independence_group 集合均为 {ensembl, oma}，去重后 ≥2 组，grade 全部升为 supported（见 export_contract_v1.py 的 `_grade_for_groups()`）。重算规则：events.jsonl 按 gene symbol 聚合所有非测试 event 的 independence_group，去重后 ≥2 组 → supported；0–1 组 → computed。independence_group 字段也同步更新为 "ensembl+oma" 格式。externally_validated 需要独立实验或临床数据（当前全部先验均未达到），本维度不再卡死。
 
+**同源性声明（重要）**。先验等级（prior_bundle grade）与证据投影（evidence_projection.csv 的 status）现在**在构造上同源**——二者均从同一份 events.jsonl 的 independence_group 聚合结果得出，grade 的重算入口（`export_contract_v1.py → build_priors()`）和 projection 的状态判定入口（`project_evidence_from_events.py → _build_row()`）共享同一条 events.jsonl 数据源、同一条 TEST 排除逻辑、同一个 ≥2 独立证据组门限。二者一致**不构成独立验证**——它们只是对同一底层事实的两种投影，不是来自独立通道的交叉确认。真正的独立验证需要来自不同数据源（如 gnomAD allele frequency、临床样本 ctDNA 面板读数）的第二重判定。
+
 ### 3.4 维度 4：账本溯源完备性——I/S ≈ 5.29，猜想 4 的阈值已过（TEST01 排除后）
 
 账本三集合共计 172 条账本记录（events 164 + provenance 4 + not_verified 3 + TEST01 测试 1），逐条追溯溯源链的结果列于表 4。
