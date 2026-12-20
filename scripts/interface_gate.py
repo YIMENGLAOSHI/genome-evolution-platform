@@ -81,8 +81,16 @@ def resolve_consumer_head(repo: str, branch: str = "main") -> str | None:
 
 
 def fingerprint(result: dict) -> str:
-    payload = json.dumps(result, ensure_ascii=False, sort_keys=True).encode("utf-8")
-    return hashlib.sha256(payload).hexdigest()
+    """G6 契约指纹。
+
+    排除 `warnings` 字段——它是运行时环境（有没有 GH_TOKEN 能打 GitHub API）相关的
+    诊断信息，不影响契约本身。如果把它算进指纹，就会出现 "CI 不带 token 存的 fp"
+    和 "本地带 token 跑的 fp" 对不上的漂移（M4-G2 修复中踩过这个坑）。
+    """
+    payload = {k: v for k, v in result.items() if k != "warnings"}
+    return hashlib.sha256(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).hexdigest()
 
 
 def sha256_bytes(payload: bytes) -> str:
