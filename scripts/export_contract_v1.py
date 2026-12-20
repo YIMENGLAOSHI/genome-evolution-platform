@@ -263,9 +263,26 @@ def build(consumer_head_override: str | None = None) -> dict[str, bytes]:
     contract_bytes = (json.dumps(contract, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
     locus_bytes = b""  # 0 行
+    # evidence_projection.csv：若 events 账本已实例化，从 events + prior_bundle 投影；
+    # 否则只写表头（legacy 行为）。判断 events.jsonl 非空即可——即使只有 1 条也投影。
+    events_jsonl_path = ROOT / "data" / "registry" / "events.jsonl"
+    if events_jsonl_path.is_file():
+        sys.path.insert(0, str(ROOT / "scripts"))
+        try:
+            from project_evidence_from_events import iterate_projections  # noqa: E402
+
+            proj_rows = iterate_projections()
+        except Exception as exc:
+            msg = f"[export] event projection failed ({exc}); falling back to empty"
+            print(msg, file=sys.stderr)
+            proj_rows = []
+    else:
+        proj_rows = []
     buffer = io.StringIO()
     writer = csv.writer(buffer, lineterminator="\n")
     writer.writerow(EVIDENCE_COLUMNS)
+    for row in proj_rows:
+        writer.writerow([row[c] for c in EVIDENCE_COLUMNS])
     evidence_bytes = buffer.getvalue().encode("utf-8")
 
     prior_bytes = (
@@ -290,7 +307,7 @@ def build(consumer_head_override: str | None = None) -> dict[str, bytes]:
             {
                 "path": "evidence_projection.csv",
                 "sha256": sha256_bytes(evidence_bytes),
-                "records": 0,
+                "records": len(proj_rows),
             },
             {
                 "path": "prior_bundle.json",
