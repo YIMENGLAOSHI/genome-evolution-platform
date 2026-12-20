@@ -69,13 +69,16 @@ def _ensembl_data_index() -> dict[str, dict]:
 
 
 def _aggregate_events() -> dict[str, list[dict]]:
-    """按 gene symbol 聚合所有 events。"""
+    """按 gene symbol 聚合所有 events；显式跳过测试记录（record_id/event_id 含 TEST）。"""
     by_gene: dict[str, list[dict]] = defaultdict(list)
     for line in EVENTS_JSONL.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         event = json.loads(line)
-        gene = _extract_gene(event.get("event_id", ""))
+        eid = event.get("event_id", "")
+        if "TEST" in eid.upper():
+            continue
+        gene = _extract_gene(eid)
         if gene:
             by_gene[gene].append(event)
     return dict(by_gene)
