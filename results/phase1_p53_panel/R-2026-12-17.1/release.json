@@ -242,7 +242,7 @@
       "gate_id": "G4_ledger",
       "passed": true,
       "command": "python scripts/ledger_gate.py --strict --json",
-      "output_sha256": "39645f08686a6c90c26dc91d50c923dff665e998e0211fe4742c945d97864e85"
+      "output_sha256": "eafe82e32336c7ddf39bc357b89286effb791bb82c7d3749e77d52fdb04896d3"
     }
   ],
   "compat": {

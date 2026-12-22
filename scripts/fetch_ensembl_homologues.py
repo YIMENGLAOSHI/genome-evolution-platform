@@ -10,16 +10,16 @@
 
 匹配不上的如实记"无第二来源"到输出 CSV，不伪造。
 """
+
 from __future__ import annotations
 
 import argparse
-import csv
 import concurrent.futures
+import csv
 import json
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -57,12 +57,15 @@ def fetch_ensembl_orthologues(symbol: str) -> dict | None:
 
 
 def load_existing_symbols() -> list[str]:
-    pb = json.load(open(REPO_ROOT / "exports/ctdna_contract_v1/prior_bundle.json"))
+    path = REPO_ROOT / "exports/ctdna_contract_v1/prior_bundle.json"
+    with open(path, encoding="utf-8") as fh:
+        pb = json.load(fh)
     return [p["prior_id"].split("trackability:")[-1] for p in pb["priors"]]
 
 
 def build_ensembl_provenance() -> dict:
     import hashlib
+
     prov = {
         "record_id": PROVENANCE_REF,
         "record_type": "provenance",
@@ -78,8 +81,9 @@ def build_ensembl_provenance() -> dict:
         "redistribution_allowed": True,
         "retrieved_at": CREATED_UTC,
     }
+    payload = {k: v for k, v in prov.items() if k != "content_sha256"}
     prov["content_sha256"] = hashlib.sha256(
-        json.dumps({k: v for k, v in prov.items() if k != "content_sha256"}, sort_keys=True).encode()
+        json.dumps(payload, sort_keys=True).encode()
     ).hexdigest()
     return prov
 
@@ -143,7 +147,7 @@ def main() -> int:
     fail_syms = [s for s, v in results_map.items() if v is None]
     print(f"拉取完成: {len(success_syms)} 成功, {len(fail_syms)} 无数据")
     if fail_syms:
-        print(f"无数据基因: {fail_syms[:10]}{'...' if len(fail_syms)>10 else ''}")
+        print(f"无数据基因: {fail_syms[:10]}{'...' if len(fail_syms) > 10 else ''}")
 
     # 2. 写 provenance
     if not args.skip_provenance and not args.dry_run:
@@ -152,10 +156,18 @@ def main() -> int:
         prov_file.write_text(json.dumps(prov, ensure_ascii=False, indent=2))
         print(f"\n[1/3] 写 provenance record: {PROVENANCE_REF}")
         rc = subprocess.run(
-            [sys.executable, str(REPO_ROOT/"scripts"/"ledger_append.py"),
-             "--collection", "provenance", "--record-file", str(prov_file),
-             "--producer-run-id", PRODUCER_RUN],
-            capture_output=True, text=True,
+            [
+                sys.executable,
+                str(REPO_ROOT / "scripts" / "ledger_append.py"),
+                "--collection",
+                "provenance",
+                "--record-file",
+                str(prov_file),
+                "--producer-run-id",
+                PRODUCER_RUN,
+            ],
+            capture_output=True,
+            text=True,
         )
         msg = (rc.stdout.strip() or rc.stderr.strip())[:200]
         print(f"  ledger_append rc={rc.returncode}: {msg}")
@@ -170,10 +182,18 @@ def main() -> int:
             evt_file = Path(f"/tmp/ensembl_evt_{i:03d}.json")
             evt_file.write_text(json.dumps(evt, ensure_ascii=False, indent=2))
             rc = subprocess.run(
-                [sys.executable, str(REPO_ROOT/"scripts"/"ledger_append.py"),
-                 "--collection", "events", "--record-file", str(evt_file),
-                 "--producer-run-id", PRODUCER_RUN],
-                capture_output=True, text=True,
+                [
+                    sys.executable,
+                    str(REPO_ROOT / "scripts" / "ledger_append.py"),
+                    "--collection",
+                    "events",
+                    "--record-file",
+                    str(evt_file),
+                    "--producer-run-id",
+                    PRODUCER_RUN,
+                ],
+                capture_output=True,
+                text=True,
             )
             if rc.returncode == 0:
                 written += 1
