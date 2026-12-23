@@ -552,7 +552,12 @@ def gates_block() -> list[dict]:
     collect = _run([sys.executable, "-m", "pytest", "--collect-only", "-q", "--strict-markers"])
     if collect.returncode != 0:
         raise SystemExit(f"G2 收集失败：\n{collect.stdout[-2000:]}")
-    node_ids = sorted(line.strip() for line in collect.stdout.splitlines() if "::" in line)
+    # 归一分隔符：pytest 目前用 posix 输出 node id（实测 Windows 也如此），但这是
+    # 它的呈现细节而非契约。若哪天出现带 os.sep 的 id（例如参数化里传路径），G2 指纹
+    # 就会被平台钉死——CI run #66 的 G4 正是这样把六个 phase 全拖红的（见 ledger_gate）。
+    node_ids = sorted(
+        line.strip().replace("\\", "/") for line in collect.stdout.splitlines() if "::" in line
+    )
     baseline = int((ROOT / "tests/BASELINE_COUNT").read_text(encoding="utf-8").strip())
     if len(node_ids) < baseline:
         raise SystemExit(f"G2 收集数 {len(node_ids)} < 基线 {baseline}")

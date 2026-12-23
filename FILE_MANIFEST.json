@@ -745,12 +745,12 @@
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 1804,
-      "sha256": "fadbb45a2901a99e7c9975f8c9deeda7e3370fd8adda7157c3ae6ce01433fd79"
+      "sha256": "b28cdc10b102562343299256576535117ba9661db504e4befb2103f5026b056e"
     },
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/release.json",
       "size_bytes": 11525,
-      "sha256": "4356cda484141f9cae0503ef088c3a721f4117c77d04b13a6758d4bb366c80a2"
+      "sha256": "8b7cad089c594f2c573ca6f06a43354f9bab60a64aba0d77fb05a054b1ee7ef3"
     },
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/run_manifest.json",
@@ -800,12 +800,12 @@
     {
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 985,
-      "sha256": "4164edfb01d1788f4cdc61f05549c25917a5e8ee137b3480523f69623cfcd37f"
+      "sha256": "0e34a639503776828636f0884d5c771e541217aebeb1448e690c37c686179612"
     },
     {
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1/release.json",
       "size_bytes": 11507,
-      "sha256": "49bf807997e98ca54848272e0ef2268a6187c489aeceaf7cee96a8f0aabbfbef"
+      "sha256": "3df1a8f69286b3ec18b9e1c4489a5fade17b0001d13a2ad3ea3fe1c6e2e6f898"
     },
     {
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1/run_manifest.json",
@@ -870,12 +870,12 @@
     {
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 1295,
-      "sha256": "a2008c6d1f3be4828a460063e79780a5e305e7b59fdd8d3fb347b3b931e14c1d"
+      "sha256": "ea08617eb66b75766f74182b61315a47bee50cbb4bb629a63edbf99a6d08fa7d"
     },
     {
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1/release.json",
       "size_bytes": 11511,
-      "sha256": "9529cee6766cf2483d65e8226c1cb7e68af79b45781496f2017e894fcb62995a"
+      "sha256": "5b84dd549da5ebe9758ee8e38e357e0f298e3e62fc483d32ef593dd6e8a45193"
     },
     {
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1/run_manifest.json",
@@ -935,12 +935,12 @@
     {
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 1129,
-      "sha256": "6262d6c3e6a3a9431a68e6b0086f5dacd4eafa96a021e47855546ce46c1b7c58"
+      "sha256": "fb15e3a3db85f5bd4f9a75de83d15e505a86cc50e6c9ed634a87058e49a80397"
     },
     {
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1/release.json",
       "size_bytes": 11814,
-      "sha256": "d92cdfad56dc208dfac3e0e69acdb53974e9e0b5a1352cf9f7b9a62bac51c973"
+      "sha256": "2e8c9b98250abb7d31e82715ce2f3aa72a9653fe8f5138552be048700a0c0c38"
     },
     {
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1/run_manifest.json",
@@ -1085,12 +1085,12 @@
     {
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 2897,
-      "sha256": "2f65abf8eb8a8010f8d1a6f48ab9650f3d75ee140def668894d73aeccf5fffba"
+      "sha256": "aa745bced7bd1c9fb61236badf119b0ff9e8bb79e029de3ccdf4b51fb4ef5c47"
     },
     {
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1/release.json",
       "size_bytes": 11821,
-      "sha256": "2cc9609644fb761ae19a31f1a25d9b70c8e8bf648ac9c8133fb72bbc309dcf59"
+      "sha256": "0c0f5f87b6d5b51b5e48f3932f0a3191b059e966ab8dc81c22203ccd0d2094fc"
     },
     {
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1/run_manifest.json",
@@ -1540,12 +1540,12 @@
     {
       "path": "results/phase4_driver_trackability/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 8939,
-      "sha256": "69105f4f59436407135b3bea63081a8ef6d25c3c0737276443455d6fcd9b8f1d"
+      "sha256": "9e4e432c35ac6562109ced3e283e304beb6f8a3611b587d2a5e7df374ecc7074"
     },
     {
       "path": "results/phase4_driver_trackability/R-2026-12-17.1/release.json",
       "size_bytes": 11643,
-      "sha256": "240b18b77cd10d5cf1b2afee9367d91c2eaff408a8793eda4cec88008492a2c3"
+      "sha256": "5b9bd30a98ba36e729a91f4bc09eba1ba52ad9f3244b83ed5bece75645472feb"
     },
     {
       "path": "results/phase4_driver_trackability/R-2026-12-17.1/run_manifest.json",
@@ -1739,8 +1739,8 @@
     },
     {
       "path": "scripts/build_results_release.py",
-      "size_bytes": 35679,
-      "sha256": "e9e3e0b55acaf6b09cb01a5cfaf62d40b531dc64dfb53946c2d45d6b853f1db6"
+      "size_bytes": 36049,
+      "sha256": "2eacc6199023c5a996721d75091729e7cfb8086cf5f52b559ddc7c669fe1d3cd"
     },
     {
       "path": "scripts/build_synthetic_registry.py",
@@ -1874,8 +1874,8 @@
     },
     {
       "path": "scripts/ledger_gate.py",
-      "size_bytes": 17168,
-      "sha256": "2a6940b4cae9a24c1e3a2411ddcf57e92b231a33516e09bd5f24c01f91bbd47f"
+      "size_bytes": 17541,
+      "sha256": "ed8b3bdfab195d4e3aa42d0c5875f127865bb426a263df599bcf067a0ee26a3b"
     },
     {
       "path": "scripts/ledger_reader.py",
@@ -2264,8 +2264,8 @@
     },
     {
       "path": "tests/test_results_release.py",
-      "size_bytes": 5130,
-      "sha256": "0a459b8c326c79baa2b08cc330237b0c3d1233a68a6c535b6c33f13fe3ae298a"
+      "size_bytes": 6581,
+      "sha256": "8561f62928053ba8b5ec0cbdba9a2f41b74ea4781ec85eebae389b0ff55e18e4"
     },
     {
       "path": "tests/test_schema_ids.py",

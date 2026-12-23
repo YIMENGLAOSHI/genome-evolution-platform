@@ -113,3 +113,32 @@ def test_gate_fingerprints_in_release_json_match_live_compute():
     assert not drift, (
         "gate fingerprint 漂移（有人改 gate 脚本但没刷新 release.json）：\n" + "\n".join(drift)
     )
+
+
+def test_gate_payloads_are_platform_neutral():
+    """跨机一致：写进指纹的门载荷不得含 OS 分隔符或本机绝对路径。
+
+    上面那条只证明**同机**自洽；同机稳定 ≠ 跨机稳定。CI run #66 的 G1b 就是被
+    这个差别打红的：`ledger_gate` 早先用 `str()` 输出 `data\\registry`，Linux 上
+    重算成 `data/registry`，G4 指纹随之改变 → 六个 phase 的 release.json 集体
+    DRIFT（Windows 本地跑却全绿）。载荷里出现绝对路径是同一类问题。
+    """
+    import data_policy_gate
+    import interface_gate
+    import ledger_gate
+    import recompute_gate
+    import schema_gate
+
+    payloads = {
+        "G1_schema": schema_gate.run_gate(ROOT, strict=True, ignore_release_digest=True),
+        "G4_ledger": ledger_gate.run_gate(ROOT / "data" / "registry", check_nv=False),
+        "G7_data_policy": data_policy_gate.run_gate(
+            ROOT, scope_override=build_results_release.RELEASE_SCOPE
+        ),
+        "G5_recompute": recompute_gate.run_gate(ROOT),
+        "G6_interface": interface_gate.run_gate(ROOT),
+    }
+    for gid, payload in payloads.items():
+        blob = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+        assert "\\" not in blob, f"{gid} 载荷含反斜杠 → 指纹被 Windows 钉死，Linux 上必 DRIFT"
+        assert str(ROOT) not in blob, f"{gid} 载荷含本机绝对路径 {ROOT} → 换机器算不出同一指纹"
