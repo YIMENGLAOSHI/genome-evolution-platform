@@ -731,7 +731,9 @@ def build(write: bool = False) -> tuple[dict, dict, dict, dict]:
         manifests[name] = manifest
         if write:
             # 先落盘 manifest，再算目录摘要：否则 dir_digest 读到旧 manifest，单次生成即漂移。
-            (release_root(name) / MANIFEST_NAME).write_text(dump(manifest), encoding="utf-8")
+            (release_root(name) / MANIFEST_NAME).write_text(
+                dump(manifest), encoding="utf-8", newline="\n"
+            )
 
         entries = legacy_by_phase.get(name, [])
         compat = {
@@ -861,7 +863,7 @@ def emit(target: pathlib.Path, text: str, check: bool, drift: list[str]) -> None
         if not target.exists() or target.read_text(encoding="utf-8") != text:
             drift.append(str(target.relative_to(ROOT)))
     else:
-        target.write_text(text, encoding="utf-8")
+        target.write_text(text, encoding="utf-8", newline="\n")
 
 
 def main() -> int:

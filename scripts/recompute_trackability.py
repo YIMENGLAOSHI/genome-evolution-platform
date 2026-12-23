@@ -103,7 +103,7 @@ def main() -> int:
         "method": "从 oma_compact_*.json 原始记录独立重算（不复用抓取脚本代码）",
     }
     (OUT / "recompute_diff.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
     )
     print(
         f"{report['status'].upper()}: genes={report['genes_compared']} "

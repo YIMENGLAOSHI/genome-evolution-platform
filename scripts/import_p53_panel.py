@@ -117,7 +117,7 @@ def main() -> int:
     summary = {
         "run_id": f"importrun:p53_panel_{datetime.now(timezone.utc).isoformat()}",
         "run_type": "idempotent_sqlite_import",
-        "db_path": str(db),
+        "db_path": Path(db).as_posix(),
         "source_panel_dir": str(panel),
         "source_panel_sha256": sha256_file(manifest_path),
         "source_retrieved_at": manifest.get("retrieved_at"),
@@ -133,7 +133,9 @@ def main() -> int:
         ),
     }
     out_path = panel / "import_summary.json"
-    out_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
 
     print(json.dumps(summary, ensure_ascii=False))
     return 0

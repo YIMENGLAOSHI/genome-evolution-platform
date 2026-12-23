@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.check:
             drift.append(rel)
         else:
-            path.write_text(updated, encoding="utf-8")
+            path.write_text(updated, encoding="utf-8", newline="\n")
 
     if drift:
         print("DOC_VERSION_DRIFT: " + ", ".join(drift))

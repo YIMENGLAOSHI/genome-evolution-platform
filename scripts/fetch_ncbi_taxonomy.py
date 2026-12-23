@@ -17,7 +17,7 @@ a = p.parse_args()
 rows = taxonomy_search(a.term, a.email, a.api_key)
 out = Path(a.out)
 out.parent.mkdir(parents=True, exist_ok=True)
-with out.open("w", encoding="utf-8") as f:
+with out.open("w", encoding="utf-8", newline="\n") as f:
     for row in rows:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 print(json.dumps({"records": len(rows), "output": str(out)}, ensure_ascii=False))

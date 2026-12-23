@@ -59,6 +59,6 @@ counts = {
     "controlled_data_downloaded": 0,
 }
 (OUT / "pilot_audit.json").write_text(
-    json.dumps(counts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    json.dumps(counts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
 )
 print(json.dumps(counts, ensure_ascii=False))

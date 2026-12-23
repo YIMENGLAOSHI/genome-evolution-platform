@@ -44,15 +44,15 @@
     {
       "phase": "phase4_driver_trackability",
       "manifest": "phase4_driver_trackability/R-2026-12-17.1/run_manifest.json",
-      "manifest_sha256": "1837951895fb950a080a2ae6f3b5ad61d464430c5680d9a43015ae4139af149a",
+      "manifest_sha256": "ccc20bec4f7a4ab1517bca83e81559a0a6582e12a43eed8c287d7391611690ac",
       "data_files": 88,
-      "data_bytes": 5264137
+      "data_bytes": 5264129
     }
   ],
   "totals": {
     "phases": 6,
     "data_files": 158,
-    "data_bytes": 17924661
+    "data_bytes": 17924653
   },
   "verify": "python3 scripts/build_results_release.py --check"
 }

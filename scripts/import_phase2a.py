@@ -80,7 +80,7 @@ def main() -> int:
     summary = {
         "run_id": f"importrun:phase2a_{datetime.now(timezone.utc).isoformat()}",
         "run_type": "idempotent_sqlite_import",
-        "db_path": str(db),
+        "db_path": Path(db).as_posix(),
         "source_phase2a_dir": str(ph2a),
         "source_manifest_sha256": sha256_file(manifest_path),
         "source_retrieved_at": manifest.get("retrieved_at"),
@@ -101,7 +101,7 @@ def main() -> int:
         ),
     }
     (ph2a / "import_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     print(json.dumps(summary, ensure_ascii=False))
     return 0

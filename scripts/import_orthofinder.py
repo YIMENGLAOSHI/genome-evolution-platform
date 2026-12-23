@@ -19,7 +19,7 @@ with open(a.gene_map_tsv, encoding="utf-8") as f:
 rows = parse_orthogroups_tsv(a.orthogroups_tsv, m)
 out = Path(a.out)
 out.parent.mkdir(parents=True, exist_ok=True)
-with out.open("w", encoding="utf-8") as f:
+with out.open("w", encoding="utf-8", newline="\n") as f:
     for i, r in enumerate(rows, 1):
         r["record_id"] = f"orthogroup-import:{i:08d}"
         f.write(json.dumps(r, ensure_ascii=False) + "\n")

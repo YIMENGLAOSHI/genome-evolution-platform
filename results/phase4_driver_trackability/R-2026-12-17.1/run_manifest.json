@@ -10,7 +10,7 @@
     "scripts/recompute_trackability.py"
   ],
   "data_files": 88,
-  "data_bytes": 5264137,
+  "data_bytes": 5264129,
   "files": [
     {
       "path": "harvest_manifest.json",
@@ -439,8 +439,8 @@
     },
     {
       "path": "recompute_diff.json",
-      "bytes": 243,
-      "sha256": "56d5db46cfef01f07ede590fcb3c53ae1822f99c8d9b8f253cf011d1037965f9"
+      "bytes": 235,
+      "sha256": "38cdb26c649e02e5107517c6c786492e9adb5b913d79bafe1e77858aabdc2126"
     },
     {
       "path": "trackability.csv",
@@ -881,7 +881,7 @@
     },
     {
       "path": "recompute_diff.json",
-      "sha256": "56d5db46cfef01f07ede590fcb3c53ae1822f99c8d9b8f253cf011d1037965f9",
+      "sha256": "38cdb26c649e02e5107517c6c786492e9adb5b913d79bafe1e77858aabdc2126",
       "provenance_ref": "provenance:oma:phase3:2026-12-17"
     },
     {

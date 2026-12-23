@@ -486,13 +486,17 @@ def main() -> int:
         raw_sha256[gene] = sha
 
         # 原始透传
-        (out / f"oma_orthologs_{acc}.json").write_text(body.decode("utf-8"), encoding="utf-8")
+        (out / f"oma_orthologs_{acc}.json").write_text(
+            body.decode("utf-8"), encoding="utf-8", newline="\n"
+        )
 
         # SELF protein
         prot, pbody, purl, pstatus = fetch_oma_protein(acc)
         psha = sha256_bytes(pbody)
         self_proteins[gene] = prot
-        (out / f"oma_protein_{acc}.json").write_text(pbody.decode("utf-8"), encoding="utf-8")
+        (out / f"oma_protein_{acc}.json").write_text(
+            pbody.decode("utf-8"), encoding="utf-8", newline="\n"
+        )
 
         og = prot.get("oma_group", 0) or 0
         hog = prot.get("oma_hog_id") or ""
@@ -532,19 +536,22 @@ def main() -> int:
     norm_path.write_text(
         "\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in all_norm) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print(f"\n[normalize] 11 基因合并 {len(all_norm)} 条记录 → {norm_path}")
 
     # 1) presence-absence
     pa = build_multi_gene_presence_absence(all_norm, GENES, self_proteins, phase_tids)
     (out / "presence_absence_matrix.json").write_text(
-        json.dumps(pa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(pa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     # 2) gene × HOG assignment
     hog_assignment = build_gene_hog_assignment(self_proteins, orthologs_by_gene)
     (out / "gene_hog_assignment.json").write_text(
-        json.dumps(hog_assignment, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(hog_assignment, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     # 3) trackability assessment（用 Phase 面板 + assembly summary）
@@ -552,7 +559,7 @@ def main() -> int:
     phase_panel_subset = {tid: pa[tid] for tid in phase_tids if tid in pa}
     track = build_trackability_assessment(hog_assignment, phase_panel_subset, assembly_summary)
     (out / "trackability_assessment.json").write_text(
-        json.dumps(track, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(track, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     # 4) manifest
@@ -588,7 +595,7 @@ def main() -> int:
         },
     }
     (out / "harvest_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     # 打印汇总

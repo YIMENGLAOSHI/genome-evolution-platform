@@ -306,7 +306,7 @@
       "release_id": null,
       "legacy_digest": "sha256:f82d190068be05a3aea61e5644d1491776e733b9b48305cf20ba3a6dc9bd4fdf",
       "canonical_digest": null,
-      "content_match": false,
+      "content_match": true,
       "relocation": null,
       "file_count": 5,
       "files": [
@@ -327,7 +327,7 @@
         "created_utc": "2026-12-18T00:00:00Z",
         "legacy_digest": "sha256:f82d190068be05a3aea61e5644d1491776e733b9b48305cf20ba3a6dc9bd4fdf",
         "canonical_digest": null,
-        "content_match": false,
+        "content_match": true,
         "digest_recipe": "sha256 over sorted '<relpath>\\0<file-sha256>\\n', excluding RELEASE_POINTER.json",
         "read_only_after": "2026-12-18",
         "note": "未迁移：路径仍被 tests/scripts 引用（spec §2.3 M5），M2 切换后再指向 canonical"

@@ -153,7 +153,7 @@ def main() -> int:
     if not args.skip_provenance and not args.dry_run:
         prov = build_ensembl_provenance()
         prov_file = Path("/tmp/ensembl_provenance.json")
-        prov_file.write_text(json.dumps(prov, ensure_ascii=False, indent=2))
+        prov_file.write_text(json.dumps(prov, ensure_ascii=False, indent=2), newline="\n")
         print(f"\n[1/3] 写 provenance record: {PROVENANCE_REF}")
         rc = subprocess.run(
             [
@@ -180,7 +180,7 @@ def main() -> int:
         rejected = 0
         for i, evt in enumerate(ensembl_events, 1):
             evt_file = Path(f"/tmp/ensembl_evt_{i:03d}.json")
-            evt_file.write_text(json.dumps(evt, ensure_ascii=False, indent=2))
+            evt_file.write_text(json.dumps(evt, ensure_ascii=False, indent=2), newline="\n")
             rc = subprocess.run(
                 [
                     sys.executable,

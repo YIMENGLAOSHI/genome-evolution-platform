@@ -250,13 +250,13 @@ def main() -> int:
     prot_path = out / "p53_family_proteins.jsonl"
     prov_path = out / "provenance.jsonl"
 
-    with tax_path.open("w", encoding="utf-8") as f:
+    with tax_path.open("w", encoding="utf-8", newline="\n") as f:
         for r in tax_records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    with prot_path.open("w", encoding="utf-8") as f:
+    with prot_path.open("w", encoding="utf-8", newline="\n") as f:
         for r in protein_records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    with prov_path.open("w", encoding="utf-8") as f:
+    with prov_path.open("w", encoding="utf-8", newline="\n") as f:
         for r in provenance:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
@@ -278,7 +278,7 @@ def main() -> int:
         },
     }
     (out / "harvest_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     print(f"\nWrote to: {out}")

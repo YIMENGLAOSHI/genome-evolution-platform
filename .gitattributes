@@ -1,0 +1,20 @@
+# 本仓以 SHA256SUMS.txt / FILE_MANIFEST.json / results/**/release.json 指纹
+# 对外声明「字节级可复现」。因此这里彻底关闭 Git 的换行符转换：
+#   · Git for Windows 默认 core.autocrlf=true，会让协作者一检出就把文本变 CRLF、
+#     从而改坏全部哈希（本机实测 6 个测试因此假失败）；
+#   · 反过来若强制 eol=lf 规范化，又会把仓内**已按 CRLF 入库的历史结果**
+#     （实测 13 个文件 blob 就是 CRLF，含 results/phase4…/trackability.csv、
+#     catalogs/data_sources.csv）改写成新字节 —— 那是篡改已发布产物，不可接受。
+# 结论：blob 与工作副本必须逐字节相同，任何人任何平台检出都不改内容。
+# 新生成的产物由脚本自己保证 LF（见 build_results_release.py / make_file_manifest.py
+# 的 newline="\n"），而不是靠 Git 事后改写。
+* -text
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.gz binary
+*.zip binary
+*.sqlite binary
+*.db binary
+*.parquet binary

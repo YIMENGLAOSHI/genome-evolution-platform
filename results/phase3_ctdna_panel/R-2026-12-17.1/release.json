@@ -219,7 +219,7 @@
       "gate_id": "G2_tests",
       "passed": true,
       "command": "python -m pytest -q --strict-markers",
-      "output_sha256": "afd1f43354f716751ce07b204d94d212892f10e2ad7dd0e8a2972bccd505c90e"
+      "output_sha256": "75b93b271808776e8f565fcc4beabdf630bc8571d77a4911d6edf4b5b8d868c5"
     },
     {
       "gate_id": "G6_interface",

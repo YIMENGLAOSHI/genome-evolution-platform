@@ -66,3 +66,9 @@ jobs:
 
       - name: G7 数据与许可门（license × access_class × use_scope，default deny）
         run: python scripts/data_policy_gate.py --strict --json | tee /tmp/g7.json
+
+      # G8：根清单一致性。历史上没有任何步骤校验 FILE_MANIFEST.json / SHA256SUMS.txt，
+      # 于是它一边把 .git/ 内部对象写进"字节级可复现"清单（624 条中 170 条），
+      # 一边静默漂移（143 条指向不存在的文件、51 条哈希不匹配）而 CI 全绿。
+      - name: G8 清单门（FILE_MANIFEST.json / SHA256SUMS.txt 与磁盘一致）
+        run: python scripts/make_file_manifest.py --check

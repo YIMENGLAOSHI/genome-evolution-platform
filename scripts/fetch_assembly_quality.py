@@ -222,6 +222,7 @@ def main() -> int:
             )
             + "\n",
             encoding="utf-8",
+            newline="\n",
         )
         sha256s[str(tid)] = sha256_bytes(raw_path.read_bytes())
 
@@ -296,7 +297,7 @@ def main() -> int:
         },
     }
     (out / "assembly_quality_summary.json").write_text(
-        json.dumps(summary_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(summary_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     manifest = {
@@ -312,7 +313,7 @@ def main() -> int:
         },
     }
     (out / "harvest_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     print("\n=== Phase 2c 输出摘要 ===")
