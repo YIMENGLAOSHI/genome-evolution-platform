@@ -4,7 +4,8 @@
 核心改动（2026-12-20）：
   · 82 个 gene 各有两条 event（OMA trackability + Ensembl homologues），按 gene symbol 聚合
   · 聚合 independence_group：≥2 时 status 从 candidate 升为 supported
-  · statement 合并两组数据：OMA 提供 n_species/n_ortholog_records，Ensembl 提供 ortho_count/species_count
+  · statement 合并两组数据：OMA 提供 n_species/n_ortholog_records，
+    Ensembl 提供 ortho_count/species_count
   · projection 输出 82 行（每个 gene 一行），不再逐 event 逐 evidence 输出
 
 不造假、不填空值：
@@ -19,8 +20,8 @@ import argparse
 import csv
 import json
 import sys
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENTS_JSONL = ROOT / "data" / "registry" / "events.jsonl"
@@ -84,19 +85,19 @@ def _aggregate_events() -> dict[str, list[dict]]:
     return dict(by_gene)
 
 
-def _build_row(gene: str, events: list[dict], prior: dict | None, ensembl_data: dict | None) -> dict | None:
+def _build_row(
+    gene: str, events: list[dict], prior: dict | None, ensembl_data: dict | None
+) -> dict | None:
     """为一个 gene 构建合并后的 projection row。"""
     # 收集所有 independence_group
     all_groups: set[str] = set()
     all_evidences: list[dict] = []
     oma_event: dict | None = None
-    ensembl_event: dict | None = None
 
     for evt in events:
         eid = evt.get("event_id", "")
-        if _is_ensembl_event(eid):
-            ensembl_event = evt
-        else:
+        if not _is_ensembl_event(eid):
+            # 只有 OMA 侧事件留作本行主证据；Ensembl 事件仅贡献 evidence / independence_group
             oma_event = evt
         for ev in evt.get("evidence", []):
             all_groups.add(ev.get("independence_group", "unknown"))
@@ -131,7 +132,10 @@ def _build_row(gene: str, events: list[dict], prior: dict | None, ensembl_data: 
     # Ensembl 数据补充
     ensembl_part = ""
     if ensembl_data:
-        ensembl_part = f"；Ensembl Compara 同源={ensembl_data['ortho_count']}、覆盖物种={ensembl_data['species_count']}"
+        ensembl_part = (
+            f"；Ensembl Compara 同源={ensembl_data['ortho_count']}"
+            f"、覆盖物种={ensembl_data['species_count']}"
+        )
 
     # independence_group 汇总
     groups_str = "+".join(sorted(all_groups))
@@ -179,7 +183,7 @@ def iterate_projections() -> list[dict]:
     skipped_no_events = 0
     stats_groups = defaultdict(int)
 
-    for gene in prior_idx.keys():  # 只处理 prior_bundle 里有的 gene（TEST01 会被自动跳过）
+    for gene in prior_idx:  # 只处理 prior_bundle 里有的 gene（TEST01 会被自动跳过）
         events = events_by_gene.get(gene, [])
         if not events:
             skipped_no_events += 1
@@ -226,7 +230,9 @@ def write_csv(rows: list[dict]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="events + prior_bundle + ensembl → evidence_projection.csv")
+    parser = argparse.ArgumentParser(
+        description="events + prior_bundle + ensembl → evidence_projection.csv"
+    )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 

@@ -433,7 +433,9 @@ def main() -> int:
     print(f"[OMA] {len(raw_list)} entries, HTTP {status}, response_sha256={response_sha256[:16]}")
 
     # 1) 原始透传 + provenance
-    (out / "oma_orthologs_raw.json").write_text(body.decode("utf-8"), encoding="utf-8")
+    (out / "oma_orthologs_raw.json").write_text(
+        body.decode("utf-8"), encoding="utf-8", newline="\n"
+    )
 
     # 2) 契约层归一化
     normalized = []
@@ -445,6 +447,7 @@ def main() -> int:
     norm_path.write_text(
         "\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in normalized) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print(f"[normalize] {len(normalized)} records → {norm_path}")
 
@@ -468,16 +471,16 @@ def main() -> int:
     assessment = make_assessment(normalized, target_tids)
 
     (out / "presence_absence_matrix.json").write_text(
-        json.dumps(pa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(pa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     (out / "distance_from_human.json").write_text(
-        json.dumps(dist, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(dist, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     (out / "orthology_confidence_distribution.json").write_text(
-        json.dumps(conf, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(conf, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     (out / "assessment_quality_bias.json").write_text(
-        json.dumps(assessment, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(assessment, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     # 4) manifest + provenance
@@ -515,7 +518,7 @@ def main() -> int:
         },
     }
     (out / "harvest_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     print("\n=== Phase 2a 输出 ===")

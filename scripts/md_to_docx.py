@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """将 docs/paper_methodological_audit.md 转成可投稿 docx（A4、中文字体、图表编号、参考文献）。"""
+
 from __future__ import annotations
 
 import re
@@ -89,14 +90,14 @@ def add_table(doc: Document, header: list, rows: list[list]):
 
 def parse_table(lines: list[str]) -> tuple[list, list[list]] | None:
     """从 markdown table 行解析 (header, rows)。自动补列。"""
-    data_lines = [l.strip() for l in lines if "---" not in l]
+    data_lines = [ln.strip() for ln in lines if "---" not in ln]
     if len(data_lines) < 2:
         return None
     header = [c.strip() for c in data_lines[0].strip("|").split("|")]
     rows = []
     max_cols = len(header)
-    for l in data_lines[1:]:
-        cells = [c.strip() for c in l.strip("|").split("|")]
+    for ln in data_lines[1:]:
+        cells = [c.strip() for c in ln.strip("|").split("|")]
         # 补列
         while len(cells) < max_cols:
             cells.append("")
@@ -117,8 +118,8 @@ def main():
 
     # 跳过 YAML front matter
     if lines[0].strip() == "---":
-        for i, l in enumerate(lines[1:], 1):
-            if l.strip() == "---":
+        for i, ln in enumerate(lines[1:], 1):
+            if ln.strip() == "---":
                 lines = lines[i + 1 :]
                 break
 
@@ -130,13 +131,12 @@ def main():
             table_lines.append(line)
             state = "table"
             continue
-        elif state == "table":
-            if table_lines:
-                result = parse_table(table_lines)
-                if result:
-                    add_table(doc, result[0], result[1])
-                table_lines = []
-                state = "normal"
+        elif state == "table" and table_lines:
+            result = parse_table(table_lines)
+            if result:
+                add_table(doc, result[0], result[1])
+            table_lines = []
+            state = "normal"
 
         if not line.strip():
             continue

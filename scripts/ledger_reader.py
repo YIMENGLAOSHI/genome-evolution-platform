@@ -24,6 +24,7 @@ import argparse
 import hashlib
 import json
 import sys
+from pathlib import Path
 
 
 def _is_test(r: dict) -> bool:
@@ -33,7 +34,7 @@ def _is_test(r: dict) -> bool:
 
 def _flag(r: dict) -> str:
     return " [TEST]" if _is_test(r) else ""
-from pathlib import Path
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 LEDGER_DIR = REPO_ROOT / "data" / "registry"

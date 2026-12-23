@@ -25,6 +25,7 @@ def write_jsonl(path, rows):
     path.write_text(
         "".join(json.dumps(x, ensure_ascii=False, sort_keys=True) + "\n" for x in rows),
         encoding="utf-8",
+        newline="\n",
     )
 
 
@@ -116,7 +117,7 @@ def main():
             inserted[coll] += int(store.append(coll, r))
     counts = {coll: len(store.read(coll)) for coll in inserted}
     summary = {
-        "db_path": str(DB.relative_to(ROOT)),
+        "db_path": DB.relative_to(ROOT).as_posix(),
         "inserted_this_run": inserted,
         "collection_records": counts,
         "total_records": sum(counts.values()),
@@ -125,7 +126,7 @@ def main():
         "idempotent; inserted_this_run may be zero on a repeat run.",
     }
     (OUT / "import_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     print(json.dumps(summary, ensure_ascii=False))
 

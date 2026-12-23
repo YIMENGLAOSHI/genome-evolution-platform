@@ -91,7 +91,6 @@ def violation(code: str, collection: str, record_id: str | None, detail: str) ->
     return {"code": code, "collection": collection, "record_id": record_id, "detail": detail}
 
 
-
 def is_test_record(record: dict) -> bool:
     """测试记录判定：event_id / record_id 含 'TEST'（大小写）。
     测试记录写入了生产账本（append-only 不可删），在计数、门限、统计里一律排除，
@@ -382,15 +381,22 @@ def run_gate(ledger_dir: Path, root: Path | None = None, check_nv: bool = True) 
         codes[problem["code"]] = codes.get(problem["code"], 0) + 1
     status = "fail" if problems else ("skip" if total == 0 else "pass")
     try:
-        shown = str(ledger_dir.resolve().relative_to(REPO_ROOT))
+        # 必须 as_posix()：这个字段被 ledger_gate.fingerprint() 连同整个载荷一起
+        # 哈希写进 results/**/release.json 的 gates[]，`str()` 在 Windows 上给出
+        # `data\registry`、Linux 给出 `data/registry`，指纹因此被平台钉死——
+        # 实测后果：CI(run #66) 的 G1b 对全部六个 phase 报 DRIFT。
+        shown = ledger_dir.resolve().relative_to(REPO_ROOT).as_posix()
     except ValueError:
-        shown = str(ledger_dir)
+        shown = ledger_dir.as_posix()
     return {
         "gate_id": "G4_ledger",
         "ledger_dir": shown,
         "status": status,
         "passed": status != "fail",
-        "collections": {name: sum(1 for r in records if not is_test_record(r)) for name, records in parsed.items()},
+        "collections": {
+            name: sum(1 for r in records if not is_test_record(r))
+            for name, records in parsed.items()
+        },
         "records": total,
         "codes": codes,
         "violations": problems,

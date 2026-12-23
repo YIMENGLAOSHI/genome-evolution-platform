@@ -1,4 +1,4 @@
-.PHONY: test schemas lint results results-check panel panel-check validate catalog check demo compile manifest clean
+.PHONY: test schemas lint results results-check panel panel-check validate catalog check demo compile manifest manifest-check clean
 
 test:
 	PYTHONPATH=src python -m pytest -q
@@ -38,7 +38,7 @@ policy-gate:
 	python scripts/data_policy_gate.py --strict
 
 # 兼容旧名：validate = 完整验收链（G1 + G4 + 文档单源 + lint/format + 测试 + 清单 + release 复算）
-validate: schema-gate ledger-gate policy-gate recompute-gate interface-gate docs-check lint format-check test schemas results-check release-verify
+validate: schema-gate ledger-gate policy-gate recompute-gate interface-gate docs-check lint format-check test schemas results-check release-verify manifest-check
 
 release-verify:
 	@for f in results/phase*/release.json; do \
@@ -74,6 +74,9 @@ compile:
 
 manifest:
 	python scripts/make_file_manifest.py
+
+manifest-check:
+	python scripts/make_file_manifest.py --check
 
 clean:
 	find . -type d -name __pycache__ -prune -exec rm -rf {} +

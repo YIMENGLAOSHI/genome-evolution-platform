@@ -174,7 +174,9 @@ def main() -> int:
                     "orthologs": compact,
                 }
                 compact_path.write_text(
-                    json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8"
+                    json.dumps(payload, ensure_ascii=False, indent=1),
+                    encoding="utf-8",
+                    newline="\n",
                 )
                 time.sleep(args.sleep)
         if not compact:
@@ -197,7 +199,9 @@ def main() -> int:
             if str(res["reason"]).startswith("network"):
                 network_ok = False
 
-    map_path.write_text(json.dumps(uni, ensure_ascii=False, indent=1), encoding="utf-8")
+    map_path.write_text(
+        json.dumps(uni, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
+    )
 
     with (OUT / "trackability.csv").open("w", encoding="utf-8", newline="") as fh:
         fields = [
@@ -234,6 +238,7 @@ def main() -> int:
             {"model_species": list(MODEL_SPECIES), "matrix": presence}, ensure_ascii=False, indent=1
         ),
         encoding="utf-8",
+        newline="\n",
     )
 
     sha = {
@@ -261,7 +266,7 @@ def main() -> int:
         ),
     }
     (OUT / "harvest_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
     )
     print(f"panel={len(panel)} fetched={len(rows)} failed={len(failed)} network={network_ok}")
     return 0 if rows else 1

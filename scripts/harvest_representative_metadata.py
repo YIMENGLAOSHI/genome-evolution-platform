@@ -122,6 +122,7 @@ def main():
         )
         + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print(f"Wrote metadata manifest: {mpath}; taxa={len(manifest)}")
     return 0 if all(x.get("status") not in {"failed"} for x in manifest) else 1

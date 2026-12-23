@@ -407,7 +407,7 @@ def digest_rows(rows: list[tuple[str, str]]) -> str:
 
 def inventory(phase_dir: pathlib.Path) -> list[dict]:
     files = []
-    for p in sorted(phase_dir.rglob("*")):
+    for p in sorted(phase_dir.rglob("*"), key=lambda q: q.relative_to(phase_dir).as_posix()):
         if not p.is_file():
             continue
         rel = p.relative_to(phase_dir).as_posix()
@@ -552,7 +552,12 @@ def gates_block() -> list[dict]:
     collect = _run([sys.executable, "-m", "pytest", "--collect-only", "-q", "--strict-markers"])
     if collect.returncode != 0:
         raise SystemExit(f"G2 收集失败：\n{collect.stdout[-2000:]}")
-    node_ids = sorted(line.strip() for line in collect.stdout.splitlines() if "::" in line)
+    # 归一分隔符：pytest 目前用 posix 输出 node id（实测 Windows 也如此），但这是
+    # 它的呈现细节而非契约。若哪天出现带 os.sep 的 id（例如参数化里传路径），G2 指纹
+    # 就会被平台钉死——CI run #66 的 G4 正是这样把六个 phase 全拖红的（见 ledger_gate）。
+    node_ids = sorted(
+        line.strip().replace("\\", "/") for line in collect.stdout.splitlines() if "::" in line
+    )
     baseline = int((ROOT / "tests/BASELINE_COUNT").read_text(encoding="utf-8").strip())
     if len(node_ids) < baseline:
         raise SystemExit(f"G2 收集数 {len(node_ids)} < 基线 {baseline}")
@@ -731,7 +736,9 @@ def build(write: bool = False) -> tuple[dict, dict, dict, dict]:
         manifests[name] = manifest
         if write:
             # 先落盘 manifest，再算目录摘要：否则 dir_digest 读到旧 manifest，单次生成即漂移。
-            (release_root(name) / MANIFEST_NAME).write_text(dump(manifest), encoding="utf-8")
+            (release_root(name) / MANIFEST_NAME).write_text(
+                dump(manifest), encoding="utf-8", newline="\n"
+            )
 
         entries = legacy_by_phase.get(name, [])
         compat = {
@@ -842,7 +849,7 @@ def build(write: bool = False) -> tuple[dict, dict, dict, dict]:
 
 def checksums_text(phase_dir: pathlib.Path) -> str:
     rows = []
-    for p in sorted(phase_dir.rglob("*")):
+    for p in sorted(phase_dir.rglob("*"), key=lambda q: q.relative_to(phase_dir).as_posix()):
         if not p.is_file():
             continue
         rel = p.relative_to(phase_dir).as_posix()
@@ -861,7 +868,7 @@ def emit(target: pathlib.Path, text: str, check: bool, drift: list[str]) -> None
         if not target.exists() or target.read_text(encoding="utf-8") != text:
             drift.append(str(target.relative_to(ROOT)))
     else:
-        target.write_text(text, encoding="utf-8")
+        target.write_text(text, encoding="utf-8", newline="\n")
 
 
 def main() -> int:

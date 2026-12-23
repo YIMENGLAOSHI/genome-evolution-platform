@@ -190,7 +190,7 @@ def append(
     record["prev_sha256"] = existing[-1]["chain_sha256"] if existing else ""
     record["chain_sha256"] = chain_digest(record)
     ledger_dir.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
+    with path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(canonical_json(record) + "\n")
     write_index(ledger_dir / INDEX_NAME, collection, record)
     return "appended"

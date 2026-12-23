@@ -374,7 +374,9 @@ def main() -> int:
         raw_sha256[label] = sha
         print(f"  orthologs: {len(orths)}, HTTP {status}, sha256={sha[:16]}")
 
-        (out / f"oma_orthologs_{acc}.json").write_text(body.decode("utf-8"), encoding="utf-8")
+        (out / f"oma_orthologs_{acc}.json").write_text(
+            body.decode("utf-8"), encoding="utf-8", newline="\n"
+        )
 
         # 归一化
         norm = [normalize_ortholog(r, label, acc, sha, url, status, retrieved_at) for r in orths]
@@ -384,7 +386,9 @@ def main() -> int:
         # SELF protein
         prot, pbody, purl, pstatus = fetch_oma_protein(acc)
         self_proteins[label] = prot
-        (out / f"oma_protein_{acc}.json").write_text(pbody.decode("utf-8"), encoding="utf-8")
+        (out / f"oma_protein_{acc}.json").write_text(
+            pbody.decode("utf-8"), encoding="utf-8", newline="\n"
+        )
         print(
             f"  self protein: canonicalid={prot.get('canonicalid')} grp={prot.get('oma_group')} "
             f"hog={prot.get('oma_hog_id')}"
@@ -395,19 +399,20 @@ def main() -> int:
     norm_path.write_text(
         "\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in all_norm) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print(f"\n[normalize] 三锚点合并 {len(all_norm)} 条记录 → {norm_path}")
 
     # --- 多锚点 presence-absence ---
     pa = build_multi_anchor_presence_absence(all_norm, anchor_labels, self_proteins, target_tids)
     (out / "presence_absence_matrix.json").write_text(
-        json.dumps(pa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(pa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     # --- ortholog group 一致性 ---
     consistency = build_group_consistency(self_proteins, orthologs_by_label)
     (out / "ortholog_group_consistency.json").write_text(
-        json.dumps(consistency, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(consistency, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     # --- rel_type 完整分布（含 m:1 / m:n） ---
@@ -433,7 +438,9 @@ def main() -> int:
         "m:n→complex。Phase 2a 未出现 m:1/m:n。",
     }
     (out / "rel_type_complete_distribution.json").write_text(
-        json.dumps(rel_dist_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(rel_dist_doc, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
     # --- manifest ---
@@ -466,7 +473,7 @@ def main() -> int:
         },
     }
     (out / "harvest_manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     # --- 打印摘要 ---

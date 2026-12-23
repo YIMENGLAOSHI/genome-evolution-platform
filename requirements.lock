@@ -1,6 +1,7 @@
 # genome-evolution-platform — CI 锁定环境（2026-12-18 实测）
 #
-# 在本机实测装成功并跑过 `make check`（ruff + pytest 56 passed + 31 schema 文件校验）。
+# 2026-12-22 复核：本锁文件装好后 `pytest tests -q` = 144 passed（旧注释写 "56 passed" 已过期）。
+#   G1/G4/G5/G6/G7 五道门均 exit=0；G8 清单门（make manifest-check）为本次新增。
 # 来源：python3 -m venv + pip install pytest jsonschema ruff（Python 3.13.5）。
 # 仅用于测试/校验/静态检查；平台运行时本身零第三方依赖。
 #
