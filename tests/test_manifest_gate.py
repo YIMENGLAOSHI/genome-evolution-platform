@@ -33,6 +33,28 @@ def test_repo_manifest_is_consistent():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
+def test_manifest_order_is_posix_case_sensitive():
+    """清单顺序必须是 posix 相对路径的严格字典序。
+
+    CI run #67 的教训：旧实现 `sorted(ROOT.rglob("*"))` 排的是 Path 对象，而
+    Windows 的 PurePath 比较走 normcase（大小写不敏感），Linux 大小写敏感。
+    实测本仓 463 条里两种顺序有 **334 个位置不同**，于是 Windows 生成的清单在
+    Linux 上逐条哈希全对（缺失 0、不匹配 0）却整体字节不同 → --check 报漂移。
+    这条断言在 Windows 上也能抓住它，因为它检查的是"顺序等于严格字典序"这个
+    跨机不变的性质，而不是"和本机生成的顺序一致"。
+    """
+    man = json.loads((ROOT / "FILE_MANIFEST.json").read_text(encoding="utf-8"))
+    paths = [f["path"] for f in man["files"]]
+    assert paths, "清单为空"
+    assert all("\\" not in p for p in paths), "清单路径含反斜杠"
+    assert paths == sorted(paths), (
+        "清单未按 posix 严格字典序排列（Windows 大小写不敏感序会在此暴露）："
+        + str([p for p, q in zip(paths, sorted(paths), strict=True) if p != q][:4])
+    )
+    # 顺带锁住"条目唯一"，重复条目会让顺序断言失去意义
+    assert len(set(paths)) == len(paths), "清单存在重复路径"
+
+
 def test_excludes_vcs_and_detects_drift(tmp_path):
     d = tmp_path / "proj"
     (d / "scripts").mkdir(parents=True)

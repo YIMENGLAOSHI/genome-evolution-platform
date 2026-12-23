@@ -407,7 +407,7 @@ def digest_rows(rows: list[tuple[str, str]]) -> str:
 
 def inventory(phase_dir: pathlib.Path) -> list[dict]:
     files = []
-    for p in sorted(phase_dir.rglob("*")):
+    for p in sorted(phase_dir.rglob("*"), key=lambda q: q.relative_to(phase_dir).as_posix()):
         if not p.is_file():
             continue
         rel = p.relative_to(phase_dir).as_posix()
@@ -849,7 +849,7 @@ def build(write: bool = False) -> tuple[dict, dict, dict, dict]:
 
 def checksums_text(phase_dir: pathlib.Path) -> str:
     rows = []
-    for p in sorted(phase_dir.rglob("*")):
+    for p in sorted(phase_dir.rglob("*"), key=lambda q: q.relative_to(phase_dir).as_posix()):
         if not p.is_file():
             continue
         rel = p.relative_to(phase_dir).as_posix()

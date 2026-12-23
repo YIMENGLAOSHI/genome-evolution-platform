@@ -18,6 +18,31 @@
       "sha256": "7300f01ae7eee7a77e0d3e3ce5954999864a993dd6c7d42a84192ce8e27ecc02"
     },
     {
+      "path": "LICENSE",
+      "size_bytes": 1075,
+      "sha256": "4f26ef6ee8ed17a5bc1c5e1713d8ba2e7b7f9196c94eb9c386434ef6a30d9c4c"
+    },
+    {
+      "path": "M1_DEVIATIONS.md",
+      "size_bytes": 13098,
+      "sha256": "3d0cc3ff16fb72389b2431fb60ba45f576bee49119d8592d0b83d8a8fbb1e6e7"
+    },
+    {
+      "path": "Makefile",
+      "size_bytes": 2478,
+      "sha256": "a34fd2e4f11f90651cbffa8796259bd645cd017fcc697737f347988e6568f6e2"
+    },
+    {
+      "path": "NOTICE.md",
+      "size_bytes": 530,
+      "sha256": "e99edcb332faa40b539da7168b4bb94b7ce4087ab8ef4ac706e8cebcbb4d4a2e"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 8121,
+      "sha256": "52b9fe33c8046d7c43694bcf5e7d28665675ee93b9a3cb2d9b3e1919da110a54"
+    },
+    {
       "path": "archives/2026-12-17_upload_full_delivery.zip",
       "size_bytes": 8822220,
       "sha256": "83ede1b3ecf98b35a8f3ab4fe1e4adb21e0febfb11fbb3b53e51bf7c3c673599"
@@ -46,6 +71,11 @@
       "path": "archives/genome-evolution-platform_0.2.1_2026-12-17.zip.sha256",
       "size_bytes": 113,
       "sha256": "9503a29e119b1bee2f7ad7e2261f97f6f4c2fcd5683706ea0ceca2c69ba31cd5"
+    },
+    {
+      "path": "archives/legacy_exports_2026-12-17/README_历史交付版本说明.md",
+      "size_bytes": 980,
+      "sha256": "0131e1f04925e3d0b9a68ab83f11e6afe0d6f341295d42de7b882ff5f0e60237"
     },
     {
       "path": "archives/legacy_exports_2026-12-17/ctDNA_GitHub工程目录_2026-12-17.csv",
@@ -78,24 +108,19 @@
       "sha256": "78cec4b17fb6903dc294e212ea1f2de8a92c5eb26e79b4326849f55e5c8e1050"
     },
     {
-      "path": "archives/legacy_exports_2026-12-17/README_历史交付版本说明.md",
-      "size_bytes": 980,
-      "sha256": "0131e1f04925e3d0b9a68ab83f11e6afe0d6f341295d42de7b882ff5f0e60237"
-    },
-    {
       "path": "archives/legacy_exports_2026-12-17/跨物种基因演化_ctDNA综合科研平台_上一版整合快照_2026-12-17.zip",
       "size_bytes": 3596788,
       "sha256": "1001c42e74b553528e8783f44e287869778d5ab3daaaf4cb5eb1de3678196a05"
     },
     {
-      "path": "catalogs/data_sources.csv",
-      "size_bytes": 4687,
-      "sha256": "97adbfcfbf6597bb1f289c2437ee6e31d4ae583dc2df7f4d8d03ac3f5569f724"
-    },
-    {
       "path": "catalogs/README.md",
       "size_bytes": 801,
       "sha256": "449621d584b97ce8244a9237fff8ab6b8713a46f9dda4fcf802cd4e9aa76af45"
+    },
+    {
+      "path": "catalogs/data_sources.csv",
+      "size_bytes": 4687,
+      "sha256": "97adbfcfbf6597bb1f289c2437ee6e31d4ae583dc2df7f4d8d03ac3f5569f724"
     },
     {
       "path": "catalogs/software.csv",
@@ -158,6 +183,16 @@
       "sha256": "89bc071b8afd15f909f036a98c446a9071292d382c7c84edabfa250120c269bc"
     },
     {
+      "path": "data/README.md",
+      "size_bytes": 1656,
+      "sha256": "dd733439a2c45eb1dba1e4fafee6cca68d0c0b7ea21c38dd4d83660e05a4868d"
+    },
+    {
+      "path": "data/live_harvest_2026-12-17/README.md",
+      "size_bytes": 3433,
+      "sha256": "0b3827941fce3043068634ff7f2c6c25545afaaca5828675dca2440ed1d46892"
+    },
+    {
       "path": "data/live_harvest_2026-12-17/file_manifest.json",
       "size_bytes": 1570,
       "sha256": "4c51032b601e103a3fda2974358a40b40492c56d81d270d5db8f6716ed201ebf"
@@ -198,11 +233,6 @@
       "sha256": "66191d3b83d82c3111bcc766171d9471b440fff811d558aea3fb82e0ba89aaac"
     },
     {
-      "path": "data/live_harvest_2026-12-17/README.md",
-      "size_bytes": 3433,
-      "sha256": "0b3827941fce3043068634ff7f2c6c25545afaaca5828675dca2440ed1d46892"
-    },
-    {
       "path": "data/live_harvest_2026-12-17/uniprotkb/ecoli_reviewed_metadata_20.tsv",
       "size_bytes": 2003,
       "sha256": "dae104a0c6fdc435e08ac190471ba4afc079c6e6cf51873ba7b8e4aee0f8ce63"
@@ -233,9 +263,9 @@
       "sha256": "c109c212fdaba031fecf9b1f56c493feb62c3894ed0e76aa69cf660735c78ba3"
     },
     {
-      "path": "data/README.md",
-      "size_bytes": 1656,
-      "sha256": "dd733439a2c45eb1dba1e4fafee6cca68d0c0b7ea21c38dd4d83660e05a4868d"
+      "path": "data/registry/README.md",
+      "size_bytes": 1177,
+      "sha256": "7187f3b6fc6f39606d6024e7cfcdec0d993c736a79a817f074d8f27e4602f81d"
     },
     {
       "path": "data/registry/ensembl_fetch_results.csv",
@@ -256,11 +286,6 @@
       "path": "data/registry/provenance.jsonl",
       "size_bytes": 2968,
       "sha256": "c6c807e65b61ffcbf3d4f8cd588beea318503195b0cb7e8eeb8363a12ddbec6d"
-    },
-    {
-      "path": "data/registry/README.md",
-      "size_bytes": 1177,
-      "sha256": "7187f3b6fc6f39606d6024e7cfcdec0d993c736a79a817f074d8f27e4602f81d"
     },
     {
       "path": "data/registry_seed/live_harvest.sqlite",
@@ -393,6 +418,26 @@
       "sha256": "261aa28358cf0bef5c9b8b0dcfb69f72478e84009b33e2bb32dcbae2da44add7"
     },
     {
+      "path": "docs/INITIATION_2026-12-17.md",
+      "size_bytes": 25530,
+      "sha256": "f5fa10f1108fd056bc57714e06d3ea2bfd9f6f70cce3e6a26d5e2029a6a781a9"
+    },
+    {
+      "path": "docs/M1_SPEC_contract_freeze.md",
+      "size_bytes": 50626,
+      "sha256": "2722a21f72840da8d94a826aed6ea87fe210de1c1bffeef64dbd5679453ef4e2"
+    },
+    {
+      "path": "docs/MODULE_MAP.txt",
+      "size_bytes": 10080,
+      "sha256": "837d2c42d7fb5f35d7e6e8b6a4a9450e8c78cc4013430db6ab1f528a51e189f3"
+    },
+    {
+      "path": "docs/PROJECT_STATUS_2026-12-21.md",
+      "size_bytes": 17932,
+      "sha256": "94d396d8c29bc6d4e440f2ab5753a3b6a66db57a34fc43191da917689741e85b"
+    },
+    {
       "path": "docs/conjectures/.gitkeep",
       "size_bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -428,6 +473,26 @@
       "sha256": "2bd2b8cfbb090ca60410522583b38d1410cc70cf79653395fe7f2ef4944fa3fc"
     },
     {
+      "path": "docs/delivery_2026-12-17/FILE_INVENTORY_2026-12-17.md",
+      "size_bytes": 3356,
+      "sha256": "de3930529957d4009e4a72f9f21bec474a5255aaae661981a48d80eec41e2d0a"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/PACKAGE_FILE_MANIFEST.json",
+      "size_bytes": 37478,
+      "sha256": "f41049f9675a6d0865f60c5cdc5fa1f7ef8795cbcde11604edb6e84f206a65c3"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/PACKAGE_SHA256SUMS.txt",
+      "size_bytes": 23798,
+      "sha256": "660bd6bcf70fdae89450bbd0ea746389db6f840f7ecb9990d69e00982e3badee"
+    },
+    {
+      "path": "docs/delivery_2026-12-17/README_中文总说明.md",
+      "size_bytes": 6385,
+      "sha256": "9eba34811e3985d51ffbf67cdf1b27279981732ffae2452c3612db2458b19bd8"
+    },
+    {
       "path": "docs/delivery_2026-12-17/conversation_archive/2026-12-17_本对话逐轮归档_用户原文与助手工作记录.md",
       "size_bytes": 8052,
       "sha256": "95a2b1b60e36a6563f358b9a520b5aa0bdf515c8c2b4c8c9792a17cd547b4f2d"
@@ -458,11 +523,6 @@
       "sha256": "fb118d0b44bbb82e6d1532aeff0ba6865f306a35d3da0e08c05c1be43a08504a"
     },
     {
-      "path": "docs/delivery_2026-12-17/FILE_INVENTORY_2026-12-17.md",
-      "size_bytes": 3356,
-      "sha256": "de3930529957d4009e4a72f9f21bec474a5255aaae661981a48d80eec41e2d0a"
-    },
-    {
       "path": "docs/delivery_2026-12-17/links/GitHub与软件工程目录_16项.csv",
       "size_bytes": 2049,
       "sha256": "d66896a724fc7f951f6ce2e5779776a191ef928d18dc41b60f75a4445d9c2fab"
@@ -488,21 +548,6 @@
       "sha256": "c108cd87ee6c8ad084b5dd9516fab1442d1c435be2febe8659579540b3cb841c"
     },
     {
-      "path": "docs/delivery_2026-12-17/PACKAGE_FILE_MANIFEST.json",
-      "size_bytes": 37478,
-      "sha256": "f41049f9675a6d0865f60c5cdc5fa1f7ef8795cbcde11604edb6e84f206a65c3"
-    },
-    {
-      "path": "docs/delivery_2026-12-17/PACKAGE_SHA256SUMS.txt",
-      "size_bytes": 23798,
-      "sha256": "660bd6bcf70fdae89450bbd0ea746389db6f840f7ecb9990d69e00982e3badee"
-    },
-    {
-      "path": "docs/delivery_2026-12-17/README_中文总说明.md",
-      "size_bytes": 6385,
-      "sha256": "9eba34811e3985d51ffbf67cdf1b27279981732ffae2452c3612db2458b19bd8"
-    },
-    {
       "path": "docs/delivery_2026-12-17/跨物种基因演化与ctDNA综合科研平台_全量研究报告_2026-12-17.docx",
       "size_bytes": 57478,
       "sha256": "8ac27ed37ff1c8e638844876beb446ac879458e3bfad3f5e69f20f6f53eba4cf"
@@ -513,21 +558,6 @@
       "sha256": "5c501ae92892dfddbc8ec5ade6be95a439b42d324adcea3a640c9b07f824321c"
     },
     {
-      "path": "docs/INITIATION_2026-12-17.md",
-      "size_bytes": 25530,
-      "sha256": "f5fa10f1108fd056bc57714e06d3ea2bfd9f6f70cce3e6a26d5e2029a6a781a9"
-    },
-    {
-      "path": "docs/M1_SPEC_contract_freeze.md",
-      "size_bytes": 50626,
-      "sha256": "2722a21f72840da8d94a826aed6ea87fe210de1c1bffeef64dbd5679453ef4e2"
-    },
-    {
-      "path": "docs/MODULE_MAP.txt",
-      "size_bytes": 10080,
-      "sha256": "837d2c42d7fb5f35d7e6e8b6a4a9450e8c78cc4013430db6ab1f528a51e189f3"
-    },
-    {
       "path": "docs/paper_methodological_audit.md",
       "size_bytes": 38887,
       "sha256": "5df5da8dceb73e0168f6cd3ba644eb7c4b386932e208cf054495d36717486802"
@@ -536,11 +566,6 @@
       "path": "docs/paper_standard.md",
       "size_bytes": 9657,
       "sha256": "cb85df2eaef743463e7fff761b5ba081f370bcdabacf555acea62496d0b48956"
-    },
-    {
-      "path": "docs/PROJECT_STATUS_2026-12-21.md",
-      "size_bytes": 17932,
-      "sha256": "94d396d8c29bc6d4e440f2ab5753a3b6a66db57a34fc43191da917689741e85b"
     },
     {
       "path": "docs/references.md",
@@ -598,14 +623,19 @@
       "sha256": "a3a8a7d4995fe741ebd46b67aa11017ffa88369245860f9a1f4fd50148411fa1"
     },
     {
+      "path": "external_tools/README.md",
+      "size_bytes": 644,
+      "sha256": "b0e3d20d9a016eaf0f97aa7754c77a7fb60bf14b08ea9d951cd6d50627b926ee"
+    },
+    {
       "path": "external_tools/clone_selected_repositories.sh",
       "size_bytes": 1190,
       "sha256": "8dc644822d81d536516976ca8e67ec11f3093061a6ad70a9fa99efe96ab6dcba"
     },
     {
-      "path": "external_tools/README.md",
-      "size_bytes": 644,
-      "sha256": "b0e3d20d9a016eaf0f97aa7754c77a7fb60bf14b08ea9d951cd6d50627b926ee"
+      "path": "integration/ctdna_modeling/README.md",
+      "size_bytes": 787,
+      "sha256": "50bfdef52380c4e1a8a2b08a6a62ced8cf909fcd41d723891ba521a2acc9f56e"
     },
     {
       "path": "integration/ctdna_modeling/ctdna_bridge.py",
@@ -623,39 +653,9 @@
       "sha256": "485def5ad2fa4551290f829257d449e8f18f123c34bf4d8b61a4d24e7ca6da75"
     },
     {
-      "path": "integration/ctdna_modeling/README.md",
-      "size_bytes": 787,
-      "sha256": "50bfdef52380c4e1a8a2b08a6a62ced8cf909fcd41d723891ba521a2acc9f56e"
-    },
-    {
-      "path": "LICENSE",
-      "size_bytes": 1075,
-      "sha256": "4f26ef6ee8ed17a5bc1c5e1713d8ba2e7b7f9196c94eb9c386434ef6a30d9c4c"
-    },
-    {
-      "path": "M1_DEVIATIONS.md",
-      "size_bytes": 13098,
-      "sha256": "3d0cc3ff16fb72389b2431fb60ba45f576bee49119d8592d0b83d8a8fbb1e6e7"
-    },
-    {
-      "path": "Makefile",
-      "size_bytes": 2478,
-      "sha256": "a34fd2e4f11f90651cbffa8796259bd645cd017fcc697737f347988e6568f6e2"
-    },
-    {
-      "path": "NOTICE.md",
-      "size_bytes": 530,
-      "sha256": "e99edcb332faa40b539da7168b4bb94b7ce4087ab8ef4ac706e8cebcbb4d4a2e"
-    },
-    {
       "path": "pyproject.toml",
       "size_bytes": 922,
       "sha256": "f5613dc517456029dd5da9833f711543aa2c73313b8eb2a42d20dd9012019937"
-    },
-    {
-      "path": "README.md",
-      "size_bytes": 8121,
-      "sha256": "52b9fe33c8046d7c43694bcf5e7d28665675ee93b9a3cb2d9b3e1919da110a54"
     },
     {
       "path": "requirements.lock",
@@ -671,6 +671,11 @@
       "path": "results/LEGACY_MAP.json",
       "size_bytes": 15440,
       "sha256": "335c576af41454be5c5879f5699c232340292605a3ae40488045abbb34c698fa"
+    },
+    {
+      "path": "results/README.md",
+      "size_bytes": 3159,
+      "sha256": "1aa68714d4f8e0a2824b4bc257bd7f187207e4c673d72c26ab930e2451a06df3"
     },
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/artifacts/harvest_manifest.json",
@@ -745,12 +750,12 @@
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 1804,
-      "sha256": "b28cdc10b102562343299256576535117ba9661db504e4befb2103f5026b056e"
+      "sha256": "88e5fb7a2315d32e7ccc241f04f278bf4f20af2fce2d8a42ac871c53144c6ec7"
     },
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/release.json",
       "size_bytes": 11525,
-      "sha256": "8b7cad089c594f2c573ca6f06a43354f9bab60a64aba0d77fb05a054b1ee7ef3"
+      "sha256": "0b870685565a1642c2533e5390b8844652b65f0263f57bdcb47df2866fde0342"
     },
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/run_manifest.json",
@@ -800,12 +805,12 @@
     {
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 985,
-      "sha256": "0e34a639503776828636f0884d5c771e541217aebeb1448e690c37c686179612"
+      "sha256": "7680198c5391c1e81d2ce7927cbfb3856317a343254f4b653e31a57594c123c4"
     },
     {
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1/release.json",
       "size_bytes": 11507,
-      "sha256": "3df1a8f69286b3ec18b9e1c4489a5fade17b0001d13a2ad3ea3fe1c6e2e6f898"
+      "sha256": "a0072228ad4f3c2f7841e469ea8d7eb2ee9bd945edbe5dc848af71275a46de87"
     },
     {
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1/run_manifest.json",
@@ -870,12 +875,12 @@
     {
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 1295,
-      "sha256": "ea08617eb66b75766f74182b61315a47bee50cbb4bb629a63edbf99a6d08fa7d"
+      "sha256": "0b9eeb26efe753d6a034f52e0c33147843c8e6459c99136bed5e2b02bd1475c8"
     },
     {
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1/release.json",
       "size_bytes": 11511,
-      "sha256": "5b84dd549da5ebe9758ee8e38e357e0f298e3e62fc483d32ef593dd6e8a45193"
+      "sha256": "a0fc716dcd6e24646394272180054003c9a491c488a2ec8acfb0faf8d5cb5590"
     },
     {
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1/run_manifest.json",
@@ -935,12 +940,12 @@
     {
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 1129,
-      "sha256": "fb15e3a3db85f5bd4f9a75de83d15e505a86cc50e6c9ed634a87058e49a80397"
+      "sha256": "354f04d0ba6d167d21b5cc5e6f1f900f9eed75cdff083ddf8b48f969f378cbeb"
     },
     {
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1/release.json",
       "size_bytes": 11814,
-      "sha256": "2e8c9b98250abb7d31e82715ce2f3aa72a9653fe8f5138552be048700a0c0c38"
+      "sha256": "1459c660a3eb6790afba7b148e72f24e3b09ffa6a4ac639b2e66904b57c4b334"
     },
     {
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1/run_manifest.json",
@@ -1085,12 +1090,12 @@
     {
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 2897,
-      "sha256": "aa745bced7bd1c9fb61236badf119b0ff9e8bb79e029de3ccdf4b51fb4ef5c47"
+      "sha256": "864bb9b2a4698e2de593487a28c48f04284b142e94295c3dc6de020e2aa37029"
     },
     {
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1/release.json",
       "size_bytes": 11821,
-      "sha256": "0c0f5f87b6d5b51b5e48f3932f0a3191b059e966ab8dc81c22203ccd0d2094fc"
+      "sha256": "d552ac005ad254f481d6333c8e29ec41216ff4659de86b2c1a4aadd62c3546e0"
     },
     {
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1/run_manifest.json",
@@ -1540,12 +1545,12 @@
     {
       "path": "results/phase4_driver_trackability/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 8939,
-      "sha256": "9e4e432c35ac6562109ced3e283e304beb6f8a3611b587d2a5e7df374ecc7074"
+      "sha256": "3f1ac5d93ce1f5697f63fded3c1d2625c54eabc51fd0c555a716b3c3c04bb5e7"
     },
     {
       "path": "results/phase4_driver_trackability/R-2026-12-17.1/release.json",
       "size_bytes": 11643,
-      "sha256": "5b9bd30a98ba36e729a91f4bc09eba1ba52ad9f3244b83ed5bece75645472feb"
+      "sha256": "e5f0c6f5e600d57d0fe888fe0e9ee1b38c7987b2080166a7ffd3c57741ff9ce6"
     },
     {
       "path": "results/phase4_driver_trackability/R-2026-12-17.1/run_manifest.json",
@@ -1553,14 +1558,14 @@
       "sha256": "7aebf648854631ef40ea32da673a799f209d52ebde66bce6b35a2db6f74c8bb2"
     },
     {
-      "path": "results/README.md",
-      "size_bytes": 3159,
-      "sha256": "1aa68714d4f8e0a2824b4bc257bd7f187207e4c673d72c26ab930e2451a06df3"
-    },
-    {
       "path": "results/release.json",
       "size_bytes": 2265,
       "sha256": "9455cd0c24a90067018651aa9d400f6a2dbe42334f963d537acc20bd22395b48"
+    },
+    {
+      "path": "schemas/SCHEMA_VERSIONS.json",
+      "size_bytes": 4599,
+      "sha256": "ac590059c2f701c27448c781b2a03c187db2a262912b73cab12e26974dcb8aee"
     },
     {
       "path": "schemas/ancestral_gene_state.schema.json",
@@ -1703,11 +1708,6 @@
       "sha256": "f469420beb87ddd8a72b98e8f6ae138874272a6ef1880f3d5024f4e26c008a16"
     },
     {
-      "path": "schemas/SCHEMA_VERSIONS.json",
-      "size_bytes": 4599,
-      "sha256": "ac590059c2f701c27448c781b2a03c187db2a262912b73cab12e26974dcb8aee"
-    },
-    {
       "path": "schemas/sequence_record.schema.json",
       "size_bytes": 1480,
       "sha256": "3c51a5da974754466d02be5dab2c0b2eed2bc83083e02884cfd4d5ba92c99fed"
@@ -1739,8 +1739,8 @@
     },
     {
       "path": "scripts/build_results_release.py",
-      "size_bytes": 36049,
-      "sha256": "2eacc6199023c5a996721d75091729e7cfb8086cf5f52b559ddc7c669fe1d3cd"
+      "size_bytes": 36151,
+      "sha256": "a705c7bee516ab7b09d6df5e21227cd30d7cfe567e987d0b44745ae44cbf5fe1"
     },
     {
       "path": "scripts/build_synthetic_registry.py",
@@ -1884,8 +1884,8 @@
     },
     {
       "path": "scripts/make_file_manifest.py",
-      "size_bytes": 5514,
-      "sha256": "268abd56b64f9de8bfba7004ad7aaf169609c4222f211cdfb40ceb64fb92c6aa"
+      "size_bytes": 5989,
+      "sha256": "52ae3627963c95dd3d4c87ce849bb0e6a4ddd1de3edabec327ee852533fc5f6d"
     },
     {
       "path": "scripts/md_to_docx.py",
@@ -2214,8 +2214,8 @@
     },
     {
       "path": "tests/test_manifest_gate.py",
-      "size_bytes": 8205,
-      "sha256": "04d4246bd6f9fffafeace5daf9c37067b269e7c891070973eb920587362c75d7"
+      "size_bytes": 9520,
+      "sha256": "8200ea244a64e48de0b0ff6d1878c1507b16855e336482ad40eea657dd2b3a86"
     },
     {
       "path": "tests/test_ncbi_taxonomy_client.py",

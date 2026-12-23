@@ -54,7 +54,11 @@ def project_version() -> str:
 
 
 def iter_files():
-    for p in sorted(ROOT.rglob("*")):
+    # 排序键必须是 posix 相对路径，不能排 Path 对象：Path 的比较用的是含平台分隔符的
+    # 字符串，Windows 的 `\`(0x5C) 与 Linux 的 `/`(0x2F) 相对 `.`/`_` 的次序不同，
+    # 于是同一文件集合在两个平台会排出不同顺序 —— CI run #67 就是这样：
+    # 逐条哈希全部命中（缺失 0、不匹配 0），但清单整体字节序不同，--check 报漂移。
+    for p in sorted(ROOT.rglob("*"), key=lambda q: q.relative_to(ROOT).as_posix()):
         if not p.is_file():
             continue
         rel = p.relative_to(ROOT)
