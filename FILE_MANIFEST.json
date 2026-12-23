@@ -1,6 +1,6 @@
 {
   "project": "genome-evolution-platform",
-  "version": "0.2.1",
+  "version": "1.0.0",
   "files": [
     {
       "path": ".gitattributes",
@@ -16,6 +16,11 @@
       "path": ".gitignore",
       "size_bytes": 801,
       "sha256": "7300f01ae7eee7a77e0d3e3ce5954999864a993dd6c7d42a84192ce8e27ecc02"
+    },
+    {
+      "path": "CITATION.cff",
+      "size_bytes": 1457,
+      "sha256": "4d1faac948f45e220e673f35a67b618f00cebee642c9b2a35610d3bdff908f03"
     },
     {
       "path": "LICENSE",
@@ -40,7 +45,7 @@
     {
       "path": "README.md",
       "size_bytes": 8121,
-      "sha256": "52b9fe33c8046d7c43694bcf5e7d28665675ee93b9a3cb2d9b3e1919da110a54"
+      "sha256": "9bc501e39ffcb05cb2b3883d9f540b0c6c1088620bc7aaa29cabf27e4bbd7884"
     },
     {
       "path": "archives/2026-12-17_upload_full_delivery.zip",
@@ -305,7 +310,7 @@
     {
       "path": "docs/00_SCHEMA_V1.md",
       "size_bytes": 1241,
-      "sha256": "739d57519ddc0efe80f9a99ce582d41af50f365db6b58ffac81f0280a1aae1ad"
+      "sha256": "4eb84ea9c35aeb76cd0a7328892123e04c00fb68c534088418659dade40293db"
     },
     {
       "path": "docs/01_DATA_MODEL.md",
@@ -600,7 +605,7 @@
     {
       "path": "exports/ctdna_contract_v1/contract.json",
       "size_bytes": 4633,
-      "sha256": "3652f3429fb994f7fe2cff8936cfdb4afe5ba65a02ff639fd5448ec104f0bb10"
+      "sha256": "0cb7fef407448b29dc296ed6d03015d57ae527d65001aa11b63426bb5f22b1fe"
     },
     {
       "path": "exports/ctdna_contract_v1/evidence_projection.csv",
@@ -655,7 +660,7 @@
     {
       "path": "pyproject.toml",
       "size_bytes": 922,
-      "sha256": "f5613dc517456029dd5da9833f711543aa2c73313b8eb2a42d20dd9012019937"
+      "sha256": "c949282b38a8a977ea985523fe4c007649729c76f7ca7470fd04d00b7cbf9a8e"
     },
     {
       "path": "requirements.lock",

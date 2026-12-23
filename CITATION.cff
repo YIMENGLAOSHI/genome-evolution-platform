@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this platform or its evidence contracts, please cite the software record below."
+title: "Genome Evolution Platform: 跨物种基因组数据、演化事件与可追踪证据的研究平台"
+abstract: >-
+  跨物种基因组数据、演化事件与体细胞进化证据的可审计研究平台。提供 JSON Schema
+  数据契约、账本式 provenance、证据分级门禁（schema / 账本 / 复算 / 接口 / 数据许可）
+  与 ctDNA 可追踪性证据导出。个体级数据不在本仓分发。
+authors:
+  # orcid 字段刻意留空：本仓 docs/submission_checklist.md 已登记「通讯作者姓名/ORCID
+  # 缺失，必须作者补」。在真实 ORCID 拿到之前，宁缺毋假——写一个编造的标识符会
+  # 同时污染 CITATION.cff 与归档 DOI 元数据，且比留空更难纠正。
+  - name: "YIMENGLAOSHI"
+    email: "qiaohan558@gmail.com"
+repository-code: "https://github.com/YIMENGLAOSHI/genome-evolution-platform"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-23"
+type: software
+keywords:
+  - comparative genomics
+  - genome evolution
+  - ctDNA
+  - provenance
+  - reproducibility
+  - data contract
+  - p53
+notes: >-
+  平台版本以 pyproject.toml 的 [project].version 为唯一来源；文档中的版本块由
+  scripts/sync_doc_versions.py 注入。历史交付快照与 archives/ 下的包名保留其归档时
+  的版本号（0.2.1），不随本次发布改写。

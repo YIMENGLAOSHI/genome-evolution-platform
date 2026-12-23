@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "genome-evolution-platform"
-version = "0.2.1"
+version = "1.0.0"
 description = "Evidence-aware cross-species gene identity, evolution-event and phenotype research toolkit"
 readme = "README.md"
 requires-python = ">=3.10"

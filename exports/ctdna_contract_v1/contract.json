@@ -1,7 +1,7 @@
 {
   "contract_version": "ctdna_contract_v1",
   "contract_structure_fingerprint": "sha256:a57f9eccc2ff48e96235743d7609a6cbfa32b7af588a75b2d08322da34f6a1a4",
-  "pkg_version": "0.2.1",
+  "pkg_version": "1.0.0",
   "schema_version": "1.0.1",
   "release_id": "R-2026-12-17.1",
   "generated_by": "scripts/export_contract_v1.py",
