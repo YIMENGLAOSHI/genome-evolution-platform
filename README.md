@@ -81,7 +81,7 @@ P1：Ensembl Compara、Bgee、Monarch、BioGRID、GWAS Catalog v2、Open Targets
 
 ## 相关仓库
 
-- [yimeng2026/ctdna-modeling](https://github.com/yimeng2026/ctdna-modeling)：ctDNA 定量可解释性审计主仓。本平台消费其**基因清单与符号化规范**（11 个基因 + `Locus Symbolizer v2` 字段语义），不读取其 `results/` 下的任何结果文件，也不复制 `results/phase3` 原始分片；桥接代码见 `integration/ctdna_modeling/`。
+- [YIMENGLAOSHI/ctdna-modeling](https://github.com/YIMENGLAOSHI/ctdna-modeling)：ctDNA 定量可解释性审计主仓。本平台消费其**基因清单与符号化规范**（11 个基因 + `Locus Symbolizer v2` 字段语义），不读取其 `results/` 下的任何结果文件，也不复制 `results/phase3` 原始分片；桥接代码见 `integration/ctdna_modeling/`。
 
 ## 目录
 
