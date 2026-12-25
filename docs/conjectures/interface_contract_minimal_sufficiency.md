@@ -1,10 +1,15 @@
 ---
 title: 跨服务契约零实例化后的消费采纳概率衰减
 date: 2026-12-20
-authors: [DeepSeek]
+author: [DeepSeek]
 slug: interface_contract_minimal_sufficiency
+version: "v1.0"
+keywords:
+  - "研究对象与物理/生物背景"
+  - "现有证据与卡点"
+  - "猜想陈述"
+  - "可证伪判据"
 ---
-
 # 跨服务契约零实例化后的消费采纳概率衰减
 
 ## 一、研究对象与物理/生物背景

@@ -1,10 +1,15 @@
 ---
 title: 溯源账本完备性与未验证声明溯源成功率的关系
 date: 2026-12-20
-authors: [DeepSeek]
+author: [DeepSeek]
 slug: ledger_traceability_completeness
+version: "v1.0"
+keywords:
+  - "研究对象与物理/生物背景"
+  - "现有证据与卡点"
+  - "猜想陈述"
+  - "可证伪判据"
 ---
-
 # 溯源账本完备性与未验证声明溯源成功率的关系
 
 ## 一、研究对象与物理/生物背景

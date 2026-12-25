@@ -1,10 +1,15 @@
 ---
 title: 跨物种保守性与癌基因拷贝数变异的选择性移除
 date: 2026-12-20
-authors: [DeepSeek]
+author: [DeepSeek]
 slug: cross_species_conservation_and_functional_constraint
+version: "v1.0"
+keywords:
+  - "研究对象与物理/生物背景"
+  - "现有证据与卡点"
+  - "猜想陈述"
+  - "可证伪判据"
 ---
-
 # 跨物种保守性与癌基因拷贝数变异的选择性移除
 
 ## 一、研究对象与物理/生物背景

@@ -1,10 +1,15 @@
 ---
 title: 数据相位可复算性与依赖链长度的指数衰减关系
 date: 2026-12-20
-authors: [DeepSeek]
+author: [DeepSeek]
 slug: phase_divisibility_and_recomputability
+version: "v1.0"
+keywords:
+  - "研究对象与物理/生物背景"
+  - "现有证据与卡点"
+  - "猜想陈述"
+  - "可证伪判据"
 ---
-
 # 数据相位可复算性与依赖链长度的指数衰减关系
 
 ## 一、研究对象与物理/生物背景

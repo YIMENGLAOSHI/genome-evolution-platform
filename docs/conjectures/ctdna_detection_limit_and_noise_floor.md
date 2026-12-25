@@ -1,10 +1,15 @@
 ---
 title: 循环肿瘤DNA检出限与背景噪声底的尺度关系
 date: 2026-12-20
-authors: [DeepSeek]
+author: [DeepSeek]
 slug: ctdna_detection_limit_and_noise_floor
+version: "v1.0"
+keywords:
+  - "研究对象与物理/生物背景"
+  - "现有证据与卡点"
+  - "猜想陈述"
+  - "可证伪判据"
 ---
-
 # 循环肿瘤DNA检出限与背景噪声底的尺度关系
 
 ## 一、研究对象与物理/生物背景

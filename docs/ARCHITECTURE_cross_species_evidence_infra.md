@@ -92,9 +92,7 @@
 ```
 provider --> adapter --> {registry, ledger} --> evidence policy --> release --> interface --> consumer
                              ^                      |
-                             |                      v
-                         benchmark ----------> scorecards（不回流为断言证据）
-```
+                             |                      v                         benchmark ----------> scorecards（不回流为断言证据）```
 
 硬规则：**依赖只能向右/向下**。registry 不知道 ledger；ledger 不知道 benchmark；benchmark 只读 ledger 与 registry；release 只读前三者；interface 只读 release。反向 import 一律视为架构违规（可在 CI 用 import 图检查强制）。
 
@@ -302,7 +300,7 @@ limitations[], not_valid_for[], provenance_ref
 
 | ctdna 等级 | 含义 | GEP 等级 | 映射说明 |
 |---|---|---|---|
-| `generated` | 流程产出过一次，无任何校验 | `source_reported`* | 需配合 `provenance_origin=local_run|upstream_provider` 区分；仅等级相同，不表同一事实 |
+| `generated` | 流程产出过一次，无任何校验 | `source_reported`* | 需配合 `provenance_origin=local_run\|upstream_provider` 区分；仅等级相同，不表同一事实 |
 | `executed` | 实际跑过、留了日志 | `computed` | 单次运行事实 |
 | `machine_checked` | 程序化校验/聚合通过 | `computed` + `verification_flags.gate_passed=true` | **不得**借 `verification_flags` 升到 `independently_reproduced` |
 | `numerically_reproduced` | 独立复算得到同值 | `independently_reproduced` | 唯一严格对应 |

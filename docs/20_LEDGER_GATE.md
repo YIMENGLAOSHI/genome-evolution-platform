@@ -1,3 +1,15 @@
+---
+title: "G4 账本门与写入器（M3 第一、二组）"
+author: "TOE-SYLVA"
+date: "2026-12-25"
+version: "v1.0"
+status: DRAFT
+keywords:
+  - "输入与用法"
+  - "违规 code 与判据"
+  - "故意注入的违规样本"
+  - "写入器：唯一写入口"
+---
 <!-- VERSION:auto -->
 - 平台版本：genome-evolution-platform 0.2.1
 - Schema bundle：genome_evolution_schema 1.0.1

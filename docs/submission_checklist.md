@@ -1,3 +1,15 @@
+---
+title: "Submission Checklist"
+author: "TOE-SYLVA"
+date: "2026-12-25"
+version: "v1.0"
+status: DRAFT
+keywords:
+  - "目标期刊类型"
+  - "作者需补的信息"
+  - "1 作者信息"
+  - "2 利益披露"
+---
 # Submission Checklist
 
 > 配套：《跨物种可追踪性证据在 ctDNA 定量解读中的适用边界与报告建议》docx 投稿版
