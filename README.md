@@ -1,5 +1,9 @@
 # Genome Evolution Platform（跨物种基因身份、演化事件与表型研究平台）
 
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-24 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/genome-evolution-platform/commits/main) · **医学与生命科学**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 <!-- VERSION:auto -->
 **版本：1.0.0 · 研究原型 · 2026-12-17**
 <!-- /VERSION:auto -->
