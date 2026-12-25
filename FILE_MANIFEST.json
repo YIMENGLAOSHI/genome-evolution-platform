@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "files": [
     {
+      "path": ".dockerignore",
+      "size_bytes": 38,
+      "sha256": "992c4be8611a8e12af91c1426743688f989215f5e1c6bd9301f91123542ba749"
+    },
+    {
       "path": ".gitattributes",
       "size_bytes": 1021,
       "sha256": "956aeb0848cd6a63724edd65346807ea7a5ebf2c9d30b989d7013e1431c63744"
@@ -13,6 +18,11 @@
       "sha256": "86c9f992e397260a49b04a29327dce9771450b42f4971af8a9c2f82a0c6daf39"
     },
     {
+      "path": ".github/workflows/docker-publish.yml",
+      "size_bytes": 1079,
+      "sha256": "e1acba8fc0227d12316e80f520c20294751d56b73c9ec907eca79584dc612c55"
+    },
+    {
       "path": ".gitignore",
       "size_bytes": 801,
       "sha256": "7300f01ae7eee7a77e0d3e3ce5954999864a993dd6c7d42a84192ce8e27ecc02"
@@ -21,6 +31,11 @@
       "path": "CITATION.cff",
       "size_bytes": 1457,
       "sha256": "4d1faac948f45e220e673f35a67b618f00cebee642c9b2a35610d3bdff908f03"
+    },
+    {
+      "path": "Dockerfile",
+      "size_bytes": 93,
+      "sha256": "412b9a72d76060608257b5e233469109e6f10cb654696585ea8f810ee4ef776e"
     },
     {
       "path": "LICENSE",
@@ -44,8 +59,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 8121,
-      "sha256": "9bc501e39ffcb05cb2b3883d9f540b0c6c1088620bc7aaa29cabf27e4bbd7884"
+      "size_bytes": 8568,
+      "sha256": "7b492053ccdf14ba558a0dea12e667a85bd29709155078b7f3e80effebe11b4a"
     },
     {
       "path": "archives/2026-12-17_upload_full_delivery.zip",
