@@ -9,7 +9,7 @@
   "min_consumer_id": "ctdna-modeling",
   "min_consumer_commit": "43db80343f6d",
   "consumer_pins_commit": "43db80343f6d",
-  "schema_fingerprint": "sha256:9f7e5a6ee3560eb05aea0560964c8b8991e9841cdd21e7e1f3bb604f90b5dff6",
+  "schema_fingerprint": "sha256:54cb23390013319d0523f490c9a8efc892e5f3a54563f9f1b1be653fbdf46e97",
   "locus_fields": [
     "locus_id",
     "taxon_id",

@@ -1,5 +1,6 @@
 """Small, conservative adapter for ctDNA variant records."""
 
+from genome_evolution.context import emit_locus_context
 from genome_evolution.symbolizer import LocusInput, symbolize_locus
 
 
@@ -25,4 +26,6 @@ def add_locus_context(variant: dict, *, taxon_id: str = "9606") -> dict:
     sym = symbolize_locus(x)
     out = dict(variant)
     out["locus_context"] = sym.__dict__
+    # G2：同一数据的契约信封（可校验）；locus_context 保留为兼容平铺视图。
+    out["locus_context_contract"] = emit_locus_context(sym)
     return out
