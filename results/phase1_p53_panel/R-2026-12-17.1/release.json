@@ -11,7 +11,7 @@
     "locus_symbol_version": "2.0.0",
     "json_schema_draft": "2020-12",
     "id_prefix": "https://yimeng2026.github.io/genome-evolution-platform/schemas/",
-    "digest": "sha256:9f7e5a6ee3560eb05aea0560964c8b8991e9841cdd21e7e1f3bb604f90b5dff6",
+    "digest": "sha256:54cb23390013319d0523f490c9a8efc892e5f3a54563f9f1b1be653fbdf46e97",
     "files": [
       {
         "name": "ancestral_gene_state.schema.json",
@@ -90,6 +90,12 @@
         "version": "1.0.1",
         "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/interaction_assertion.schema.json",
         "sha256": "5b5d89749e943b048aa4fdd736508a60b1beb0b5138deb77cb63e8c4dd0d6a52"
+      },
+      {
+        "name": "locus_context.schema.json",
+        "version": "1.0.0",
+        "id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/locus_context.schema.json",
+        "sha256": "e64cf8003014b781f95b37ab8e54323054e62de9b5f7e59549ffb5d17b735996"
       },
       {
         "name": "locus_symbol.schema.json",
@@ -206,13 +212,13 @@
       "gate_id": "G1_schema",
       "passed": true,
       "command": "python scripts/schema_gate.py --strict --json",
-      "output_sha256": "b8f9f5c095ecd6bf20977d9b0ffced267e44db81c0b064af3c66efc62b971a92"
+      "output_sha256": "8b4a5ae216ca4965ea1f9e5d15504c3ff9b82753aa8c5d8144509c6604c299c9"
     },
     {
       "gate_id": "G2_tests",
       "passed": true,
       "command": "python -m pytest -q --strict-markers",
-      "output_sha256": "f0e1b78a8c0cce102c0edd661dd46a3a050eb1b4acab15298a273b1eb294f849"
+      "output_sha256": "7c8e01cc56c1f577a10136ffa2d6082721d7e1cad9611ec6f6400a72d2cbc379"
     },
     {
       "gate_id": "G6_interface",

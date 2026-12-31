@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yimeng2026.github.io/genome-evolution-platform/schemas/locus_context.schema.json",
+  "title": "Locus Context v1",
+  "description": "跨仓统一的基因/进化上下文信封（G2）：桥接层以契约而非裸 __dict__ 输出。context 体与 locus_symbol.schema.json v2 逐字段一致（由测试强制锁定，改其一必动其二）。动态语境（clonality / chip_status / copy_number / chromatin_state 等）被 additionalProperties:false 显式拒绝，对应集成边界声明。",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "context"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "locus_id",
+        "genome_build",
+        "assembly_accession",
+        "taxon_id",
+        "mutation_class",
+        "repeat_status",
+        "platform",
+        "umi_mode",
+        "schema_version",
+        "schema_fingerprint"
+      ],
+      "properties": {
+        "locus_id": {
+          "type": "string"
+        },
+        "genome_build": {
+          "type": "string"
+        },
+        "taxon_id": {
+          "type": "string"
+        },
+        "mutation_class": {
+          "enum": [
+            "SBS",
+            "SBS_UNKNOWN_CONTEXT",
+            "INDEL",
+            "MNV_OR_COMPLEX",
+            "UNKNOWN"
+          ]
+        },
+        "sbs96": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cpg_context": {
+          "type": "string"
+        },
+        "gc_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "repeat_status": {
+          "enum": [
+            "repeat",
+            "non_repeat",
+            "unknown"
+          ]
+        },
+        "mappability_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "platform": {
+          "type": "string"
+        },
+        "library_chemistry": {
+          "type": "string"
+        },
+        "umi_mode": {
+          "enum": [
+            "none",
+            "single_strand",
+            "duplex",
+            "unknown"
+          ]
+        },
+        "read_orientation": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "schema_fingerprint": {
+          "type": "string"
+        },
+        "assembly_accession": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

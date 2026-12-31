@@ -625,7 +625,7 @@
     {
       "path": "exports/ctdna_contract_v1/contract.json",
       "size_bytes": 4633,
-      "sha256": "0cb7fef407448b29dc296ed6d03015d57ae527d65001aa11b63426bb5f22b1fe"
+      "sha256": "3abb192576323d5a1e9117546143f579ac3f560b214b6df04111dc2e9f298b92"
     },
     {
       "path": "exports/ctdna_contract_v1/evidence_projection.csv",
@@ -659,13 +659,13 @@
     },
     {
       "path": "integration/ctdna_modeling/README.md",
-      "size_bytes": 787,
-      "sha256": "50bfdef52380c4e1a8a2b08a6a62ced8cf909fcd41d723891ba521a2acc9f56e"
+      "size_bytes": 943,
+      "sha256": "25a78de563b8859a9ceacc3c45a9706ea15537d70e8b16709a115a42f89ac8a9"
     },
     {
       "path": "integration/ctdna_modeling/ctdna_bridge.py",
-      "size_bytes": 1160,
-      "sha256": "6743cd9ed3f1272505001fcd6b1c79749d981bb7b0eba91d2b9575480d86e6d7"
+      "size_bytes": 1377,
+      "sha256": "02ff38dfeb6f4c5faa34b7f5bde0b7b7d081eab84531981b3e92cec7fffdf129"
     },
     {
       "path": "integration/ctdna_modeling/evidence_mapping.json",
@@ -775,12 +775,12 @@
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 1804,
-      "sha256": "88e5fb7a2315d32e7ccc241f04f278bf4f20af2fce2d8a42ac871c53144c6ec7"
+      "sha256": "14968fd1334347906f2e5d7f44e8d11d9b84685f31bdff8708bb535e29066b2c"
     },
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/release.json",
-      "size_bytes": 11525,
-      "sha256": "0b870685565a1642c2533e5390b8844652b65f0263f57bdcb47df2866fde0342"
+      "size_bytes": 11806,
+      "sha256": "bf89ad55b10e55a220c75274e8d968c979bbf842482e16dff5d7651c00817280"
     },
     {
       "path": "results/phase1_p53_panel/R-2026-12-17.1/run_manifest.json",
@@ -830,12 +830,12 @@
     {
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 985,
-      "sha256": "7680198c5391c1e81d2ce7927cbfb3856317a343254f4b653e31a57594c123c4"
+      "sha256": "fb9b40236411093de983729a5f42ff3c210c3bcac83f5acdd7596f5c2a60fe05"
     },
     {
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1/release.json",
-      "size_bytes": 11507,
-      "sha256": "a0072228ad4f3c2f7841e469ea8d7eb2ee9bd945edbe5dc848af71275a46de87"
+      "size_bytes": 11788,
+      "sha256": "2e08d0687e98a3e9b2aa9ba1250ec8bb7b7aca2f772d6f5e2647fa07c2167f6c"
     },
     {
       "path": "results/phase2a_oma_anchors/R-2026-12-17.1/run_manifest.json",
@@ -900,12 +900,12 @@
     {
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 1295,
-      "sha256": "0b9eeb26efe753d6a034f52e0c33147843c8e6459c99136bed5e2b02bd1475c8"
+      "sha256": "248a763dfee78f97718fc7ab24c2bb5572f1fd406bfa63ca964707d24f771098"
     },
     {
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1/release.json",
-      "size_bytes": 11511,
-      "sha256": "a0fc716dcd6e24646394272180054003c9a491c488a2ec8acfb0faf8d5cb5590"
+      "size_bytes": 11792,
+      "sha256": "6ce1c2b108ae94e558fea181764627eae2efa93a45792a5a59c3f96a568fc408"
     },
     {
       "path": "results/phase2b_panel_expansion/R-2026-12-17.1/run_manifest.json",
@@ -965,12 +965,12 @@
     {
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 1129,
-      "sha256": "354f04d0ba6d167d21b5cc5e6f1f900f9eed75cdff083ddf8b48f969f378cbeb"
+      "sha256": "22f910ee37fa22a0ef21eebdc46dd0f96306ef6d8cb62d2da45d51a9fc0eeaca"
     },
     {
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1/release.json",
-      "size_bytes": 11814,
-      "sha256": "1459c660a3eb6790afba7b148e72f24e3b09ffa6a4ac639b2e66904b57c4b334"
+      "size_bytes": 12095,
+      "sha256": "7e901e37f986b6390613cd95e0287a9b5533cea01ef96dc28d78e16157524523"
     },
     {
       "path": "results/phase2c_assembly_quality/R-2026-12-17.1/run_manifest.json",
@@ -1115,12 +1115,12 @@
     {
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 2897,
-      "sha256": "864bb9b2a4698e2de593487a28c48f04284b142e94295c3dc6de020e2aa37029"
+      "sha256": "2434905bfd570a7547b2b0e204cb3af4ea0759cac82aa5ffc0bcb8a5be6a0b5e"
     },
     {
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1/release.json",
-      "size_bytes": 11821,
-      "sha256": "d552ac005ad254f481d6333c8e29ec41216ff4659de86b2c1a4aadd62c3546e0"
+      "size_bytes": 12102,
+      "sha256": "ce56a7825b51d127e6dace2f3f423af4b1f221dd4c848dcc9ac9b2753c601097"
     },
     {
       "path": "results/phase3_ctdna_panel/R-2026-12-17.1/run_manifest.json",
@@ -1570,12 +1570,12 @@
     {
       "path": "results/phase4_driver_trackability/R-2026-12-17.1/checksums.sha256",
       "size_bytes": 8939,
-      "sha256": "3f1ac5d93ce1f5697f63fded3c1d2625c54eabc51fd0c555a716b3c3c04bb5e7"
+      "sha256": "85167d666212fd901bc4ba96ec2281b7c965a3e6b790c2d7103ecef6b8c2846d"
     },
     {
       "path": "results/phase4_driver_trackability/R-2026-12-17.1/release.json",
-      "size_bytes": 11643,
-      "sha256": "e5f0c6f5e600d57d0fe888fe0e9ee1b38c7987b2080166a7ffd3c57741ff9ce6"
+      "size_bytes": 11924,
+      "sha256": "1f6f2efb5cf1f580df03c1fd83ece14698a51477cfb0e1a0c390d825a3bcdd89"
     },
     {
       "path": "results/phase4_driver_trackability/R-2026-12-17.1/run_manifest.json",
@@ -1589,8 +1589,8 @@
     },
     {
       "path": "schemas/SCHEMA_VERSIONS.json",
-      "size_bytes": 4599,
-      "sha256": "ac590059c2f701c27448c781b2a03c187db2a262912b73cab12e26974dcb8aee"
+      "size_bytes": 4497,
+      "sha256": "f146d51faf4c7b2338ef3a83a0167f7bbe1ea80b3e054654b06fd8cddfc4d31d"
     },
     {
       "path": "schemas/ancestral_gene_state.schema.json",
@@ -1663,6 +1663,11 @@
       "sha256": "45663d6e0746edccb2b44f82f4b1855b39c395a42c1a9472cae81ea12dd52c86"
     },
     {
+      "path": "schemas/locus_context.schema.json",
+      "size_bytes": 2717,
+      "sha256": "e64cf8003014b781f95b37ab8e54323054e62de9b5f7e59549ffb5d17b735996"
+    },
+    {
       "path": "schemas/locus_symbol.schema.json",
       "size_bytes": 1751,
       "sha256": "32fb2c4efaa93462ab313e95f57a4df6f93a0ff0f7ed185598ea91fcf3db6152"
@@ -1729,8 +1734,8 @@
     },
     {
       "path": "schemas/schema_id_map.json",
-      "size_bytes": 4567,
-      "sha256": "f469420beb87ddd8a72b98e8f6ae138874272a6ef1880f3d5024f4e26c008a16"
+      "size_bytes": 4632,
+      "sha256": "adc62ba8adbb6c3a8f89ef5e564aa07567aaecf723ad7b6d103d9df729b17f79"
     },
     {
       "path": "schemas/sequence_record.schema.json",
@@ -1944,8 +1949,8 @@
     },
     {
       "path": "scripts/schema_gate.py",
-      "size_bytes": 14687,
-      "sha256": "5260c448ad5812f2579b2670a41b1e5a7f1382c28cb483cc660131f25389747b"
+      "size_bytes": 14778,
+      "sha256": "1a42cd73f2c3887525387c11e24c3628aca41b61f8a3c7c1c488c03f068f63e3"
     },
     {
       "path": "scripts/sync_doc_versions.py",
@@ -1976,6 +1981,11 @@
       "path": "src/genome_evolution/cli.py",
       "size_bytes": 3105,
       "sha256": "a65897336d044ac9293e26af3c47821a1c322b8dcb43bd4b42a1dcb2290c0e13"
+    },
+    {
+      "path": "src/genome_evolution/context.py",
+      "size_bytes": 3961,
+      "sha256": "9d2912ae0ece19e26b00585ef7f80316846a9050fd5f325b4997f48c74c3155b"
     },
     {
       "path": "src/genome_evolution/evidence.py",
@@ -2236,6 +2246,11 @@
       "path": "tests/test_live_harvest.py",
       "size_bytes": 3000,
       "sha256": "283bdd198f2f995d646078f22712be791a7c9c82bfc41904654505c42e8f3a3d"
+    },
+    {
+      "path": "tests/test_locus_context_contract.py",
+      "size_bytes": 5962,
+      "sha256": "859556b04110ae7786aea4596d85e5cda5c4dcf1143a699732ca9321a7dbb560"
     },
     {
       "path": "tests/test_manifest_gate.py",

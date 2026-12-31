@@ -195,7 +195,7 @@ def check_c5(ctx: dict) -> dict:
 
 
 def check_c6(ctx: dict) -> dict:
-    check = _check("31/31 通过 Draft 2020-12 check_schema")
+    check = _check("通过 Draft 2020-12 check_schema")
     try:
         from jsonschema import Draft202012Validator
     except ImportError as exc:  # 依赖缺失按环境错误处理，不降级为 skip
@@ -212,6 +212,7 @@ def check_c6(ctx: dict) -> dict:
         except Exception as exc:  # noqa: BLE001 - 第三方异常类型不稳定
             _fail(check, "META_INVALID", f"{name}: {exc}")
     check["validated"] = len(ctx["paths"])
+    check["name"] = f"{len(ctx['paths'])}/{len(ctx['paths'])} 通过 Draft 2020-12 check_schema"
     return check
 
 
